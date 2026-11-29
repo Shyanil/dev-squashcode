@@ -14,7 +14,7 @@ import { Scene } from "@/components/three/Scene";
 
 const Aurora = dynamic(() => import("@/components/three/Aurora").then((m) => m.Aurora), { ssr: false });
 
-export function FinalCta() {
+export function FinalCta({ title = cta.title, text = cta.text }: { title?: string; text?: string } = {}) {
   const root = useRef<HTMLElement>(null);
   useGSAP(
     () => {
@@ -46,10 +46,10 @@ export function FinalCta() {
           <Eyebrow>Let’s build together</Eyebrow>
         </Reveal>
         <SplitHeading as="h2" className="display-xl mt-6 max-w-[16ch]">
-          {cta.title}
+          {title}
         </SplitHeading>
         <Reveal>
-          <p className="lead mt-8 max-w-xl text-ink/80">{cta.text}</p>
+          <p className="lead mt-8 max-w-xl text-ink/80">{text}</p>
         </Reveal>
         <Reveal cascade className="mt-10 flex flex-wrap items-center justify-center gap-3.5">
           <Button href={cta.primary.href} size="lg">

@@ -11,7 +11,8 @@ import { useLenis } from "@/components/providers/SmoothScroll";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitHeading } from "@/components/ui/SplitHeading";
-import { glyphs, Plus } from "@/components/ui/Icons";
+import Link from "next/link";
+import { ArrowRight, glyphs, Plus } from "@/components/ui/Icons";
 import { Scene } from "@/components/three/Scene";
 import { cn } from "@/lib/utils";
 
@@ -55,6 +56,10 @@ function ServiceCard({ index }: { index: number }) {
           </li>
         ))}
       </ul>
+      <Link href={`/services/${s.id}`} className="group mt-6 inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-pink-2" data-cursor="link">
+        Explore {s.short}
+        <ArrowRight className="size-4 transition-transform duration-500 ease-out-expo group-hover:translate-x-1" />
+      </Link>
     </div>
   );
 }

@@ -2,17 +2,19 @@
 
 import { useRef, type PointerEvent } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "@/lib/gsap";
 import { projects, type Project } from "@/lib/content";
 import { useIsDesktop } from "@/lib/hooks";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
+import { Button } from "@/components/ui/Button";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { ArrowUpRight } from "@/components/ui/Icons";
 import { cn } from "@/lib/utils";
 
-function ProjectCard({ p }: { p: Project }) {
+export function ProjectCard({ p }: { p: Project }) {
   const card = useRef<HTMLAnchorElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const desktop = useIsDesktop();
@@ -48,11 +50,9 @@ function ProjectCard({ p }: { p: Project }) {
   };
 
   return (
-    <a
+    <Link
       ref={card}
-      href={p.href}
-      target="_blank"
-      rel="noopener noreferrer"
+      href={`/work/${p.slug}`}
       data-cursor="view"
       onPointerMove={onMove}
       onPointerLeave={onLeave}
@@ -93,7 +93,7 @@ function ProjectCard({ p }: { p: Project }) {
           <ArrowUpRight className="size-5" />
         </span>
       </div>
-    </a>
+    </Link>
   );
 }
 
@@ -122,6 +122,9 @@ export function Work() {
             </li>
           ))}
         </ul>
+        <Reveal className="mt-14 flex justify-center lg:mt-20">
+          <Button href="/work" size="lg" variant="ghost">View all projects</Button>
+        </Reveal>
       </div>
     </section>
   );

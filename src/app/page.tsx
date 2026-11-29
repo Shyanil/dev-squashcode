@@ -12,6 +12,7 @@ import { Work } from "@/components/sections/Work";
 import { Why } from "@/components/sections/Why";
 import { Results } from "@/components/sections/Results";
 import { Testimonials } from "@/components/sections/Testimonials";
+import { LatestInsights } from "@/components/sections/LatestInsights";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Footer } from "@/components/sections/Footer";
 
@@ -33,6 +34,7 @@ export default function HomePage() {
           <Why />
           <Results />
           <Testimonials />
+          <LatestInsights />
           <FinalCta />
         </main>
         <Footer />

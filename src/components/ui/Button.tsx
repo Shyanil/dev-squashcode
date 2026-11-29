@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, type MouseEvent, type PointerEvent, type ReactNode } from "react";
+import Link from "next/link";
 import { gsap } from "@/lib/gsap";
 import { useIsDesktop } from "@/lib/hooks";
 import { useScrollTo } from "@/components/providers/SmoothScroll";
@@ -45,8 +46,10 @@ export function Button({ href, children, variant = "primary", size = "md", class
 
   const Icon = icon === "external" ? ArrowUpRight : ArrowRight;
 
+  const Tag = href.startsWith("/") ? Link : "a";
+
   return (
-    <a
+    <Tag
       ref={ref}
       href={href}
       onClick={handleClick}
@@ -83,6 +86,6 @@ export function Button({ href, children, variant = "primary", size = "md", class
           <Icon className="absolute size-4 -translate-x-[120%] transition-transform duration-500 ease-out-expo group-hover:translate-x-0" />
         </span>
       )}
-    </a>
+    </Tag>
   );
 }

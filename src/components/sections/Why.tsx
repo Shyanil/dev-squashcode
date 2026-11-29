@@ -1,10 +1,8 @@
 "use client";
 
-import { useRef } from "react";
-import { useGSAP } from "@gsap/react";
-import { gsap } from "@/lib/gsap";
+import { useRef, type PointerEvent } from "react";
 import { why } from "@/lib/content";
-import { useIsLarge } from "@/lib/hooks";
+import { cn } from "@/lib/utils";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitHeading } from "@/components/ui/SplitHeading";
@@ -67,63 +65,67 @@ function Motif({ kind }: { kind: string }) {
   }
 }
 
-export function Why() {
-  const root = useRef<HTMLElement>(null);
-  const large = useIsLarge();
+const SPANS = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-4", "lg:col-span-4", "lg:col-span-4", "lg:col-span-12"];
 
-  useGSAP(
-    () => {
-      if (!large || !root.current) return;
-      const cards = gsap.utils.toArray<HTMLElement>(".why-card");
-      cards.forEach((card, i) => {
-        const next = cards[i + 1];
-        if (!next) return;
-        gsap.to(card, {
-          scale: 0.95,
-          opacity: 0.5,
-          ease: "none",
-          scrollTrigger: { trigger: next, start: "top 70%", end: "top top+=150", scrub: true },
-        });
-      });
-    },
-    { scope: root, dependencies: [large] },
-  );
-
+function ValueCard({ v, i }: { v: (typeof why.values)[number]; i: number }) {
+  const ref = useRef<HTMLElement>(null);
+  const wide = i === 5;
+  const onMove = (e: PointerEvent<HTMLElement>) => {
+    const el = ref.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    el.style.setProperty("--my", `${e.clientY - r.top}px`);
+  };
   return (
-    <section id="why" ref={root} className="relative py-24 lg:py-36">
-      <div className="container-x lg:grid lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-5">
-          <div className="lg:sticky lg:top-32">
+    <article
+      ref={ref}
+      onPointerMove={onMove}
+      className={cn(
+        "why-card group noise relative h-full overflow-hidden rounded-[1.75rem] border border-fg/[0.08] p-7 transition-[border-color,transform] duration-500 ease-out-expo hover:-translate-y-1 hover:border-pink/40 lg:p-10",
+        wide ? "lg:flex lg:min-h-[15rem] lg:items-end lg:justify-between lg:gap-10" : "min-h-[19rem] lg:min-h-[22rem]",
+      )}
+      style={{ background: `linear-gradient(145deg, hsl(${330 - i * 14} 30% var(--why-top)), hsl(${330 - i * 14} 26% var(--why-bot)))` }}
+    >
+      {/* pointer spotlight */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        style={{ background: "radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(232,40,98,0.16), transparent 60%)" }}
+      />
+      <Motif kind={v.motif} />
+      <div className={cn("relative", wide && "lg:max-w-xl")}>
+        <span className="font-mono text-xs tracking-[0.2em] text-pink-2">{v.index}</span>
+        <h3 className={cn("mt-16 max-w-[14ch] font-display text-[2rem] font-medium leading-[1.05] tracking-[-0.025em] lg:text-[2.4rem]", wide && "lg:mt-10")}>{v.title}</h3>
+      </div>
+      <p className={cn("relative mt-4 max-w-md text-[15px] leading-relaxed text-ink-2 lg:text-base", wide && "lg:mb-1 lg:mr-48")}>{v.text}</p>
+    </article>
+  );
+}
+
+export function Why() {
+  return (
+    <section id="why" className="relative py-24 lg:py-36">
+      <div className="container-x">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
             <Reveal>
               <Eyebrow index="05">Why SquashCode</Eyebrow>
             </Reveal>
             <SplitHeading as="h2" className="display-lg mt-5">
               {why.title}
             </SplitHeading>
-            <Reveal>
-              <p className="lead mt-6 max-w-md">{why.text}</p>
-            </Reveal>
           </div>
+          <Reveal className="lg:col-span-5 lg:pb-2">
+            <p className="lead max-w-md">{why.text}</p>
+          </Reveal>
         </div>
 
-        <ul className="mt-14 flex flex-col gap-5 lg:col-span-7 lg:mt-0 lg:gap-0">
+        <ul className="mt-14 grid gap-5 lg:mt-20 lg:grid-cols-12">
           {why.values.map((v, i) => (
-            <li key={v.index} className="lg:sticky" style={large ? { top: `calc(7.5rem + ${i * 1.1}rem)` } : undefined}>
-              <Reveal>
-                <article
-                  className="why-card noise relative overflow-hidden rounded-[1.75rem] border border-fg/[0.08] p-7 will-change-transform lg:mb-6 lg:min-h-[21rem] lg:p-10"
-                  style={{
-                    background: `linear-gradient(145deg, hsl(${330 - i * 14} 30% var(--why-top)), hsl(${330 - i * 14} 26% var(--why-bot)))`,
-                    transformOrigin: "50% 0%",
-                  }}
-                >
-                  <Motif kind={v.motif} />
-                  <span className="font-mono text-xs tracking-[0.2em] text-pink-2">{v.index}</span>
-                  <h3 className="mt-20 max-w-[12ch] font-display text-[2rem] font-medium leading-[1.05] tracking-[-0.025em] lg:mt-24 lg:text-[2.6rem]">{v.title}</h3>
-                  <p className="mt-4 max-w-md text-[15px] leading-relaxed text-ink-2 lg:text-base">{v.text}</p>
-                </article>
-              </Reveal>
-            </li>
+            <Reveal as="li" key={v.index} delay={(i % 3) * 0.08} className={SPANS[i]}>
+              <ValueCard v={v} i={i} />
+            </Reveal>
           ))}
         </ul>
       </div>

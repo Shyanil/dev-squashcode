@@ -183,6 +183,8 @@ export function Intro() {
       gsap.set(title, { scale: fit, transformOrigin: "0% 0%" });
       lines.forEach((l, i) => gsap.set(l, { x: oneLine[i].x, y: oneLine[i].y }));
       gsap.set(side, { opacity: 0, y: 24 });
+      const trio = el.querySelector<HTMLElement>(".intro-trio");
+      if (trio) gsap.set(trio, { opacity: 0, scale: 0.85 });
       gsap.set(panel, { y: stage.clientHeight - panel.parentElement!.offsetTop + 24 });
       gsap.set(plane, { opacity: 0 });
       read(0);
@@ -199,6 +201,8 @@ export function Intro() {
         { x: -40, y: -70, rotation: 6 },
       ];
       tl.to(panel, { y: 0, duration: 2, ease: "power1.inOut" }, 0);
+      // the 3D trio arrives with the panel so it never sits empty
+      if (trio) tl.to(trio, { opacity: 1, scale: 1, duration: 1.2, ease: "power2.out" }, 1.2);
       cards.forEach((c, i) => tl.to(c, { ...fan[i % 3], duration: 1.4, ease: "power1.out" }, 0));
       tl.to(cards, { y: "-=120", scale: 0.9, opacity: 0, filter: "blur(4px)", duration: 0.8, stagger: 0.06 }, 1.3);
 
@@ -292,7 +296,7 @@ export function Intro() {
                     </svg>
                   </span>
                 </h2>
-                <div className="intro-fade relative mt-10 h-56 sm:h-64 lg:h-[32vh] lg:min-h-[240px]">
+                <div className="intro-trio relative mt-10 h-56 sm:h-64 lg:h-[32vh] lg:min-h-[240px]">
                   <LocalCanvas className="absolute inset-0 lg:-left-[6%] lg:w-[112%]">
                     <IntroTrio dark={dark} />
                   </LocalCanvas>

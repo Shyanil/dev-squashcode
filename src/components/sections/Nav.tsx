@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "@/lib/gsap";
 import { nav, site } from "@/lib/content";
@@ -19,6 +21,15 @@ export function Nav() {
   const menu = useRef<HTMLDivElement>(null);
   const scrollTo = useScrollTo();
   const lenis = useLenis();
+  const pathname = usePathname();
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+
+  // close the mobile menu on route change
+  const [lastPath, setLastPath] = useState(pathname);
+  if (lastPath !== pathname) {
+    setLastPath(pathname);
+    setOpen(false);
+  }
 
   // show/hide on scroll direction (Twain's "header away" behaviour)
   useEffect(() => {
@@ -80,10 +91,11 @@ export function Nav() {
   );
 
   const go = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (!href.startsWith("#")) return;
-    e.preventDefault();
-    setOpen(false);
-    requestAnimationFrame(() => scrollTo(href));
+    if (href === "/" && pathname === "/") {
+      e.preventDefault();
+      setOpen(false);
+      requestAnimationFrame(() => scrollTo("#home"));
+    }
   };
 
   return (
@@ -102,31 +114,33 @@ export function Nav() {
               : "border-transparent bg-transparent",
           )}
         >
-          <a href="#home" onClick={(e) => go(e, "#home")} aria-label="SquashCode home" className="relative z-[70] flex shrink-0 items-center" data-cursor="link">
+          <Link href="/" onClick={(e) => go(e, "/")} aria-label="SquashCode home" className="relative z-[70] flex shrink-0 items-center" data-cursor="link">
             <Image src="/brand/logo-ink.png" alt="SquashCode" width={154} height={30} priority className="h-[26px] w-auto lg:h-[30px] dark:hidden" />
             <Image src="/brand/logo.png" alt="SquashCode" width={154} height={30} priority className="hidden h-[26px] w-auto lg:h-[30px] dark:block" />
-          </a>
+          </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
             {nav.map((l) => (
-              <a
+              <Link
                 key={l.label}
                 href={l.href}
                 onClick={(e) => go(e, l.href)}
-                target={"external" in l && l.external ? "_blank" : undefined}
-                rel={"external" in l && l.external ? "noopener noreferrer" : undefined}
-                className="group relative px-3.5 py-2 text-[14px] font-medium text-ink-2 transition-colors duration-300 hover:text-ink"
+                aria-current={isActive(l.href) ? "page" : undefined}
+                className={cn(
+                  "group relative px-3 py-2 text-[14px] font-medium transition-colors duration-300 hover:text-ink xl:px-3.5",
+                  isActive(l.href) ? "text-ink" : "text-ink-2",
+                )}
               >
                 {l.label}
-                <span className="absolute inset-x-3.5 -bottom-px h-px origin-left scale-x-0 bg-pink-2 transition-transform duration-500 ease-out-expo group-hover:scale-x-100" />
-              </a>
+                <span className={cn("absolute inset-x-3 -bottom-px h-px origin-left bg-pink-2 transition-transform duration-500 ease-out-expo group-hover:scale-x-100 xl:inset-x-3.5", isActive(l.href) ? "scale-x-100" : "scale-x-0")} />
+              </Link>
             ))}
           </nav>
 
           <div className="flex items-center gap-2">
             <ThemeToggle className="relative z-[70]" />
             <span className="hidden sm:block">
-              <Button href={site.calendly} size="md" icon="none" className="h-11 px-5">
+              <Button href="/contact" size="md" icon="none" className="h-11 px-5">
                 Get Started
               </Button>
             </span>
@@ -155,7 +169,7 @@ export function Nav() {
       >
         <nav aria-label="Mobile" className="flex flex-col gap-1">
           {nav.map((l, i) => (
-            <a
+            <Link
               key={l.label}
               href={l.href}
               onClick={(e) => go(e, l.href)}
@@ -165,7 +179,7 @@ export function Nav() {
             >
               <span className="font-mono text-xs text-pink-2">0{i + 1}</span>
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <div data-menu-item className="mt-8 flex flex-col gap-4">

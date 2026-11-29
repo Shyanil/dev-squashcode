@@ -27,22 +27,23 @@ export const site = {
   ],
   calendly: "https://calendly.com/squashcode/growth-marketing-consultation",
   googlePartner: "https://www.google.com/partners/agency?id=6636857300",
-  blog: "https://www.squashcode.com/blog/",
-  career: "https://www.squashcode.com/career/",
+  blog: "/blog",
+  career: "/careers",
   legal: [
-    { label: "Privacy Policy", href: "https://www.squashcode.com/privacy-policy/" },
-    { label: "Terms & Conditions", href: "https://www.squashcode.com/terms-and-conditions/" },
-    { label: "Cancellation & Refund", href: "https://www.squashcode.com/cancellation-refund-policy/" },
+    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Terms & Conditions", href: "/terms-and-conditions" },
+    { label: "Cancellation & Refund", href: "/cancellation-refund-policy" },
   ],
 } as const;
 
 export const nav = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Our Work", href: "#work" },
-  { label: "Insights", href: site.blog, external: true },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/work" },
+  { label: "Insights", href: "/blog" },
+  { label: "Careers", href: "/careers" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 export const sections = [
@@ -421,6 +422,6 @@ export const testimonials = [
 export const cta = {
   title: "Ready to Build Something That Moves Your Business Forward?",
   text: "Let's turn your next big idea into a meaningful digital experience.",
-  primary: { label: "Start a Project", href: `mailto:${site.email}?subject=New%20project%20with%20SquashCode` },
+  primary: { label: "Start a Project", href: "/contact" },
   secondary: { label: "Book a Free Strategy Call", href: site.calendly },
 };

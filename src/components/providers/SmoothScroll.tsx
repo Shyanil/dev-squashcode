@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, type ReactNode, type RefObject } from "react";
 import Lenis from "lenis";
+import { usePathname } from "next/navigation";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { scrollState } from "@/lib/scroll-state";
 
@@ -58,6 +59,14 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       window.removeEventListener("pointermove", onPointer);
     };
   }, []);
+
+  // new route: jump to the top and re-measure every ScrollTrigger
+  const pathname = usePathname();
+  useEffect(() => {
+    lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
+    return () => cancelAnimationFrame(id);
+  }, [pathname]);
 
   return <LenisContext.Provider value={lenisRef}>{children}</LenisContext.Provider>;
 }

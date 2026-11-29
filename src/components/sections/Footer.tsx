@@ -1,16 +1,15 @@
 "use client";
 
-import { useRef, useSyncExternalStore, type MouseEvent } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "@/lib/gsap";
 import { nav, services, site } from "@/lib/content";
-import { useScrollTo } from "@/components/providers/SmoothScroll";
 import { socialIcons } from "@/components/ui/Icons";
 
 export function Footer() {
   const root = useRef<HTMLElement>(null);
-  const scrollTo = useScrollTo();
 
   useGSAP(
     () => {
@@ -21,12 +20,6 @@ export function Footer() {
     },
     { scope: root },
   );
-
-  const go = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (!href.startsWith("#")) return;
-    e.preventDefault();
-    scrollTo(href);
-  };
 
   const year = useSyncExternalStore(
     () => () => {},
@@ -39,10 +32,10 @@ export function Footer() {
       <div className="footer-inner container-x pt-16 lg:pt-24">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
-            <a href="#home" onClick={(e) => go(e, "#home")} aria-label="SquashCode home" className="inline-block">
+            <Link href="/" aria-label="SquashCode home" className="inline-block">
               <Image src="/brand/logo-ink.png" alt="SquashCode" width={170} height={33} className="h-8 w-auto dark:hidden" />
               <Image src="/brand/logo.png" alt="SquashCode" width={170} height={33} className="hidden h-8 w-auto dark:block" />
-            </a>
+            </Link>
             <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-ink-2">{site.description}</p>
             <div className="mt-7 flex gap-3">
               {site.socials.map((s) => {
@@ -69,22 +62,11 @@ export function Footer() {
               <ul className="mt-5 flex flex-col gap-3 text-[15px]">
                 {nav.map((l) => (
                   <li key={l.label}>
-                    <a
-                      href={l.href}
-                      onClick={(e) => go(e, l.href)}
-                      target={"external" in l && l.external ? "_blank" : undefined}
-                      rel={"external" in l && l.external ? "noopener noreferrer" : undefined}
-                      className="text-ink-2 transition-colors hover:text-ink"
-                    >
+                    <Link href={l.href} className="text-ink-2 transition-colors hover:text-ink">
                       {l.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
-                <li>
-                  <a href={site.career} target="_blank" rel="noopener noreferrer" className="text-ink-2 transition-colors hover:text-ink">
-                    Careers
-                  </a>
-                </li>
               </ul>
             </div>
             <div>
@@ -92,9 +74,9 @@ export function Footer() {
               <ul className="mt-5 flex flex-col gap-3 text-[15px]">
                 {services.map((s) => (
                   <li key={s.id}>
-                    <a href="#services" onClick={(e) => go(e, "#services")} className="text-ink-2 transition-colors hover:text-ink">
+                    <Link href={`/services/${s.id}`} className="text-ink-2 transition-colors hover:text-ink">
                       {s.title}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -136,9 +118,9 @@ export function Footer() {
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {site.legal.map((l) => (
               <li key={l.label}>
-                <a href={l.href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-ink">
+                <Link href={l.href} className="transition-colors hover:text-ink">
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

@@ -24,13 +24,21 @@ function StagePanel({ index }: { index: number }) {
     { scope: ref, dependencies: [index] },
   );
   return (
-    <div ref={ref} className="glass rounded-[1.6rem] p-6 lg:p-7">
-      <span className="font-mono text-xs tracking-[0.2em] text-pink-2">
+    <div ref={ref} className="glass relative overflow-hidden rounded-[1.8rem] p-7 shadow-[0_30px_80px_-40px_rgba(232,40,98,0.45)] lg:p-9">
+      <span aria-hidden className="pointer-events-none absolute -right-3 -top-8 font-display text-[9rem] font-semibold leading-none tracking-[-0.06em] text-fg/[0.05]">
+        {s.index}
+      </span>
+      <div className="flex gap-1.5">
+        {approach.stages.map((x, i) => (
+          <span key={x.index} className={cn("h-1 flex-1 rounded-full transition-colors duration-500", i <= index ? "bg-gradient-to-r from-pink-2 to-violet" : "bg-fg/10")} />
+        ))}
+      </div>
+      <span className="mt-6 block font-mono text-xs tracking-[0.2em] text-pink-2">
         Stage {s.index} / 0{N}
       </span>
-      <h3 className="mt-3 font-display text-3xl font-medium tracking-[-0.02em]">{s.title}</h3>
-      <p className="mt-2 text-ink-2">{s.text}</p>
-      <ul className="mt-5 flex flex-col gap-2 text-[15px] text-ink-2">
+      <h3 className="mt-3 font-display text-[2.6rem] font-medium leading-none tracking-[-0.03em]">{s.title}</h3>
+      <p className="mt-3 text-lg text-ink-2">{s.text}</p>
+      <ul className="mt-6 flex flex-col gap-2 text-[15px] text-ink-2">
         {s.points.map((p) => (
           <li key={p} className="flex items-center gap-3">
             <span className="size-1.5 rounded-full bg-pink-2" />
@@ -93,6 +101,10 @@ function Desktop() {
   return (
     <section id="approach" ref={root} className="relative" style={{ height: `${N * 70}vh` }}>
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <div className="absolute left-[20%] top-[35%] size-[55vh] rounded-full bg-[radial-gradient(closest-side,rgba(232,40,98,0.14),transparent_70%)] blur-2xl" />
+          <div className="absolute right-[10%] top-[45%] size-[45vh] rounded-full bg-[radial-gradient(closest-side,rgba(110,91,255,0.14),transparent_70%)] blur-2xl" />
+        </div>
         <div className="container-x">
           <div className="flex items-end justify-between gap-10">
             <div className="max-w-xl">
@@ -108,8 +120,8 @@ function Desktop() {
             </Reveal>
           </div>
 
-          <div className="relative mt-4 grid h-[54vh] grid-cols-12 items-center gap-8">
-            <svg ref={svg} viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid meet" className="col-span-8 h-full w-full overflow-visible" aria-hidden>
+          <div className="relative mt-6 grid h-[58vh] grid-cols-12 items-center gap-10">
+            <svg ref={svg} viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid meet" className="col-span-7 h-full w-full overflow-visible" aria-hidden>
               <defs>
                 <linearGradient id="trail-grad" x1="0" x2="1">
                   <stop offset="0" stopColor="#ff4d8a" />
@@ -123,31 +135,31 @@ function Desktop() {
                   </feMerge>
                 </filter>
               </defs>
-              <path d={PATH} fill="none" style={{ stroke: "rgb(var(--fg-rgb) / 0.12)" }} strokeWidth="2" strokeDasharray="4 8" />
-              <path className="trail" d={PATH} fill="none" stroke="url(#trail-grad)" strokeWidth="2.5" strokeLinecap="round" filter="url(#glow)" />
+              <path d={PATH} fill="none" style={{ stroke: "rgb(var(--fg-rgb) / 0.12)" }} strokeWidth="2.5" strokeDasharray="4 10" />
+              <path className="trail" d={PATH} fill="none" stroke="url(#trail-grad)" strokeWidth="5" strokeLinecap="round" filter="url(#glow)" />
               {approach.stages.map((s, i) => (
                 <g key={s.index} className="node" data-on="0">
-                  <circle r="26" className="fill-bg stroke-fg/10 transition-[stroke] duration-500 [.node[data-on='1']_&]:stroke-pink-2" strokeWidth="1" />
-                  <circle r="5" className="fill-ink-3 transition-[fill,transform] duration-500 [.node[data-on='1']_&]:fill-pink-2" />
+                  <circle r="32" className="fill-bg stroke-fg/10 transition-[stroke] duration-500 [.node[data-on='1']_&]:stroke-pink-2" strokeWidth="1" />
+                  <circle r="7" className="fill-ink-3 transition-[fill,transform] duration-500 [.node[data-on='1']_&]:fill-pink-2" />
                   <text
-                    y={i % 2 === 0 ? 58 : -42}
+                    y={i % 2 === 0 ? 72 : -52}
                     textAnchor="middle"
-                    className="fill-ink-3 font-display text-[22px] font-medium tracking-[-0.02em] transition-[fill] duration-500 [.node[data-on='1']_&]:fill-ink"
+                    className="fill-ink-3 font-display text-[30px] font-medium tracking-[-0.02em] transition-[fill] duration-500 [.node[data-on='1']_&]:fill-ink"
                   >
                     {s.title}
                   </text>
-                  <text y={i % 2 === 0 ? 80 : -64} textAnchor="middle" className="fill-ink-3 font-mono text-[11px] tracking-[0.2em]">
+                  <text y={i % 2 === 0 ? 98 : -86} textAnchor="middle" className="fill-ink-3 font-mono text-[13px] tracking-[0.2em]">
                     {s.index}
                   </text>
                 </g>
               ))}
               <g className="dot">
-                <circle r="22" className="fill-pink/25" filter="url(#glow)" />
-                <circle r="7" className="fill-fg" />
+                <circle r="28" className="fill-pink/30" filter="url(#glow)" />
+                <circle r="9" className="fill-fg" />
               </g>
             </svg>
 
-            <div className="col-span-4">
+            <div className="col-span-5 xl:col-span-4 xl:col-start-9">
               <StagePanel index={active} />
             </div>
           </div>
