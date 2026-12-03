@@ -5,7 +5,6 @@ import { DM_Mono } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/content";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
-import { themeInitScript } from "@/components/ui/ThemeToggle";
 
 const clash = localFont({
   src: [
@@ -73,7 +72,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: "#ffffff",
-  colorScheme: "light dark",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
@@ -102,7 +101,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${clash.variable} ${satoshi.variable} ${dmMono.variable} h-full`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="min-h-full flex flex-col bg-bg text-ink font-sans">
         <a href="#main" className="skip-link">

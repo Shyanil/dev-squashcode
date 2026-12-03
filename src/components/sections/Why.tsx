@@ -7,8 +7,11 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 
+/** one supporting hue per card: pink, violet, teal, amber, sky, coral */
+const HUES = [340, 258, 168, 38, 212, 14];
+
 function Motif({ kind }: { kind: string }) {
-  const common = "absolute right-6 top-6 size-28 text-pink-2/70 lg:right-8 lg:top-8 lg:size-36";
+  const common = "absolute right-6 top-6 size-28 text-[var(--why-accent)] opacity-75 lg:right-8 lg:top-8 lg:size-36";
   switch (kind) {
     case "rings":
       return (
@@ -82,20 +85,23 @@ function ValueCard({ v, i }: { v: (typeof why.values)[number]; i: number }) {
       ref={ref}
       onPointerMove={onMove}
       className={cn(
-        "why-card group noise relative h-full overflow-hidden rounded-[1.75rem] border border-fg/[0.08] p-7 transition-[border-color,transform] duration-500 ease-out-expo hover:-translate-y-1 hover:border-pink/40 lg:p-10",
+        "why-card group noise relative h-full overflow-hidden rounded-[1.75rem] border border-fg/[0.08] p-7 transition-[border-color,transform] duration-500 ease-out-expo hover:-translate-y-1 hover:border-[var(--why-accent)] lg:p-10",
         wide ? "lg:flex lg:min-h-[15rem] lg:items-end lg:justify-between lg:gap-10" : "min-h-[19rem] lg:min-h-[22rem]",
       )}
-      style={{ background: `linear-gradient(145deg, hsl(${330 - i * 14} 30% var(--why-top)), hsl(${330 - i * 14} 26% var(--why-bot)))` }}
+      style={{
+        ["--why-accent" as string]: `hsl(${HUES[i % HUES.length]} 78% 52%)`,
+        background: `linear-gradient(145deg, hsl(${HUES[i % HUES.length]} 70% var(--why-top)), hsl(${HUES[i % HUES.length]} 55% var(--why-bot)))`,
+      }}
     >
       {/* pointer spotlight */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        style={{ background: "radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(232,40,98,0.16), transparent 60%)" }}
+        style={{ background: "radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--why-accent) 18%, transparent), transparent 60%)" }}
       />
       <Motif kind={v.motif} />
       <div className={cn("relative", wide && "lg:max-w-xl")}>
-        <span className="font-mono text-xs tracking-[0.2em] text-pink-2">{v.index}</span>
+        <span className="font-mono text-xs tracking-[0.2em] text-[var(--why-accent)]">{v.index}</span>
         <h3 className={cn("mt-16 max-w-[14ch] font-display text-[2rem] font-medium leading-[1.05] tracking-[-0.025em] lg:text-[2.4rem]", wide && "lg:mt-10")}>{v.title}</h3>
       </div>
       <p className={cn("relative mt-4 max-w-md text-[15px] leading-relaxed text-ink-2 lg:text-base", wide && "lg:mb-1 lg:mr-48")}>{v.text}</p>

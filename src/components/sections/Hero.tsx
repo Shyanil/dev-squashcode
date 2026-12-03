@@ -1,18 +1,14 @@
 "use client";
 
 import { useRef } from "react";
-import dynamic from "next/dynamic";
+import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { scrollState } from "@/lib/scroll-state";
-import { hero, site } from "@/lib/content";
-import { useDarkTheme, useIsLarge } from "@/lib/hooks";
-import { HeroLeadForm } from "@/components/ui/HeroLeadForm";
+import { hero, results, site } from "@/lib/content";
+import { Button } from "@/components/ui/Button";
 import { HeroMorph } from "@/components/ui/HeroMorph";
 import { Reveal } from "@/components/ui/Reveal";
-import { Scene } from "@/components/three/Scene";
-
-const HeroBloom = dynamic(() => import("@/components/three/HeroBloom").then((m) => m.HeroBloom), { ssr: false });
 
 /** Google "G" mark (brand colours). */
 function GoogleG({ className }: { className?: string }) {
@@ -29,8 +25,6 @@ function GoogleG({ className }: { className?: string }) {
 export function Hero() {
   const root = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const large = useIsLarge();
-  const dark = useDarkTheme();
 
   useGSAP(
     () => {
@@ -74,7 +68,7 @@ export function Hero() {
   );
 
   return (
-    <section id="home" ref={root} className="relative flex flex-col justify-center overflow-x-clip pt-28 pb-4 lg:min-h-[640px] lg:pt-28 lg:pb-2">
+    <section id="home" ref={root} className="relative flex flex-col justify-center overflow-x-clip pt-24 pb-2 lg:pt-28 [@media(max-height:820px)]:lg:pt-24">
       {/* ambient light */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute right-[-12%] top-[-8%] size-[70vh] rounded-full bg-[radial-gradient(closest-side,rgba(232,40,98,0.30),transparent_72%)] blur-3xl" />
@@ -82,18 +76,40 @@ export function Hero() {
         <div className="absolute inset-0 opacity-[0.06] [background-image:linear-gradient(rgb(var(--fg-rgb)/.5)_1px,transparent_1px),linear-gradient(90deg,rgb(var(--fg-rgb)/.5)_1px,transparent_1px)] [background-size:88px_88px] [mask-image:radial-gradient(ellipse_at_60%_40%,black_20%,transparent_70%)]" />
       </div>
 
-      <div className="container-x grid items-center gap-10 lg:grid-cols-12 lg:gap-4">
-        <div className="hero-copy relative z-10 lg:col-span-7">
+      <div className="container-x grid items-center gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-0">
+        <div className="hero-copy relative z-10 lg:pr-[clamp(3rem,4vw,4.5rem)]">
+          <Reveal trigger="ready" className="mb-5 lg:mb-7 [@media(max-height:820px)]:lg:mb-5">
+            <span className="hero-badge">
+              <span className="hero-badge__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="size-3.5" aria-hidden>
+                  <path d="M3.5 10.5 12 4l8.5 6.5" />
+                  <path d="M5.5 9v10.5h13V9" />
+                  <path d="M10 19.5v-5h4v5" />
+                </svg>
+              </span>
+              {hero.badge}
+              <span className="hero-badge__sep max-sm:hidden" aria-hidden />
+              <span className="text-ink-3 max-sm:hidden">Kolkata · Worldwide</span>
+            </span>
+          </Reveal>
           <h1 className="hero-headline">
             <span className="hero-line block whitespace-nowrap">{hero.headline[0]}</span>
             <span className="hero-line relative block w-fit whitespace-nowrap">
               {hero.headline[1]} <HeroMorph words={hero.morph} layerClassName="text-gradient" />
             </span>
           </h1>
-          <Reveal trigger="ready" delay={0.6} className="mt-10 lg:mt-12">
-            <HeroLeadForm className="max-w-[32rem]" />
+          <Reveal trigger="ready" delay={0.5} as="p" className="mt-5 max-w-[34rem] text-[15px] leading-relaxed text-ink-2 sm:text-[16px] lg:mt-7 lg:text-[17px] [@media(max-height:820px)]:lg:mt-5">
+            {hero.text}
           </Reveal>
-          <Reveal trigger="ready" delay={0.9} className="mt-7 flex flex-wrap items-center gap-2.5">
+          <Reveal trigger="ready" delay={0.65} className="mt-6 flex flex-wrap items-center gap-3 lg:mt-8 [@media(max-height:820px)]:lg:mt-6">
+            <Button href={hero.primary.href} size="lg" icon="external">
+              {hero.primary.label}
+            </Button>
+            <Button href={hero.secondary.href} variant="ghost" size="lg">
+              {hero.secondary.label}
+            </Button>
+          </Reveal>
+          <Reveal trigger="ready" delay={0.85} className="mt-6 flex flex-wrap items-center gap-2.5 lg:mt-8 [@media(max-height:820px)]:lg:mt-5">
             <a href={site.googlePartner} target="_blank" rel="noopener noreferrer" className="hero-pill group" data-cursor="link">
               <GoogleG className="size-[18px]" />
               <span className="font-medium text-ink">Google Partner</span>
@@ -102,24 +118,55 @@ export function Hero() {
                 <path d="m6.8 10.2 2.2 2.1 4.3-4.6" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </a>
-            <span className="hero-pill">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-[18px] text-pink-2" aria-hidden>
-                <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z" />
-                <circle cx="12" cy="10" r="2.4" />
-              </svg>
-              <span><span className="font-medium text-ink">Kolkata, India</span> · Working worldwide</span>
-            </span>
+            {results.stats.slice(0, 2).map((s, i) => (
+              <span key={s.label} className={i === 1 ? "hero-pill max-sm:hidden" : "hero-pill"}>
+                <span className={i === 0 ? "hero-pill__dot bg-violet" : "hero-pill__dot bg-teal"} aria-hidden />
+                <span>
+                  <span className="font-medium text-ink">
+                    {s.value}
+                    {s.suffix}
+                  </span>{" "}
+                  {s.label.split(" ")[0].toLowerCase()}
+                  <span className="max-sm:hidden"> {s.label.split(" ").slice(1).join(" ").toLowerCase()}</span>
+                </span>
+              </span>
+            ))}
           </Reveal>
         </div>
 
-        <div ref={stage} className="relative -mt-4 h-[34vh] min-h-[250px] opacity-0 lg:mt-0 lg:col-span-5 lg:h-[64vh] lg:max-h-[620px]">
-          <div aria-hidden className="absolute left-1/2 top-1/2 size-[60%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(232,40,98,0.22),transparent)] blur-2xl" />
-          <Scene className="absolute inset-y-0 left-0 right-0 lg:-right-[22%] lg:left-[-12%]">
-            <HeroBloom size={large ? 1 : 0.72} dark={dark} />
-          </Scene>
+        {/* desktop: square crop of the photo, right-aligned with the container / header button (see .hero-media).
+            Phones and tablets show it below the client logos instead (HeroPhotoMobile), so the logos stay on the first screen. */}
+        <div ref={stage} className="hero-media relative hidden aspect-square opacity-0 lg:block">
+          <div className="absolute inset-0 overflow-hidden rounded-[1.25rem] shadow-[0_24px_70px_-26px_rgba(34,15,35,0.55)]">
+            <Image
+              src="/hero/real-estate-marketing.webp"
+              alt="A marketing strategist reviews a property campaign as buyers arrive for a site visit"
+              fill
+              priority
+              sizes="600px"
+              className="object-cover object-[center_38%]"
+            />
+          </div>
         </div>
       </div>
 
     </section>
+  );
+}
+
+/** The hero photo for phones and tablets, placed after the client-logo strip. */
+export function HeroPhotoMobile() {
+  return (
+    <div className="container-x pb-10 lg:hidden">
+      <div className="relative mx-auto aspect-[4/3] max-w-[40rem] overflow-hidden rounded-[1.25rem] shadow-[0_24px_70px_-26px_rgba(34,15,35,0.55)]">
+        <Image
+          src="/hero/real-estate-marketing.webp"
+          alt="A marketing strategist reviews a property campaign as buyers arrive for a site visit"
+          fill
+          sizes="(max-width: 767px) 100vw, 40rem"
+          className="object-cover object-[center_36%]"
+        />
+      </div>
+    </div>
   );
 }

@@ -59,7 +59,7 @@ const fragment = /* glsl */ `
     float n1 = fbm(q * 1.4 + vec2(t, -t * 0.7) + uPointer * 0.08);
     float n2 = fbm(q * 2.6 - vec2(t * 0.8, t * 0.5) + n1 * 0.6);
 
-    // base follows the site theme: near-black in dark mode, white in light mode
+    // base is white (the site is light-only)
     vec3 base   = mix(vec3(0.027, 0.027, 0.043), vec3(1.0, 1.0, 1.0), uLight);
     vec3 pink   = vec3(0.910, 0.157, 0.384);
     vec3 violet = vec3(0.431, 0.357, 1.000);
@@ -94,7 +94,7 @@ export function Aurora() {
   useFrame((state) => {
     if (!mat.current) return;
     mat.current.uniforms.uTime.value = state.clock.elapsedTime;
-    const light = document.documentElement.dataset.theme === "dark" ? 0 : 1;
+    const light = 1;
     mat.current.uniforms.uLight.value += (light - mat.current.uniforms.uLight.value) * 0.1;
     mat.current.uniforms.uScroll.value += (scrollState.cta - mat.current.uniforms.uScroll.value) * 0.08;
     const p = mat.current.uniforms.uPointer.value as THREE.Vector2;

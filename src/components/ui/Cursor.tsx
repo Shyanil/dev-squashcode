@@ -81,8 +81,8 @@ export function Cursor() {
 
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-[999]">
-      <div ref={ring} className="absolute left-0 top-0 size-9 rounded-full border-[1.5px] border-pink/70 will-change-transform dark:border dark:border-white/70 dark:mix-blend-difference" />
-      <div ref={dot} className="absolute left-0 top-0 size-1.5 rounded-full bg-pink will-change-transform dark:bg-white dark:mix-blend-difference" />
+      <div ref={ring} className="absolute left-0 top-0 size-9 rounded-full border-[1.5px] border-pink/70 will-change-transform" />
+      <div ref={dot} className="absolute left-0 top-0 size-1.5 rounded-full bg-pink will-change-transform" />
       <div
         ref={label}
         className="absolute left-0 top-0 rounded-full bg-pink px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-white will-change-transform"

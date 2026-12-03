@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { Scene } from "@/components/three/Scene";
-import { useDarkTheme, useIsLarge } from "@/lib/hooks";
+import { useIsLarge } from "@/lib/hooks";
 import type { OrbShape } from "@/components/three/PageOrb";
 import { PerspectiveCamera } from "@react-three/drei";
 
@@ -19,12 +19,11 @@ export type HeroSceneProps =
 
 export function HeroScene(props: HeroSceneProps & { className?: string }) {
   const large = useIsLarge();
-  const dark = useDarkTheme();
   return (
     <Scene className={props.className}>
       {props.kind === "orb" && <PageOrb shape={props.shape} hue={props.hue} />}
       {props.kind === "logo" && <LogoSheet />}
-      {props.kind === "bloom" && <HeroBloom size={large ? 0.9 : 0.68} dark={dark} />}
+      {props.kind === "bloom" && <HeroBloom size={large ? 0.9 : 0.68} />}
       {props.kind === "orbit" && (
         <>
           <PerspectiveCamera makeDefault fov={34} position={[0, 0.4, 11.5]} />

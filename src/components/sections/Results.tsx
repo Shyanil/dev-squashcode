@@ -6,6 +6,16 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { ArrowUpRight } from "@/components/ui/Icons";
 
+/** each stat gets its own accent so the band reads colourful, not just pink */
+const STAT_COLORS = [
+  "from-[#ff7aa6] to-[#e82862]",
+  "from-[#ffd27a] to-[#f5a524]",
+  "from-[#7ff0dd] to-[#2dd4bf]",
+  "from-[#9cc4ff] to-[#3b8bff]",
+];
+const STAT_BARS = ["bg-pink-2", "bg-amber", "bg-teal", "bg-sky"];
+const AWARD_ICONS = ["text-amber", "text-teal"];
+
 function Trophy({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -18,9 +28,11 @@ function Trophy({ className }: { className?: string }) {
 
 export function Results() {
   return (
-    <section id="results" className="relative overflow-hidden py-24 lg:py-36">
+    <section id="results" className="scheme-navy relative overflow-hidden py-24 lg:py-36">
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-pink-2/60 to-transparent" />
-      <div aria-hidden className="pointer-events-none absolute left-1/2 top-0 h-[40rem] w-[90vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(232,40,98,0.16),transparent_70%)] blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute left-[30%] top-0 h-[40rem] w-[70vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(232,40,98,0.28),transparent_70%)] blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute bottom-0 right-[-10%] h-[34rem] w-[55vw] translate-y-1/3 rounded-full bg-[radial-gradient(closest-side,rgba(59,139,255,0.22),transparent_70%)] blur-3xl" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(rgb(255_255_255/.6)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/.6)_1px,transparent_1px)] [background-size:88px_88px] [mask-image:radial-gradient(ellipse_at_50%_40%,black_10%,transparent_70%)]" />
 
       <div className="container-x relative">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
@@ -40,11 +52,11 @@ export function Results() {
         <dl className="mt-16 grid grid-cols-2 gap-x-6 gap-y-12 border-t border-line pt-12 lg:mt-20 lg:grid-cols-4 lg:pt-14">
           {results.stats.map((s, i) => (
             <Reveal key={s.label} delay={i * 0.08} as="div" className="flex flex-col">
-              <dd className="display-xl order-1 leading-none">
+              <dd className={`display-xl order-1 bg-gradient-to-br bg-clip-text leading-none text-transparent ${STAT_COLORS[i % STAT_COLORS.length]}`}>
                 <Counter value={s.value} suffix={s.suffix} />
               </dd>
               <dt className="order-2 mt-4 flex items-center gap-3 text-ink-2">
-                <span className="h-px w-6 bg-pink-2" />
+                <span className={`h-px w-6 ${STAT_BARS[i % STAT_BARS.length]}`} />
                 {s.label}
               </dt>
             </Reveal>
@@ -52,10 +64,10 @@ export function Results() {
         </dl>
 
         <Reveal cascade className="mt-16 grid gap-4 md:grid-cols-3 lg:mt-24">
-          {results.awards.map((a) => (
+          {results.awards.map((a, i) => (
             <div key={a.title} className="glass flex flex-col gap-6 rounded-[1.5rem] p-6 lg:p-7">
               <div className="flex items-center justify-between">
-                <span className="grid size-11 place-items-center rounded-full border border-fg/10 text-pink-2">
+                <span className={`grid size-11 place-items-center rounded-full border border-fg/10 ${AWARD_ICONS[i % AWARD_ICONS.length]}`}>
                   <Trophy className="size-5" />
                 </span>
                 <span className="font-mono text-xs tracking-[0.2em] text-ink-3">{a.year}</span>

@@ -9,7 +9,6 @@ import { gsap } from "@/lib/gsap";
 import { nav, site } from "@/lib/content";
 import { useLenis, useScrollTo } from "@/components/providers/SmoothScroll";
 import { Button } from "@/components/ui/Button";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { socialIcons } from "@/components/ui/Icons";
 import { cn } from "@/lib/utils";
 
@@ -108,15 +107,16 @@ export function Nav() {
       >
         <div
           className={cn(
-            "mt-4 flex h-[60px] items-center justify-between rounded-full border pl-5 pr-2.5 transition-[background-color,border-color,backdrop-filter,box-shadow] duration-500 ease-out-cubic lg:mt-5 lg:h-16",
+            "mt-4 flex h-[60px] items-center justify-between rounded-full border transition-[background-color,border-color,backdrop-filter,box-shadow,padding] duration-500 ease-out-cubic lg:mt-5 lg:h-16",
+            // at the top the bar is invisible, so its content sits on the page edges (aligned with the hero);
+            // once it becomes a pill it gets inner padding
             scrolled || open
-              ? "border-fg/[0.08] bg-bg/70 shadow-[0_10px_40px_-20px_rgba(20,10,30,0.45)] backdrop-blur-xl"
-              : "border-transparent bg-transparent",
+              ? "border-fg/[0.08] bg-bg/70 pl-5 pr-2.5 shadow-[0_10px_40px_-20px_rgba(20,10,30,0.45)] backdrop-blur-xl"
+              : "border-transparent bg-transparent px-0",
           )}
         >
           <Link href="/" onClick={(e) => go(e, "/")} aria-label="SquashCode home" className="relative z-[70] flex shrink-0 items-center" data-cursor="link">
-            <Image src="/brand/logo-ink.png" alt="SquashCode" width={154} height={30} priority className="h-[26px] w-auto lg:h-[30px] dark:hidden" />
-            <Image src="/brand/logo.png" alt="SquashCode" width={154} height={30} priority className="hidden h-[26px] w-auto lg:h-[30px] dark:block" />
+            <Image src="/brand/logo-ink.png" alt="SquashCode" width={154} height={30} priority className="h-[26px] w-auto lg:h-[30px]" />
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
@@ -138,7 +138,6 @@ export function Nav() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <ThemeToggle className="relative z-[70]" />
             <span className="hidden sm:block">
               <Button href="/contact" size="md" icon="none" className="h-11 px-5">
                 Get Started

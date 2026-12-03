@@ -6,7 +6,7 @@ import dynamic from "next/dynamic";
 import { useGSAP } from "@gsap/react";
 import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
 import { intro, proof, testimonials } from "@/lib/content";
-import { useDarkTheme, useIsLarge } from "@/lib/hooks";
+import { useIsLarge } from "@/lib/hooks";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { LocalCanvas } from "@/components/three/LocalCanvas";
 
@@ -114,7 +114,6 @@ function ProofCard({ card }: { card: (typeof proof)[number] }) {
 export function Intro() {
   const root = useRef<HTMLElement>(null);
   const large = useIsLarge();
-  const dark = useDarkTheme();
   const paragraphs = useMemo(() => intro.paragraphs.map((p) => p.split(" ")), []);
 
   useGSAP(
@@ -131,7 +130,7 @@ export function Intro() {
         gsap.set(ins, { opacity: 0, y: 44, scaleX: 0.988, scaleY: 1.03, filter: "blur(6px)", transformOrigin: "50% 100%" });
         gsap.set(el.querySelectorAll(".proof-bit"), { opacity: 0, y: 14 });
         const enter = gsap.timeline({ paused: true });
-        enter.to(ins, { opacity: 1, y: 0, scaleX: 1, scaleY: 1, filter: "blur(0px)", duration: 1.1, ease: "power2.out", stagger: 0.12 });
+        enter.to(ins, { opacity: 1, y: 0, scaleX: 1, scaleY: 1, filter: "blur(0px)", duration: 1.1, ease: "power2.out", stagger: 0.12, clearProps: "filter" }); // a leftover filter would flatten the 3D flip
         cards.forEach((c, i) => enter.to(c.querySelectorAll(".proof-bit"), { opacity: 1, y: 0, duration: 0.8, ease: "power2.out", stagger: 0.08 }, 0.25 + i * 0.12));
         ScrollTrigger.create({ trigger: el.querySelector(".proof-row"), start: "top 85%", once: true, onEnter: () => enter.play() });
       }
@@ -204,7 +203,8 @@ export function Intro() {
       // the 3D trio arrives with the panel so it never sits empty
       if (trio) tl.to(trio, { opacity: 1, scale: 1, duration: 1.2, ease: "power2.out" }, 1.2);
       cards.forEach((c, i) => tl.to(c, { ...fan[i % 3], duration: 1.4, ease: "power1.out" }, 0));
-      tl.to(cards, { y: "-=120", scale: 0.9, opacity: 0, filter: "blur(4px)", duration: 0.8, stagger: 0.06 }, 1.3);
+      // Twain: the cards tuck *down* under the rising panel (they come back out of it at the end)
+      tl.to(cards, { y: "+=150", scale: 0.9, opacity: 0, filter: "blur(4px)", duration: 0.8, stagger: 0.06 }, 1.3);
 
       // 3. one line -> staircase -> stacked left
       tl.to(title, { scale: 1, duration: 1, ease: "power2.inOut" }, 2.2);
@@ -254,13 +254,56 @@ export function Intro() {
       // 5. read the paragraph
       const proxy = { p: 0 };
       tl.to(proxy, { p: 1, duration: 3.4, onUpdate: () => read(proxy.p) }, 5.2);
-      tl.to({}, { duration: 0.4 });
+
+      // 6. Twain-style reprise: the panel slides away and the three cards come back out from under its
+      //    bottom edge as a tilted stack, rise to the centre and straighten, fan out into a row, then
+      //    flip one by one to show the client's words.
+      const stageH = stage.clientHeight;
+      const row = el.querySelector<HTMLElement>(".proof-row")!;
+      const rowTop = row.getBoundingClientRect().top - stage.getBoundingClientRect().top;
+      const cardW = cards[0].offsetWidth;
+      const cardH = cards[0].offsetHeight;
+      const midY = stageH / 2 - (rowTop + cardH / 2) + 20; // row centred in the screen (a little below the header)
+      const rowMid = row.offsetWidth / 2;
+      const toCentre = cards.map((c) => rowMid - (c.offsetLeft + cardW / 2)); // x that puts each card on the stack
+      // 3D tilt of each card in the stack as it comes out (clearly turned, like Twain's)
+      const stackTilt = [
+        { rotation: -10, rotationX: 38, rotationY: -26, x: -22, y: 30 },
+        { rotation: 6, rotationX: 38, rotationY: -18, x: 16, y: 12 },
+        { rotation: -3, rotationX: 38, rotationY: -10, x: 0, y: 0 },
+      ];
+      const ins = cards.map((c) => c.querySelector<HTMLElement>(".proof-card__in")!);
+      // where the panel's bottom edge is when it rests (stage coords)
+      const panelBottom = panel.getBoundingClientRect().bottom - stage.getBoundingClientRect().top - (Number(gsap.getProperty(panel, "y")) || 0);
+      const R = 8.7;
+      const EXIT = 2.8; // the panel scrolls away at an even pace
+      tl.set(ins, { filter: "none" }, R); // filters flatten 3D: make sure the flip can show the back face
+      tl.to(panel, { y: -stageH * 1.08, duration: EXIT, ease: "none" }, R);
+      cards.forEach((c, i) => {
+        const k = stackTilt[i % 3];
+        // start tucked behind the panel's bottom edge (under the last paragraph), so the panel reveals them
+        const startY = panelBottom - rowTop - cardH * 0.55 + k.y;
+        tl.set(
+          c,
+          { opacity: 1, filter: "blur(0px)", scale: 0.8, x: toCentre[i] + k.x, y: startY, rotation: k.rotation, rotationX: k.rotationX, rotationY: k.rotationY, transformPerspective: 1200 },
+          R,
+        )
+          // rise slower than the panel, turning as they come out
+          .to(c, { y: midY + k.y * 0.5, rotationX: 14, rotationY: k.rotationY * -0.4, rotation: k.rotation * 0.6, scale: 0.88, duration: EXIT + 0.2, ease: "power1.out" }, R + 0.15 + i * 0.05)
+          // straighten, still stacked
+          .to(c, { rotation: k.rotation * 0.25, rotationX: 0, rotationY: 0, scale: 0.95, duration: 0.9, ease: "power2.inOut" }, R + EXIT + 0.2)
+          // fan out into a row
+          .to(c, { x: 0, y: midY, rotation: 0, scale: 1, duration: 1.1, ease: "power3.inOut" }, R + EXIT + 1.1 + i * 0.04);
+      });
+      // flip to the testimonial side, one after another
+      tl.to(ins, { rotationY: 180, duration: 0.9, ease: "power2.inOut", stagger: 0.18 }, R + EXIT + 2.3);
+      tl.to({}, { duration: 0.7 });
     },
     { scope: root, dependencies: [large], revertOnUpdate: true },
   );
 
   return (
-    <section id="about" ref={root} aria-label="Introducing SquashCode" className="relative lg:h-[520vh]">
+    <section id="about" ref={root} aria-label="Introducing SquashCode" className="relative lg:h-[840vh]">
       <div className="intro-stage relative lg:sticky lg:top-0 lg:h-screen lg:overflow-hidden">
         {/* proof cards */}
         <div className="pt-6 pb-10 lg:absolute lg:inset-x-0 lg:top-[14vh] lg:pt-0 lg:pb-0">
@@ -298,7 +341,7 @@ export function Intro() {
                 </h2>
                 <div className="intro-trio relative mt-10 h-56 sm:h-64 lg:h-[32vh] lg:min-h-[240px]">
                   <LocalCanvas className="absolute inset-0 lg:-left-[6%] lg:w-[112%]">
-                    <IntroTrio dark={dark} />
+                    <IntroTrio />
                   </LocalCanvas>
                 </div>
               </div>

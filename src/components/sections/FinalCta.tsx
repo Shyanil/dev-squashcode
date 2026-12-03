@@ -45,7 +45,7 @@ export function FinalCta({ title = cta.title, text = cta.text }: { title?: strin
         <Reveal>
           <Eyebrow>Let’s build together</Eyebrow>
         </Reveal>
-        <SplitHeading as="h2" className="display-xl mt-6 max-w-[16ch]">
+        <SplitHeading as="h2" className="display-lg mt-6 max-w-[18ch]">
           {title}
         </SplitHeading>
         <Reveal>

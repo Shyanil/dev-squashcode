@@ -33,8 +33,7 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-4">
             <Link href="/" aria-label="SquashCode home" className="inline-block">
-              <Image src="/brand/logo-ink.png" alt="SquashCode" width={170} height={33} className="h-8 w-auto dark:hidden" />
-              <Image src="/brand/logo.png" alt="SquashCode" width={170} height={33} className="hidden h-8 w-auto dark:block" />
+              <Image src="/brand/logo-ink.png" alt="SquashCode" width={170} height={33} className="h-8 w-auto" />
             </Link>
             <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-ink-2">{site.description}</p>
             <div className="mt-7 flex gap-3">

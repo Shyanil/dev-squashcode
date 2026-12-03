@@ -63,10 +63,12 @@ export const hero = {
   title: ["Good Marketing Gets Attention.", "Great Marketing Drives Growth."],
   /** two-line hero headline: line 1, then line 2 + the morphing word */
   headline: ["Great marketing", "drives"],
-  morph: ["growth.", "leads.", "sales.", "brands."],
-  text: "We combine creativity, technology and performance-driven strategies to help ambitious businesses grow, connect with customers and achieve measurable results.",
-  primary: { label: "Let's Talk Growth", href: site.calendly },
-  secondary: { label: "Explore Our Work", href: "#work" },
+  morph: ["leads.", "bookings.", "walk-ins.", "sales."],
+  /** small label above the headline */
+  badge: "Real estate marketing agency",
+  text: "We help developers, builders and brokers sell projects faster with Meta and Google lead campaigns, launch creatives and property websites that turn enquiries into site visits.",
+  primary: { label: "Book a free strategy call", href: site.calendly },
+  secondary: { label: "See real estate work", href: "#work" },
 };
 
 export const clients = [
@@ -136,7 +138,7 @@ export const services: Service[] = [
     description:
       "Tailored SEO campaigns backed by transparent data reporting, built to win rankings and defend them through every algorithm update.",
     deliverables: ["Technical SEO", "Content strategy", "Authority building", "Rank defence"],
-    hue: 340,
+    hue: 168,
   },
   {
     id: "ppc",
@@ -146,7 +148,7 @@ export const services: Service[] = [
     description:
       "The top three ads on a search page take 46% of the clicks. We build and optimise paid campaigns that put you there and keep the cost per lead honest.",
     deliverables: ["Google Ads", "Meta Ads", "Landing pages", "Conversion tracking"],
-    hue: 320,
+    hue: 38,
   },
   {
     id: "social",
@@ -156,7 +158,7 @@ export const services: Service[] = [
     description:
       "Campaign strategy, content and design that turn feeds into communities and followers into customers.",
     deliverables: ["Content calendars", "Creative design", "Community management", "Paid social"],
-    hue: 300,
+    hue: 340,
   },
   {
     id: "email",
@@ -166,7 +168,7 @@ export const services: Service[] = [
     description:
       "We plan, build and deploy automated email programs designed to increase customer lifetime value, not just open rates.",
     deliverables: ["Lifecycle flows", "Newsletter design", "Segmentation", "CRM integration"],
-    hue: 280,
+    hue: 262,
   },
   {
     id: "web",
@@ -176,7 +178,7 @@ export const services: Service[] = [
     description:
       "Conversion-ready websites engineered for speed, search and storytelling, from launch landing pages to full-scale platforms.",
     deliverables: ["Next.js & React", "WordPress", "Landing pages", "Core Web Vitals"],
-    hue: 262,
+    hue: 212,
   },
   {
     id: "app",
@@ -186,7 +188,7 @@ export const services: Service[] = [
     description:
       "Mobile and web applications designed around the user and built to scale with your business.",
     deliverables: ["iOS & Android", "Web apps", "API integration", "Ongoing support"],
-    hue: 248,
+    hue: 190,
   },
   {
     id: "brand",
@@ -196,7 +198,7 @@ export const services: Service[] = [
     description:
       "Identity systems, campaign creative and brand assets that make every touchpoint feel unmistakably yours.",
     deliverables: ["Brand identity", "Campaign creative", "Social creatives", "Print & packaging"],
-    hue: 350,
+    hue: 14,
   },
   {
     id: "b2b",
@@ -206,7 +208,7 @@ export const services: Service[] = [
     description:
       "Account-based outreach and funnel systems that keep a predictable flow of qualified leads reaching your sales team.",
     deliverables: ["ICP research", "Outreach systems", "Funnel design", "Lead qualification"],
-    hue: 330,
+    hue: 140,
   },
 ];
 

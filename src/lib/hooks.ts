@@ -55,19 +55,3 @@ export function useWebGL(): boolean {
   }, []);
   return ok;
 }
-
-
-function subscribeTheme(cb: () => void) {
-  const mo = new MutationObserver(cb);
-  mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  return () => mo.disconnect();
-}
-
-/** true while the site is in dark mode (data-theme="dark" on <html>). */
-export function useDarkTheme(): boolean {
-  return useSyncExternalStore(
-    subscribeTheme,
-    () => document.documentElement.dataset.theme === "dark",
-    () => false,
-  );
-}

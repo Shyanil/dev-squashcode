@@ -3,7 +3,7 @@ import { Cursor } from "@/components/ui/Cursor";
 import { StageDots } from "@/components/ui/StageDots";
 import { Preloader } from "@/components/sections/Preloader";
 import { Nav } from "@/components/sections/Nav";
-import { Hero } from "@/components/sections/Hero";
+import { Hero, HeroPhotoMobile } from "@/components/sections/Hero";
 import { TrustedBy } from "@/components/sections/TrustedBy";
 import { Intro } from "@/components/sections/Intro";
 import { Services } from "@/components/sections/Services";
@@ -27,6 +27,7 @@ export default function HomePage() {
         <main id="main">
           <Hero />
           <TrustedBy />
+          <HeroPhotoMobile />
           <Intro />
           <Services />
           <Approach />

@@ -137,8 +137,7 @@ export function Preloader() {
         {/* bottom row: wordmark + flipping word, giant counter */}
         <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 px-5 pb-6 sm:px-10 sm:pb-8 lg:px-16 lg:pb-10">
           <div className="pre-meta flex flex-col gap-3">
-            <Image src="/brand/wordmark-ink.png" alt="SquashCode" width={173} height={27} priority className="h-5 w-auto lg:h-6 dark:hidden" />
-            <Image src="/brand/wordmark.png" alt="" width={173} height={27} priority className="hidden h-5 w-auto lg:h-6 dark:block" />
+            <Image src="/brand/wordmark-ink.png" alt="SquashCode" width={173} height={27} priority className="h-5 w-auto lg:h-6" />
             <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">
               <span className="size-1.5 rounded-full bg-pink" />
               <span>Building</span>

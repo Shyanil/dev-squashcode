@@ -58,7 +58,7 @@ export function PageHero({
           <Reveal trigger="ready">
             <Eyebrow>{eyebrow}</Eyebrow>
           </Reveal>
-          <SplitHeading as="h1" start="ready" className="display-xl mt-6 max-w-[15ch]">
+          <SplitHeading as="h1" start="ready" className="display-lg mt-6 max-w-[18ch]">
             {title}
           </SplitHeading>
           {text && (

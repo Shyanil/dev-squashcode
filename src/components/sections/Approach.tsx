@@ -30,7 +30,7 @@ function StagePanel({ index }: { index: number }) {
       </span>
       <div className="flex gap-1.5">
         {approach.stages.map((x, i) => (
-          <span key={x.index} className={cn("h-1 flex-1 rounded-full transition-colors duration-500", i <= index ? "bg-gradient-to-r from-pink-2 to-violet" : "bg-fg/10")} />
+          <span key={x.index} className={cn("h-1 flex-1 rounded-full transition-colors duration-500", i <= index ? "bg-gradient-to-r from-pink-2 via-violet to-sky" : "bg-fg/10")} />
         ))}
       </div>
       <span className="mt-6 block font-mono text-xs tracking-[0.2em] text-pink-2">
@@ -125,7 +125,8 @@ function Desktop() {
               <defs>
                 <linearGradient id="trail-grad" x1="0" x2="1">
                   <stop offset="0" stopColor="#ff4d8a" />
-                  <stop offset="1" stopColor="#8b6bff" />
+                  <stop offset="0.55" stopColor="#8b6bff" />
+                  <stop offset="1" stopColor="#3b8bff" />
                 </linearGradient>
                 <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
                   <feGaussianBlur stdDeviation="6" result="b" />
@@ -207,7 +208,7 @@ function Mobile() {
         </Reveal>
         <div className="rail relative mt-12 pl-10">
           <div className="absolute bottom-6 left-[11px] top-2 w-px bg-fg/10">
-            <div className="rail-fill absolute inset-0 origin-top bg-gradient-to-b from-pink-2 to-violet" />
+            <div className="rail-fill absolute inset-0 origin-top bg-gradient-to-b from-pink-2 via-violet to-sky" />
           </div>
           <ol className="flex flex-col gap-10">
             {approach.stages.map((s) => (
