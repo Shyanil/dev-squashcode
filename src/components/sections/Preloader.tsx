@@ -13,6 +13,8 @@ function markReady() {
   window.dispatchEvent(new Event("sq:ready"));
 }
 
+export const INTRO_KEY = "sc-intro-seen";
+
 const WORDS = ["Strategy", "Creativity", "Technology", "Growth"];
 const COLS = 6;
 const R = 64;
@@ -34,8 +36,20 @@ export function Preloader() {
       const el = root.current;
       if (!el) return;
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduced) {
-        el.remove();
+      // the intro plays on the first visit only (the head script hides it before paint on later visits)
+      // (decided from the flag captured at page load, so a re-run of this effect can't skip a first visit)
+      const seen = document.documentElement.dataset.introSeen === "1";
+      try {
+        localStorage.setItem(INTRO_KEY, "1");
+      } catch {}
+      // hide, never remove: the node belongs to React, and removing it by hand breaks
+      // the next navigation ("insertBefore / removeChild: not a child of this node")
+      const hide = () => {
+        el.style.display = "none";
+        el.setAttribute("inert", "");
+      };
+      if (reduced || seen) {
+        hide();
         markReady();
         return;
       }
@@ -54,7 +68,7 @@ export function Preloader() {
         defaults: { ease: "power3.out" },
         onComplete: () => {
           html.style.overflow = "";
-          el.remove();
+          hide();
         },
       });
 
@@ -97,7 +111,7 @@ export function Preloader() {
   );
 
   return (
-    <div ref={root} aria-hidden className="fixed inset-0 z-[1000] overflow-hidden">
+    <div ref={root} aria-hidden data-preloader className="preloader fixed inset-0 z-[1000] overflow-hidden">
       {/* shutters: pink layer behind, page-coloured layer on top */}
       <div className="absolute inset-0 flex">
         {Array.from({ length: COLS }, (_, i) => (

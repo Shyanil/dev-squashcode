@@ -13,6 +13,10 @@ import { Button } from "@/components/ui/Button";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { ArrowUpRight } from "@/components/ui/Icons";
 import { cn } from "@/lib/utils";
+import { AdShowcase } from "@/components/sections/AdShowcase";
+
+/** projects left out of the home page (still listed on /work) */
+const HIDDEN_ON_HOME = new Set(["acrux-realcon"]);
 
 export function ProjectCard({ p }: { p: Project }) {
   const card = useRef<HTMLAnchorElement>(null);
@@ -97,9 +101,42 @@ export function ProjectCard({ p }: { p: Project }) {
   );
 }
 
-export function Work() {
+/** Compact website card for the home page's auto-scrolling row. */
+function SiteCard({ p }: { p: Project }) {
   return (
-    <section id="work" className="relative py-24 lg:py-36">
+    <Link href={`/work/${p.slug}`} data-cursor="view" className="group mx-3 block w-[19rem] shrink-0 sm:w-[24rem] lg:w-[28rem]">
+      <div className="relative aspect-[16/10] overflow-hidden rounded-[1.4rem] border border-line bg-white shadow-[0_24px_50px_-34px_rgba(42,20,58,0.45)]">
+        <div className="absolute inset-x-0 top-0 z-10 flex h-8 items-center gap-1.5 border-b border-fg/[0.06] bg-white/85 px-3.5 backdrop-blur-md">
+          <span className="size-2 rounded-full bg-fg/15" />
+          <span className="size-2 rounded-full bg-fg/15" />
+          <span className="size-2 rounded-full bg-fg/15" />
+          <span className="ml-2 truncate font-mono text-[10px] tracking-[0.1em] text-ink-3">{p.href.replace("https://", "")}</span>
+        </div>
+        <Image
+          src={p.image}
+          alt={`${p.title} website`}
+          fill
+          sizes="(min-width: 1024px) 448px, 384px"
+          className="object-cover object-top transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.04]"
+        />
+      </div>
+      <div className="mt-4 flex items-start justify-between gap-4 px-1">
+        <div className="min-w-0">
+          <h4 className="truncate font-display text-[1.2rem] font-medium tracking-[-0.02em] text-ink transition-colors group-hover:text-pink-2">{p.title}</h4>
+          <p className="mt-1 truncate text-[13px] text-ink-3">{p.sector}</p>
+        </div>
+        <span className="grid size-9 shrink-0 place-items-center rounded-full border border-fg/10 bg-white text-ink-2 transition-[background-color,color,transform] duration-500 ease-out-expo group-hover:-rotate-12 group-hover:bg-ink group-hover:text-white">
+          <ArrowUpRight className="size-4" />
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+export function Work() {
+  const homeSites = projects.filter((p) => !HIDDEN_ON_HOME.has(p.slug));
+  return (
+    <section id="work" className="relative overflow-x-clip bg-[linear-gradient(180deg,#f8f4ee_0%,#f3eee6_100%)] py-24 lg:py-36">
       <div className="container-x">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
@@ -111,18 +148,35 @@ export function Work() {
             </SplitHeading>
           </div>
           <Reveal className="lg:col-span-5 lg:pb-2">
-            <p className="lead">Live websites we have designed and built for real estate developers, advisors and brands. Every one of them is in production today.</p>
+            <p className="lead">Lead-generation campaigns on Meta and Google, and the websites they land on, for real estate developers, advisors and brands.</p>
           </Reveal>
         </div>
 
-        <ul className="mt-14 grid gap-10 lg:mt-20 lg:grid-cols-2 lg:gap-x-8 lg:gap-y-16">
-          {projects.map((p, i) => (
-            <li key={p.slug} className={cn(p.size === "wide" && "lg:col-span-2", i % 2 === 1 && p.size !== "wide" && "lg:mt-16")}>
-              <ProjectCard p={p} />
-            </li>
-          ))}
-        </ul>
-        <Reveal className="mt-14 flex justify-center lg:mt-20">
+        <div className="mt-14 lg:mt-20">
+          <AdShowcase />
+        </div>
+
+        <div className="mt-20 lg:mt-28">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-pink-2">Websites</p>
+          <h3 className="mt-2 font-display text-[1.6rem] font-medium tracking-[-0.02em] text-ink lg:text-[1.9rem]">Live sites we have designed and built</h3>
+        </div>
+      </div>
+
+      {/* one auto-scrolling row of live sites (pauses on hover so a card can be clicked) */}
+      <div className="marquee mt-8 overflow-hidden py-4 [mask-image:linear-gradient(90deg,transparent,black_5%,black_95%,transparent)]">
+        <div className="marquee-track items-start" style={{ animationDuration: "55s" }}>
+          {[0, 1, 2].map((copy) =>
+            homeSites.map((p) => (
+              <div key={`${copy}-${p.slug}`} aria-hidden={copy > 0 || undefined} inert={copy > 0 || undefined}>
+                <SiteCard p={p} />
+              </div>
+            )),
+          )}
+        </div>
+      </div>
+
+      <div className="container-x">
+        <Reveal className="mt-10 flex justify-center lg:mt-14">
           <Button href="/work" size="lg" variant="ghost">View all projects</Button>
         </Reveal>
       </div>

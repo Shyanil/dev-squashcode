@@ -50,9 +50,8 @@ export const sections = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
   { id: "services", label: "Services" },
-  { id: "approach", label: "Approach" },
-  { id: "work", label: "Work" },
   { id: "why", label: "Why us" },
+  { id: "work", label: "Work" },
   { id: "results", label: "Results" },
   { id: "testimonials", label: "Clients" },
   { id: "contact", label: "Contact" },
@@ -255,6 +254,43 @@ export type Project = {
   size: "wide" | "half";
 };
 
+/** Client wall ("Our clients" section): every brand we work with, filterable by city. */
+export type Brand = { name: string; city: string; url?: string; logo?: { src: string; w: number; h: number } };
+export const brandCities = ["Kolkata", "Raipur", "Jamshedpur", "Siliguri", "Guwahati", "Indore", "Bhubaneswar", "Pune", "Pan-India"] as const;
+export const brands: Brand[] = [
+  { name: "Auricas", city: "Kolkata", url: "https://www.auricas.in/", logo: { src: "/clients/auricas-light.png", w: 387, h: 93 } },
+  { name: "Nevada by Auricas", city: "Kolkata", url: "https://www.auricas.in/nevada-landing-page/", logo: { src: "/clients/auricas-nevada-light.png", w: 172, h: 35 } },
+  { name: "NS Alti-Level", city: "Siliguri", url: "https://www.nsaltilevel.com/", logo: { src: "/clients/ns-alti-level.png", w: 640, h: 251 } },
+  { name: "Khushi Realcon", city: "Raipur", url: "https://khushirealcon.com/residential-projects/khushi-capella/", logo: { src: "/clients/khushi-realcon.png", w: 378, h: 113 } },
+  { name: "Aakash India", city: "Jamshedpur", url: "https://aakashindia.in/", logo: { src: "/clients/aakash-india-light.png", w: 422, h: 113 } },
+  { name: "Aakash Nirvana", city: "Jamshedpur", url: "https://nirvana.aakashindia.in/", logo: { src: "/clients/aakash-nirvana.png", w: 640, h: 233 } },
+  { name: "Benchmark Developers", city: "Kolkata", url: "https://benchmark-developers.com/", logo: { src: "/clients/benchmark.png", w: 640, h: 149 } },
+  { name: "Sumeet Urban Nest", city: "Raipur", url: "https://sumeeturbannest.com", logo: { src: "/clients/sumeet-urban-nest-light.png", w: 240, h: 97 } },
+  { name: "Sumeet Infracon", city: "Raipur", url: "https://sumeetinfracon.com" },
+  { name: "Aranya by Rang Homes", city: "Guwahati", url: "https://aranya-lp.tanujdh.workers.dev/", logo: { src: "/clients/aranya.png", w: 480, h: 252 } },
+  { name: "Subham Group", city: "Guwahati", logo: { src: "/clients/subham-light.png", w: 208, h: 62 } },
+  { name: "Taychi Properties", city: "Kolkata", logo: { src: "/clients/taychi-light.png", w: 798, h: 160 } },
+  { name: "Maadhavam Realty", city: "Kolkata", url: "https://maadhavamrealty.com", logo: { src: "/clients/maadhavam.png", w: 394, h: 152 } },
+  { name: "Ruchi Realty", city: "Indore", url: "https://ruchirealty.com", logo: { src: "/clients/ruchi-realty.png", w: 558, h: 240 } },
+  { name: "Acrux Realcon", city: "Bhubaneswar", url: "https://acruxrealcon.in" },
+  { name: "Cash Flow With Property", city: "Kolkata", logo: { src: "/clients/cashflow-light.png", w: 533, h: 160 } },
+  { name: "South Point", city: "Kolkata", url: "https://southpoint.ac.in/", logo: { src: "/clients/south-point.png", w: 388, h: 320 } },
+  { name: "Calcutta Management Association", city: "Kolkata", url: "https://www.cmakolkata.in/", logo: { src: "/clients/cma-light.png", w: 466, h: 160 } },
+  { name: "Tagore House", city: "Kolkata", url: "https://tagorehouse.org/", logo: { src: "/clients/tagore-house.png", w: 550, h: 320 } },
+  { name: "Ganges Jute", city: "Kolkata", url: "https://gangesjute.com/", logo: { src: "/clients/ganges-jute-light.png", w: 640, h: 300 } },
+  { name: "Polyhive", city: "Kolkata", url: "https://polyhive.com/", logo: { src: "/clients/polyhive.png", w: 234, h: 88 } },
+  { name: "Anges", city: "Kolkata", url: "https://www.angesbags.com/", logo: { src: "/clients/anges.png", w: 482, h: 320 } },
+  { name: "Salient", city: "Kolkata", url: "https://salient.co.in/", logo: { src: "/clients/salient.png", w: 320, h: 320 } },
+  { name: "Humming", city: "Kolkata", url: "https://humming.co.in/", logo: { src: "/clients/humming.png", w: 455, h: 225 } },
+  { name: "The Space Ink", city: "Kolkata", url: "https://thespace.ink/", logo: { src: "/clients/spaceink-light.png", w: 497, h: 89 } },
+  { name: "Banglalive", city: "Kolkata", url: "https://banglalive.com/" },
+  { name: "Banglalive Store", city: "Kolkata", url: "https://banglalivestore.com/", logo: { src: "/clients/banglalive-store.png", w: 640, h: 157 } },
+  { name: "Manufactur3D", city: "Pune", url: "https://manufactur3dmag.com/", logo: { src: "/clients/manufactur3d-light.png", w: 640, h: 85 } },
+  { name: "Panasonic", city: "Pan-India", logo: { src: "/clients/panasonic-light.png", w: 1046, h: 160 } },
+  { name: "Dabur", city: "Pan-India", logo: { src: "/clients/dabur-light.png", w: 179, h: 160 } },
+  { name: "Steinbeis", city: "Pan-India", logo: { src: "/clients/steinbeis-light.png", w: 787, h: 160 } },
+];
+
 export const projects: Project[] = [
   {
     slug: "ruchi-realty",
@@ -343,28 +379,51 @@ export const why = {
     },
     {
       index: "03",
+      title: "Commitment to quality",
+      text: "Clockwork precision on deadlines and standards that do not slip when the timeline gets tight.",
+      motif: "bars",
+    },
+    {
+      index: "04",
       title: "Technical expertise",
       text: "Marketers who ship code and engineers who understand funnels. Modern stacks, measured properly.",
       motif: "grid",
     },
     {
-      index: "04",
+      index: "05",
       title: "Customized strategies",
       text: "No templates. Each plan is built around your market, your margins and your growth stage.",
       motif: "path",
     },
     {
-      index: "05",
+      index: "06",
       title: "Transparent communication",
       text: "Clear commitments, open reporting and no surprises. You always know what is being done and why.",
       motif: "waves",
     },
-    {
-      index: "06",
-      title: "Commitment to quality",
-      text: "Clockwork precision on deadlines and standards that do not slip when the timeline gets tight.",
-      motif: "bars",
-    },
+  ],
+};
+
+/**
+ * Google Business Profile reviews, copied word for word from the public profile (Dec 2026).
+ * Only client reviews with full text; staff/intern reviews and empty ones are left out.
+ * Years are from Google's "x years ago" as of Dec 2026.
+ */
+export const googleReviews = {
+  rating: 4.8,
+  count: 50,
+  url: "https://www.google.com/search?q=squashcode#lrd=0x3a027a0a495fe761:0x1f49f763dfc4bd15,1,,,,",
+  items: [
+    { name: "Tiyasha Naskar", year: 2022, text: "SquashCode provided a unique perspective in everything. Just when we thought their work couldn't get any better, our organization was continually impressed by the results they produced. It's the best digital marketing agency in Kolkata." },
+    { name: "Sathya logan", year: 2025, text: "After trying several agencies, SquashCode’s customised paid advertisement strategy finally delivered the improvements we needed. Our online engagement increased noticeably. The initial phase took a little getting used to, but the long-term benefits have been well worth it." },
+    { name: "TS Official", year: 2022, text: "SquashCode played a crucial role in our company's success. It's amazing how they paid attention to detail in every work. Among several digital marketing agencies in Kolkata, SquashCode is one of the best." },
+    { name: "Blurr Skincare", year: 2022, text: "SquashCode is always to show initiative. They came up with fantastic ideas about marketing and branding our product. It's the best digital marketing agency in Kolkata." },
+    { name: "Arshad Ansari", year: 2021, text: "They are very professional when it comes to there work. It was a pleasure working with squashCode. I find it the best digital marketing company in kolkata." },
+    { name: "Md Nasir", year: 2022, text: "SquashCode saw all the projects through from conception to completion. I would say, it's the best digital marketing agency in Kolkata." },
+    { name: "Mr. RTR", year: 2022, text: "Thank you so much to outrank my competitors with the best work done. Highly recommended." },
+    { name: "Kathakali Mondal", year: 2022, text: "Outstanding agency, I have got great results on my business page. They are one of the best digital marketing agency in Kolkata." },
+    { name: "Kiruthika", year: 2022, text: "Good analysis and team effort helps to deliver the best outcome in my business. Thank you so much." },
+    { name: "Nithyabala S", year: 2022, text: "We have successfully done SEO services by this best digital marketing company in kolkata. To be honest, highly impressed." },
   ],
 };
 

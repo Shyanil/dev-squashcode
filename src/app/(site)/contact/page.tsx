@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { twoTone } from "@/lib/two-tone";
 import { site } from "@/lib/content";
 import { PageHero } from "@/components/layout/PageHero";
 import { Section } from "@/components/layout/Section";
@@ -29,7 +30,7 @@ export default function ContactPage() {
       <Section className="pt-4 lg:pt-8">
         <div className="grid gap-6 lg:grid-cols-12">
           <Reveal className="panel noise p-7 sm:p-10 lg:col-span-7 lg:p-14">
-            <h2 className="display-md">Start a project</h2>
+            <h2 className="display-md">{twoTone("Start a project")}</h2>
             <p className="mt-3 text-ink-2">A few details help us come prepared.</p>
             <div className="mt-10">
               <ContactForm />

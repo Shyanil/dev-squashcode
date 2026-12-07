@@ -1,262 +1,345 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import dynamic from "next/dynamic";
-import { useGSAP } from "@gsap/react";
-import { gsap } from "@/lib/gsap";
-import { scrollState } from "@/lib/scroll-state";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { services } from "@/lib/content";
-import { useIsLarge } from "@/lib/hooks";
-import { useLenis } from "@/components/providers/SmoothScroll";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
 import { SplitHeading } from "@/components/ui/SplitHeading";
-import Link from "next/link";
-import { ArrowRight, glyphs, Plus } from "@/components/ui/Icons";
-import { Scene } from "@/components/three/Scene";
+import { ArrowRight, glyphs } from "@/components/ui/Icons";
 import { cn } from "@/lib/utils";
-
-const ServicesOrbit = dynamic(() => import("@/components/three/ServicesOrbit").then((m) => m.ServicesOrbit), { ssr: false });
+import { ScrollTrigger } from "@/lib/gsap";
+import { useLenis } from "@/components/providers/SmoothScroll";
 
 const COUNT = services.length;
+/** seconds each service stays in front before the carousel turns by itself */
+const DWELL = 5;
+const pad = (n: number) => String(n).padStart(2, "0");
+/** signed distance from the front card, wrapped so the ring has no end */
+const offset = (i: number, active: number) => {
+  let d = (((i - active) % COUNT) + COUNT) % COUNT;
+  if (d > COUNT / 2) d -= COUNT;
+  return d;
+};
 
 /**
- * One tall story card (WAX "customer stories" style). Shows a generated photo from
- * /public/services/<id>.webp once it exists; until then a tinted placeholder. Hover
- * widens the card and swaps the photo for the details.
+ * Services as a centred carousel: the open service stands in the middle with its photo and
+ * details, the others sit flat on both sides, a little smaller and dimmed. A soft
+ * glow behind it takes the colour of the open service. It turns by itself (paused on hover
+ * and off screen), and can be dragged, swiped, clicked or driven with the arrows.
+ * On desktop the section stays pinned while you scroll, and scrolling turns the carousel
+ * one service at a time (no autoplay there).
  */
-function StoryCard({ index }: { index: number }) {
-  const s = services[index];
-  const Glyph = glyphs[s.id as keyof typeof glyphs];
-  const [img, setImg] = useState<"loading" | "ok" | "none">("loading");
-
-  return (
-    <article className="svc-card group" style={{ ["--hue" as string]: s.hue }} data-cursor="link">
-      <div className="svc-card__media">
-        {/* eslint-disable-next-line @next/next/no-img-element -- optional local asset, falls back to the placeholder */}
-        <img
-          src={`/services/${s.id}.webp`}
-          alt=""
-          className={cn("svc-card__img", img === "ok" ? "opacity-100" : "opacity-0")}
-          onLoad={() => setImg("ok")}
-          onError={() => setImg("none")}
-        />
-        {img !== "ok" && (
-          <div className="svc-card__ph" aria-hidden>
-            <Glyph className="size-14 opacity-80" />
-            <span className="font-mono text-[10px] tracking-[0.22em] opacity-70">IMAGE {s.index}</span>
-          </div>
-        )}
-        <div className="svc-card__shade" aria-hidden />
-      </div>
-
-      <div className="svc-card__label">
-        <span className="font-mono text-[11px] tracking-[0.22em] text-white/70">{s.index}</span>
-        <h3 className="mt-2 font-display text-[1.5rem] font-medium leading-[1.08] tracking-[-0.02em] text-white xl:text-[1.7rem]">{s.title}</h3>
-      </div>
-
-      <div className="svc-card__detail">
-        <div className="flex items-center justify-between">
-          <span className="grid size-11 place-items-center rounded-full border border-line-2 bg-white" style={{ color: `hsl(${s.hue} 70% 42%)` }}>
-            <Glyph className="size-5" />
-          </span>
-          <span className="font-mono text-[11px] tracking-[0.22em] text-ink-3">
-            {s.index} / {String(COUNT).padStart(2, "0")}
-          </span>
-        </div>
-        <div>
-          <h3 className="font-display text-[1.6rem] font-medium leading-[1.08] tracking-[-0.02em] text-ink">{s.title}</h3>
-          <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{s.description}</p>
-          <ul className="mt-5 flex flex-wrap gap-2">
-            {s.deliverables.map((d) => (
-              <li key={d} className="rounded-full border border-line-2 bg-white/70 px-3 py-1 text-xs text-ink-2">
-                {d}
-              </li>
-            ))}
-          </ul>
-          <Link
-            href={`/services/${s.id}`}
-            className="mt-6 inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium text-white"
-            style={{ background: `hsl(${s.hue} 70% 40%)` }}
-          >
-            Explore {s.short}
-            <ArrowRight className="size-4" />
-          </Link>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-function DesktopStage() {
+export function Services() {
   const root = useRef<HTMLElement>(null);
-  const track = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ x: number; moved: boolean } | null>(null);
   const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [reduced, setReduced] = useState(false);
+  const [scrollMode, setScrollMode] = useState(false);
+  const st = useRef<ScrollTrigger | null>(null);
   const lenis = useLenis();
 
-  useGSAP(
-    () => {
-      const el = root.current;
-      const tr = track.current;
-      if (!el || !tr) return;
-      // how far the row has to travel so the last card ends at the container's right edge
-      const travel = () => Math.max(0, tr.scrollWidth - (tr.parentElement?.clientWidth ?? window.innerWidth));
-      let last = -1;
-      const tween = gsap.to(tr, {
-        x: () => -travel(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: el,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 0.6,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            scrollState.services = self.progress * (COUNT - 1);
-            scrollState.servicesProgress = self.progress;
-            const r = Math.round(self.progress * (COUNT - 1));
-            if (r !== last) {
-              last = r;
-              setActive(r);
-            }
-          },
-        },
-      });
-      return () => {
-        tween.scrollTrigger?.kill();
-        tween.kill();
-      };
-    },
-    { scope: root },
-  );
+  useEffect(() => {
+    const el = root.current;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReduced(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), {
+      threshold: 0.35,
+    });
+    if (el) io.observe(el);
+    return () => {
+      io.disconnect();
+      mq.removeEventListener("change", sync);
+    };
+  }, []);
 
-  const jump = useCallback(
-    (i: number) => {
-      const el = root.current;
-      if (!el) return;
-      const n = Math.max(0, Math.min(COUNT - 1, i));
-      const top = el.getBoundingClientRect().top + window.scrollY;
-      const span = el.offsetHeight - window.innerHeight;
-      const y = top + (span * n) / (COUNT - 1) + 2;
-      if (lenis?.current) lenis.current.scrollTo(y, { duration: 1.2, easing: (t) => 1 - Math.pow(1 - t, 4) });
+  // desktop: scrolling through the (pinned) section drives the carousel
+  useEffect(() => {
+    const mq = window.matchMedia(
+      "(min-width: 64rem) and (prefers-reduced-motion: no-preference)",
+    );
+    const sync = () => setScrollMode(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!scrollMode || !el) return;
+    const t = ScrollTrigger.create({
+      trigger: el,
+      start: "top top",
+      end: "bottom bottom",
+      onUpdate: (self) =>
+        setActive(Math.min(COUNT - 1, Math.floor(self.progress * COUNT))),
+    });
+    st.current = t;
+    ScrollTrigger.refresh();
+    return () => {
+      t.kill();
+      st.current = null;
+    };
+  }, [scrollMode]);
+
+  const go = (n: number) => {
+    const t = st.current;
+    if (scrollMode && t) {
+      // scroll to the middle of that service's slice of the pinned range
+      const i = Math.max(0, Math.min(COUNT - 1, n));
+      const y = t.start + ((i + 0.5) / COUNT) * (t.end - t.start);
+      if (lenis?.current) lenis.current.scrollTo(y, { duration: 0.9 });
       else window.scrollTo({ top: y, behavior: "smooth" });
-    },
-    [lenis],
-  );
+      return;
+    }
+    setActive(((n % COUNT) + COUNT) % COUNT);
+  };
+  const running = visible && !paused && !reduced && !scrollMode;
+
+  const onDown = (e: PointerEvent<HTMLDivElement>) => {
+    drag.current = { x: e.clientX, moved: false };
+  };
+  const onUp = (e: PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d) return;
+    const dx = e.clientX - d.x;
+    if (Math.abs(dx) > 50) {
+      d.moved = true;
+      go(active + (dx < 0 ? 1 : -1));
+    }
+  };
+
+  const s = services[active];
 
   return (
-    <section id="services" ref={root} className="scheme-plum relative" style={{ height: `${COUNT * 55}vh` }}>
-      <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden pt-[88px] pb-[5vh]">
-        <div aria-hidden className="pointer-events-none absolute -left-40 top-0 size-[38rem] rounded-full bg-[radial-gradient(closest-side,rgba(255,92,147,0.18),transparent_70%)] blur-3xl" />
-        <div aria-hidden className="pointer-events-none absolute -right-40 bottom-0 size-[40rem] rounded-full bg-[radial-gradient(closest-side,rgba(245,165,36,0.14),transparent_70%)] blur-3xl" />
+    <section
+      id="services"
+      ref={root}
+      className="relative"
+      style={scrollMode ? { height: `${COUNT * 50 + 100}svh` } : undefined}
+    >
+      <div
+        className={cn(
+          "relative overflow-hidden",
+          scrollMode
+            ? "sticky top-0 flex h-svh flex-col justify-center pt-20 pb-6"
+            : "py-24 lg:py-32",
+        )}
+      >
+        {/* glow in the open service's colour */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute top-[38%] left-1/2 -z-10 h-[34rem] w-[60rem] max-w-[140vw] -translate-x-1/2 rounded-full opacity-60 blur-[90px] transition-[background-color] duration-1000"
+          style={{ backgroundColor: `hsl(${s.hue} 85% 82%)` }}
+        />
 
-        <div className="container-x relative flex items-end justify-between gap-10">
-          <div>
-            <Reveal>
-              <Eyebrow index="02">Our Services</Eyebrow>
-            </Reveal>
-            <SplitHeading as="h2" className="display-md mt-5 max-w-[16ch]">
-              Everything a growing brand needs, under one roof.
-            </SplitHeading>
-          </div>
-          <div className="flex shrink-0 items-center gap-5 pb-2">
-            <span className="font-mono text-xs tracking-[0.22em] text-ink-3">
-              <span className="text-ink">{services[active].index}</span> / {String(COUNT).padStart(2, "0")}
-            </span>
-            <div className="flex gap-2">
-              <button type="button" aria-label="Previous service" onClick={() => jump(active - 1)} disabled={active === 0} className="svc-arrow">
+        <div className="container-x">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <Reveal>
+                <Eyebrow index="02">Our Services</Eyebrow>
+              </Reveal>
+              <SplitHeading
+                as="h2"
+                className="display-md mt-5 xl:whitespace-nowrap"
+              >
+                Everything a growing brand needs, under one roof.
+              </SplitHeading>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                aria-label="Previous service"
+                onClick={() => go(active - 1)}
+                className="svc-arrow"
+              >
                 <ArrowRight className="size-4 rotate-180" />
               </button>
-              <button type="button" aria-label="Next service" onClick={() => jump(active + 1)} disabled={active === COUNT - 1} className="svc-arrow">
+              <button
+                type="button"
+                aria-label="Next service"
+                onClick={() => go(active + 1)}
+                className="svc-arrow"
+              >
                 <ArrowRight className="size-4" />
               </button>
             </div>
           </div>
         </div>
 
-        <div className="container-x relative mt-[clamp(1.5rem,4vh,3rem)]">
-          <div ref={track} className="svc-track">
-            {services.map((s, i) => (
-              <StoryCard key={s.id} index={i} />
-            ))}
-          </div>
-          <div className="mt-6 h-px w-full bg-line">
-            <div className="h-px bg-pink-2 transition-[width] duration-500 ease-out-expo" style={{ width: `${((active + 1) / COUNT) * 100}%` }} />
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function MobileList() {
-  const [open, setOpen] = useState<string>(services[0].id);
-  return (
-    <section id="services" className="relative py-20">
-      <div className="container-x">
-        <Reveal>
-          <Eyebrow index="02">Our Services</Eyebrow>
-        </Reveal>
-        <SplitHeading as="h2" className="display-md mt-5">
-          Everything a growing brand needs, under one roof.
-        </SplitHeading>
-        <div className="relative mt-8 h-[46vh] min-h-[280px]">
-          <Scene className="absolute inset-0">
-            <ServicesOrbit autoplay />
-          </Scene>
-        </div>
-        <ul className="mt-6 flex flex-col border-t border-line">
-          {services.map((s) => {
-            const Glyph = glyphs[s.id as keyof typeof glyphs];
-            const on = open === s.id;
+        {/* the ring */}
+        <div
+          className={cn(
+            "svc-ring relative mx-auto mt-12 h-[30rem] w-full touch-pan-y select-none sm:h-[34rem]",
+            scrollMode
+              ? "lg:mt-[min(4rem,5svh)] lg:h-[min(36rem,calc(100svh-19rem))]"
+              : "lg:mt-16 lg:h-[36rem]",
+          )}
+          onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
+          onPointerLeave={() => setPaused(false)}
+          onPointerDown={onDown}
+          onPointerUp={onUp}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Services"
+        >
+          {services.map((sv, i) => {
+            const d = offset(i, active);
+            const a = Math.abs(d);
+            const front = d === 0;
+            const Glyph = glyphs[sv.id as keyof typeof glyphs];
             return (
-              <li key={s.id} className="border-b border-line">
-                <button
-                  type="button"
-                  onClick={() => setOpen(on ? "" : s.id)}
-                  aria-expanded={on}
-                  className="flex w-full items-center gap-4 py-4 text-left"
-                >
-                  <span className="font-mono text-[11px] tracking-[0.2em] text-pink-2">{s.index}</span>
-                  <span className="font-display text-xl font-medium tracking-[-0.01em]">{s.title}</span>
-                  <Plus className={cn("ml-auto size-5 shrink-0 text-ink-3 transition-transform duration-500 ease-out-expo", on && "rotate-45 text-ink")} />
-                </button>
-                <div className={cn("grid transition-[grid-template-rows] duration-500 ease-out-expo", on ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
-                  <div className="overflow-hidden">
-                    <div className="flex gap-4 pb-6">
-                      <span className="grid size-10 shrink-0 place-items-center rounded-full border border-fg/10" style={{ color: `hsl(${s.hue} 82% 54%)` }}>
-                        <Glyph className="size-5" />
-                      </span>
-                      <div>
-                        <p className="text-[15px] leading-relaxed text-ink-2">{s.description}</p>
-                        <ul className="mt-4 flex flex-wrap gap-2">
-                          {s.deliverables.map((d) => (
-                            <li key={d} className="rounded-full border border-fg/10 px-3 py-1 text-xs text-ink-2">
-                              {d}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+              <article
+                key={sv.id}
+                aria-hidden={!front}
+                className="svc-ring__card"
+                style={{
+                  transform:
+                    a === 0
+                      ? "none"
+                      : `translateX(calc(${Math.sign(d)} * (${(0.94 + (a - 1) * 0.88).toFixed(2)} * var(--w) + ${a} * var(--gap)))) scale(0.88)`,
+                  zIndex: 20 - a,
+                  opacity: a > 3 ? 0 : 1,
+                  pointerEvents: a > 3 ? "none" : "auto",
+                }}
+                onClick={() => {
+                  if (!front && !drag.current?.moved) go(i);
+                }}
+              >
+                <Image
+                  src={`/services/${sv.id}.webp`}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 420px, 80vw"
+                  draggable={false}
+                  className="object-cover"
+                />
+                <div
+                  aria-hidden
+                  className={cn(
+                    "absolute inset-0 transition-colors duration-700",
+                    front ? "bg-black/0" : "bg-[rgb(24_10_32/0.45)]",
+                  )}
+                />
+                <div
+                  aria-hidden
+                  className="absolute inset-0 bg-[linear-gradient(to_top,rgba(18,6,26,0.92),rgba(18,6,26,0.35)_45%,rgba(18,6,26,0)_70%)]"
+                />
+
+                <div className="absolute inset-x-5 top-5 flex items-center justify-between">
+                  <span className="grid size-10 place-items-center rounded-full border border-white/30 bg-white/15 text-white backdrop-blur-md">
+                    <Glyph className="size-[18px]" />
+                  </span>
+                  <span className="font-mono text-[11px] tracking-[0.22em] text-white/80">
+                    {sv.index} / {pad(COUNT)}
+                  </span>
+                </div>
+
+                <div className="absolute inset-x-5 bottom-5 sm:inset-x-6 sm:bottom-6">
+                  <h3 className="font-display text-[1.35rem] font-medium leading-[1.1] tracking-[-0.02em] text-white sm:text-[1.5rem]">
+                    {sv.title}
+                  </h3>
+                  <div
+                    className={cn(
+                      "grid transition-[grid-template-rows,opacity] duration-700 ease-out-expo",
+                      front
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0",
+                    )}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="mt-3 line-clamp-3 text-[13.5px] leading-relaxed text-white/80">
+                        {sv.description}
+                      </p>
+                      <ul className="mt-4 flex flex-wrap gap-1.5">
+                        {sv.deliverables.slice(0, 3).map((x) => (
+                          <li
+                            key={x}
+                            className="rounded-full border border-white/25 bg-white/10 px-2.5 py-1 text-[11px] text-white/90 backdrop-blur-md"
+                          >
+                            {x}
+                          </li>
+                        ))}
+                      </ul>
+                      <Link
+                        href={`/services/${sv.id}`}
+                        tabIndex={front ? 0 : -1}
+                        className="mt-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[13px] font-medium text-ink transition-colors hover:bg-pink hover:text-white"
+                      >
+                        Explore {sv.short}
+                        <ArrowRight className="size-4" />
+                      </Link>
                     </div>
                   </div>
                 </div>
-              </li>
+              </article>
             );
           })}
-        </ul>
+        </div>
+
+        {/* progress: one segment per service, the open one fills while it waits */}
+        <div
+          className={cn(
+            "container-x mt-10",
+            scrollMode ? "lg:mt-[min(3rem,4svh)]" : "lg:mt-12",
+          )}
+        >
+          <div className="mx-auto flex max-w-[44rem] items-center gap-5">
+            <span className="shrink-0 whitespace-nowrap font-mono text-xs tracking-[0.18em] text-ink-3">
+              <span className="text-ink">{s.index}</span> / {pad(COUNT)}
+            </span>
+            <div
+              className="flex flex-1 gap-1.5"
+              role="tablist"
+              aria-label="Choose a service"
+            >
+              {services.map((sv, i) => (
+                <button
+                  key={sv.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === active}
+                  aria-label={sv.title}
+                  onClick={() => go(i)}
+                  className="group/seg relative h-6 flex-1 cursor-pointer"
+                >
+                  <span className="absolute inset-x-0 top-1/2 h-[3px] -translate-y-1/2 overflow-hidden rounded-full bg-fg/10 transition-colors group-hover/seg:bg-fg/20">
+                    {scrollMode ? (
+                      <span
+                        className={cn(
+                          "block h-full rounded-full bg-pink-2 transition-[width] duration-500",
+                          i <= active ? "w-full" : "w-0",
+                        )}
+                      />
+                    ) : (
+                      i === active && (
+                        <span
+                          key={active}
+                          className="svc-timer block h-full rounded-full bg-pink-2"
+                          style={{
+                            animationDuration: `${DWELL}s`,
+                            animationPlayState: running ? "running" : "paused",
+                          }}
+                          onAnimationEnd={() => go(active + 1)}
+                        />
+                      )
+                    )}
+                  </span>
+                </button>
+              ))}
+            </div>
+            <span className="hidden w-[15rem] shrink-0 truncate text-right text-sm font-medium text-ink sm:block">
+              {s.title}
+            </span>
+          </div>
+        </div>
       </div>
     </section>
   );
-}
-
-export function Services() {
-  const large = useIsLarge();
-  // hydrate with the mobile layout, then swap once we know the viewport, so SSR markup is stable
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setReady(true));
-    return () => cancelAnimationFrame(id);
-  }, []);
-  if (ready && large) return <DesktopStage />;
-  return <MobileList />;
 }

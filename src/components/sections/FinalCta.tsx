@@ -38,14 +38,12 @@ export function FinalCta({ title = cta.title, text = cta.text }: { title?: strin
       <Scene className="absolute inset-0 h-full w-full">
         <Aurora />
       </Scene>
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-bg to-transparent" />
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-bg to-transparent" />
 
       <div className="container-x relative z-10 flex flex-col items-center py-32 text-center lg:py-48">
         <Reveal>
           <Eyebrow>Let’s build together</Eyebrow>
         </Reveal>
-        <SplitHeading as="h2" className="display-lg mt-6 max-w-[18ch]">
+        <SplitHeading as="h2" className="display-lg mt-6 max-w-[18ch]" accent={title === cta.title ? "That Moves Your Business Forward?" : "auto"}>
           {title}
         </SplitHeading>
         <Reveal>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { twoTone } from "@/lib/two-tone";
 import Image from "next/image";
 import { about } from "@/lib/pages";
 import { results, testimonials, why } from "@/lib/content";
@@ -83,7 +84,7 @@ export default function AboutPage() {
               <span className="eyebrow">Leadership</span>
             </Reveal>
             <Reveal>
-              <h2 className="display-md mt-5">Led by a marketer who builds.</h2>
+              <h2 className="display-md mt-5">{twoTone("Led by a marketer who builds.")}</h2>
             </Reveal>
             <Reveal>
               <p className="mt-6 text-[17px] leading-relaxed text-ink-2">{about.founder.bio}</p>

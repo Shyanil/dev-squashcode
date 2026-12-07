@@ -101,19 +101,14 @@ export function Nav() {
     <header ref={root} className="fixed inset-x-0 top-0 z-[60] opacity-0">
       <div
         className={cn(
-          "container-x transition-transform duration-500 ease-out-expo",
-          hidden ? "-translate-y-[120%]" : "translate-y-0",
+          "border-b transition-[transform,background-color,border-color] duration-500 ease-out-expo",
+          hidden ? "-translate-y-full" : "translate-y-0",
+          // simple full-width bar (Twain-style): clear at the top, solid white with a hairline once scrolled
+          scrolled || open ? "border-line bg-bg/90 backdrop-blur-xl" : "border-transparent bg-transparent",
         )}
       >
         <div
-          className={cn(
-            "mt-4 flex h-[60px] items-center justify-between rounded-full border transition-[background-color,border-color,backdrop-filter,box-shadow,padding] duration-500 ease-out-cubic lg:mt-5 lg:h-16",
-            // at the top the bar is invisible, so its content sits on the page edges (aligned with the hero);
-            // once it becomes a pill it gets inner padding
-            scrolled || open
-              ? "border-fg/[0.08] bg-bg/70 pl-5 pr-2.5 shadow-[0_10px_40px_-20px_rgba(20,10,30,0.45)] backdrop-blur-xl"
-              : "border-transparent bg-transparent px-0",
-          )}
+          className="container-x flex h-[72px] items-center justify-between lg:h-[84px]"
         >
           <Link href="/" onClick={(e) => go(e, "/")} aria-label="SquashCode home" className="relative z-[70] flex shrink-0 items-center" data-cursor="link">
             <Image src="/brand/logo-ink.png" alt="SquashCode" width={154} height={30} priority className="h-[26px] w-auto lg:h-[30px]" />

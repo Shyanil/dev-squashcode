@@ -9,7 +9,7 @@ export function LatestInsights() {
   return (
     <section id="insights" className="relative py-24 lg:py-32">
       <div className="container-x">
-        <SectionHead eyebrow="Insights" index="08" title="Ideas That Move the Numbers." text="Practical playbooks from the team that runs the campaigns." />
+        <SectionHead eyebrow="Insights" index="10" title="Ideas That Move the Numbers." text="Practical playbooks from the team that runs the campaigns." />
         <ul className="mt-14 grid gap-6 md:grid-cols-3">
           {latest.map((p, i) => (
             <Reveal as="li" key={p.slug} delay={i * 0.08}>

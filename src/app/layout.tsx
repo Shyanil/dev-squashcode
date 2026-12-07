@@ -5,6 +5,7 @@ import { DM_Mono } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/content";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
+import { CookieConsent } from "@/components/ui/CookieConsent";
 
 const clash = localFont({
   src: [
@@ -101,12 +102,19 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${clash.variable} ${satoshi.variable} ${dmMono.variable} h-full`} suppressHydrationWarning>
       <head>
+        {/* before paint: hide the home-page intro for visitors who have already seen it */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("sc-intro-seen")==="1")document.documentElement.dataset.introSeen="1"}catch(e){}`,
+          }}
+        />
       </head>
       <body className="min-h-full flex flex-col bg-bg text-ink font-sans">
         <a href="#main" className="skip-link">
           Skip to content
         </a>
         <SmoothScroll>{children}</SmoothScroll>
+        <CookieConsent />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}

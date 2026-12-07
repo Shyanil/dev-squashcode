@@ -38,9 +38,9 @@ export function Results() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <Reveal>
-              <Eyebrow index="06">Results & achievements</Eyebrow>
+              <Eyebrow index="05">Results & achievements</Eyebrow>
             </Reveal>
-            <SplitHeading as="h2" className="display-lg mt-5">
+            <SplitHeading as="h2" className="display-lg mt-5" accent="When You Can Measure It.">
               {results.title}
             </SplitHeading>
           </div>

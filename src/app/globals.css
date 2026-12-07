@@ -116,11 +116,11 @@
 /* ---------- utilities ---------- */
 @utility container-x {
   width: 100%;
-  max-width: 1560px;
+  max-width: 1800px;
   margin-inline: auto;
-  padding-inline: 1.25rem;
-  @media (width >= 48rem) { padding-inline: 2.5rem; }
-  @media (width >= 80rem) { padding-inline: 4rem; }
+  padding-inline: 1.75rem;
+  @media (width >= 48rem) { padding-inline: 4rem; }
+  @media (width >= 80rem) { padding-inline: 6rem; }
 }
 
 @utility text-gradient {
@@ -182,20 +182,21 @@
   line-height: 0.96;
   font-size: clamp(2.6rem, 1rem + 5.2vw, 5.6rem);
 }
-/* every section heading (h2) and inner-page title uses ONE size: display-lg and display-md are identical on purpose */
+/* every section heading (h2) and inner-page title uses ONE size: display-lg and display-md are identical on purpose.
+   Colour: SplitHeading makes each one two-tone (ink + pink gradient closing phrase). */
 @utility display-lg {
   font-family: var(--font-display);
   font-weight: 500;
   letter-spacing: -0.028em;
   line-height: 1.06;
-  font-size: clamp(2rem, 1rem + 2.6vw, 3.4rem);
+  font-size: clamp(1.75rem, 0.8rem + 2.1vw, 2.65rem); /* about 43px at 1440, 28px on phones */
 }
 @utility display-md {
   font-family: var(--font-display);
   font-weight: 500;
   letter-spacing: -0.028em;
   line-height: 1.06;
-  font-size: clamp(2rem, 1rem + 2.6vw, 3.4rem);
+  font-size: clamp(1.75rem, 0.8rem + 2.1vw, 2.65rem); /* about 43px at 1440, 28px on phones */
 }
 @utility lead {
   font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem);
@@ -269,8 +270,8 @@ html.js.motion-off .hero-line { opacity: 1; }
   position: absolute;
   left: 0;
   top: 0;
-  width: 0.56em;
-  height: 0.56em;
+  width: 0.6em;
+  height: 0.6em;
   color: var(--color-pink-2);
   pointer-events: none;
   opacity: 0;
@@ -284,7 +285,7 @@ html.js.motion-off .hero-line { opacity: 1; }
 @media (width >= 64rem) {
   .hero-media {
     /* leaves room for the header and the client-logo strip on short screens */
-    width: min(calc(100svh - 290px), 600px, 100%);
+    width: min(calc(100svh - 300px), 820px, 100%);
     max-width: none;
     justify-self: end;
     margin-inline: 0;
@@ -356,7 +357,11 @@ a.hero-pill:hover { border-color: var(--color-line-2); background: rgb(var(--fg-
 .proof-card__in { transform-style: preserve-3d; }
 .proof-card__flip { transform-style: preserve-3d; transition: transform 0.85s cubic-bezier(0.2, 0.75, 0.2, 1); }
 .proof-card[data-flipped="1"] .proof-card__flip { transform: rotateY(180deg); }
-@media (hover: hover) { .proof-card:hover .proof-card__flip { transform: rotateY(180deg); } .proof-card[data-flipped="1"]:hover .proof-card__flip { transform: rotateY(0deg); } }
+/* hover (or keyboard focus) always shows the review; cards the scroll reprise already turned stay on it */
+@media (hover: hover) {
+  .proof-card:not([data-back="1"]):hover .proof-card__flip,
+  .proof-card:not([data-back="1"]):focus-visible .proof-card__flip { transform: rotateY(180deg); }
+}
 .proof-card__face {
   position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
   padding: 30px; border-radius: 36px; overflow: hidden;
@@ -396,13 +401,24 @@ a.hero-pill:hover { border-color: var(--color-line-2); background: rgb(var(--fg-
 .svc-card {
   --hue: 340; --w: calc(min(58vh, 560px) * 0.72);
   position: relative; flex: 0 0 auto; width: var(--w); height: min(58vh, 560px);
-  border-radius: 22px; overflow: hidden; background: #efe6f6; cursor: pointer; box-shadow: 0 1px 0 rgb(255 255 255 / 0.8) inset, 0 18px 40px -24px rgb(60 20 80 / 0.35);
-  transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 22px; overflow: hidden; background: #2a143a; cursor: pointer; isolation: isolate;
+  box-shadow: 0 30px 60px -30px rgb(60 20 80 / 0.55), 0 10px 24px -16px rgb(60 20 80 / 0.35);
+  transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.7s;
 }
-.svc-card:hover { width: calc(var(--w) * 1.55); }
+/* hairline inner ring so the photo edge looks finished */
+.svc-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); pointer-events: none; z-index: 2; }
+.svc-card:hover { transform: translateY(-6px); box-shadow: 0 40px 70px -30px rgb(60 20 80 / 0.6), 0 14px 30px -16px rgb(232 40 98 / 0.3); }
+.svc-card__go {
+  display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 999px;
+  color: #fff; background: rgb(255 255 255 / 0.14); border: 1px solid rgb(255 255 255 / 0.3); backdrop-filter: blur(10px);
+  transition: background 0.4s, color 0.4s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.svc-card:hover .svc-card__go { background: #fff; color: #2a143a; transform: rotate(-45deg); }
+.svc-card:hover { width: calc(var(--w) * 1.4); }
+.svc-track { padding-block: 10px 6px; }
 .svc-card__media, .svc-card__img, .svc-card__ph, .svc-card__shade { position: absolute; inset: 0; }
 .svc-card__img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.6s, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
-.svc-card:hover .svc-card__img { transform: scale(1.05); }
+.svc-card:hover .svc-card__img { transform: scale(1.06); }
 .svc-card__ph {
   display: grid; place-content: center; justify-items: center; gap: 14px; color: hsl(var(--hue) 55% 38%);
   background:
@@ -410,19 +426,88 @@ a.hero-pill:hover { border-color: var(--color-line-2); background: rgb(var(--fg-
     radial-gradient(90% 70% at 80% 90%, hsl(calc(var(--hue) + 40) 75% 86%), transparent 65%),
     hsl(var(--hue) 40% 94%);
 }
-.svc-card__shade { background: linear-gradient(to top, rgb(30 12 40 / 0.72), rgb(30 12 40 / 0) 50%); transition: background 0.6s; }
-.svc-card:hover .svc-card__shade { background: rgb(255 255 255 / 0.9); backdrop-filter: blur(6px); }
-.svc-card__label { position: absolute; inset: auto 24px 24px 24px; transition: opacity 0.35s, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
-.svc-card:hover .svc-card__label { opacity: 0; transform: translateY(12px); }
-.svc-card__detail {
-  position: absolute; inset: 0; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;
-  min-width: calc(var(--w) * 1.55); opacity: 0; transform: translateY(16px); pointer-events: none;
-  transition: opacity 0.4s 0s, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+/* the photo always stays visible: hover only deepens the shade so the details read on top of it */
+.svc-card__shade {
+  background:
+    linear-gradient(to bottom, rgb(20 8 28 / 0.35), rgb(20 8 28 / 0) 22%),
+    linear-gradient(to top, rgb(20 8 28 / 0.78), rgb(20 8 28 / 0) 48%);
+  transition: opacity 0.6s;
 }
-.svc-card:hover .svc-card__detail { opacity: 1; transform: none; pointer-events: auto; transition-delay: 0.18s; }
+.svc-card__shade::after {
+  content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s;
+  background: linear-gradient(to top, rgb(20 8 28 / 0.92) 0%, rgb(20 8 28 / 0.6) 50%, rgb(20 8 28 / 0.15) 100%);
+}
+.svc-card:hover .svc-card__shade::after { opacity: 1; }
+.svc-card__top { position: absolute; inset: 20px 20px auto 20px; display: flex; align-items: center; justify-content: space-between; }
+.svc-card__body { position: absolute; inset: auto 24px 24px 24px; }
+.svc-card__more {
+  display: grid; grid-template-rows: 0fr; opacity: 0;
+  transition: grid-template-rows 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s;
+}
+.svc-card__more > div { overflow: hidden; min-width: calc(var(--w) * 1.4 - 48px); }
+.svc-card:hover .svc-card__more { grid-template-rows: 1fr; opacity: 1; transition-delay: 0.12s, 0.22s; }
 .svc-arrow {
   display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px;
   border: 1px solid rgb(42 20 58 / 0.18); color: #2a143a; background: #fff; transition: background 0.3s, opacity 0.3s;
 }
 .svc-arrow:hover:not(:disabled) { background: #2a143a; color: #fff; }
 .svc-arrow:disabled { opacity: 0.3; cursor: default; }
+
+/* returning visitors skip the intro (flag set by the head script in layout.tsx) */
+html[data-intro-seen="1"] .preloader { display: none; }
+
+/* client wall: tiles fade up when the city filter changes */
+@keyframes brand-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.brand-tile { animation: brand-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@media (prefers-reduced-motion: reduce) { .brand-tile { animation: none; } }
+
+/* services list: the open row's timer line, and the photo caption fading in */
+@keyframes svc-timer { from { width: 0; } to { width: 100%; } }
+.svc-timer { width: 0; animation: svc-timer linear forwards; }
+@keyframes svc-caption { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.svc-caption { animation: svc-caption 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@media (prefers-reduced-motion: reduce) { .svc-caption { animation: none; } }
+
+/* services: centred carousel (flat cards, the open one in the middle) */
+.svc-ring { --w: clamp(15.5rem, 70vw, 25rem); --gap: 14px; }
+@media (width >= 64rem) { .svc-ring { --w: 25rem; --gap: 22px; } }
+.svc-ring__card {
+  position: absolute; top: 0; left: 50%; width: var(--w); height: 100%; margin-left: calc(var(--w) / -2);
+  border-radius: 22px; overflow: hidden; background: #2a143a; cursor: pointer; isolation: isolate;
+  box-shadow: 0 40px 70px -35px rgb(42 20 58 / 0.6), 0 12px 24px -16px rgb(42 20 58 / 0.4);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+  will-change: transform;
+}
+.svc-ring__card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); pointer-events: none; }
+.svc-ring__card[aria-hidden="false"] { cursor: default; }
+@media (prefers-reduced-motion: reduce) { .svc-ring__card { transition: opacity 0.3s ease; } }
+
+/* intro vector art */
+@keyframes ia-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
+@keyframes ia-bounce { 0%,100% { transform: translateY(0) } 45% { transform: translateY(-10px) } 60% { transform: translateY(0) } 70% { transform: translateY(-3px) } }
+@keyframes ia-blink { 0%,100% { opacity: 1 } 50% { opacity: 0.35 } }
+.ia-float { animation: ia-float 5s ease-in-out infinite; }
+.ia-bounce { animation: ia-bounce 2.6s ease-in-out infinite; transform-box: fill-box; }
+.ia-blink { animation: ia-blink 3.5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .ia-float, .ia-bounce, .ia-blink { animation: none; } }
+
+/* cookie banner: the cookie rolls in, wobbles, and gets eaten on accept */
+@keyframes cc-roll { from { transform: translateX(-40px) rotate(-200deg) scale(0.4); opacity: 0 } 70% { transform: translateX(3px) rotate(12deg) scale(1.05); opacity: 1 } to { transform: none } }
+@keyframes cc-wobble { 0%,100% { transform: rotate(0) } 25% { transform: rotate(-8deg) } 75% { transform: rotate(8deg) } }
+@keyframes cc-crumb { 0% { opacity: 1; transform: translate(0,0) scale(1) } 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.4) } }
+.cc-cookie { animation: cc-roll 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s both; }
+.cc-cookie__body { animation: cc-wobble 3.2s ease-in-out 1.2s infinite; transform-origin: 50% 50%; }
+.cc-cookie[data-eat="1"] .cc-cookie__body { animation: cc-wobble 0.25s ease-in-out 3; }
+.cc-bite { transform: scale(0); transform-box: fill-box; transform-origin: center; transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.cc-cookie[data-eat="1"] .cc-bite--1 { transform: scale(1); }
+.cc-cookie[data-eat="1"] .cc-bite--2 { transform: scale(1); transition-delay: 0.38s; }
+.cc-crumb { position: absolute; top: 22%; right: 6%; width: 5px; height: 5px; border-radius: 2px; background: #c8862f; opacity: 0; pointer-events: none; }
+.cc-crumb--1 { width: 4px; height: 4px; background: #5a3214; }
+.cc-crumb--3 { width: 3px; height: 3px; }
+.cc-cookie[data-eat="1"] .cc-crumb { animation: cc-crumb 0.7s ease-out both; }
+.cc-crumb--0 { --dx: 18px; --dy: -14px; }
+.cc-crumb--1 { --dx: 24px; --dy: 6px; animation-delay: 0.05s !important; }
+.cc-crumb--2 { --dx: 10px; --dy: 22px; animation-delay: 0.38s !important; }
+.cc-crumb--3 { --dx: 26px; --dy: -2px; animation-delay: 0.42s !important; }
+.cc-crumb--4 { --dx: 14px; --dy: -24px; animation-delay: 0.1s !important; }
+@media (prefers-reduced-motion: reduce) { .cc-cookie, .cc-cookie__body { animation: none !important; } }

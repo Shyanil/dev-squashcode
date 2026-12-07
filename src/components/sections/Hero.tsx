@@ -1,26 +1,15 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { scrollState } from "@/lib/scroll-state";
 import { hero, results, site } from "@/lib/content";
 import { Button } from "@/components/ui/Button";
+import { GoogleG } from "@/components/ui/GoogleG";
+import { HeroArt } from "@/components/ui/HeroArt";
 import { HeroMorph } from "@/components/ui/HeroMorph";
 import { Reveal } from "@/components/ui/Reveal";
-
-/** Google "G" mark (brand colours). */
-function GoogleG({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden>
-      <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z" />
-      <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z" />
-      <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z" />
-      <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z" />
-    </svg>
-  );
-}
 
 export function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -73,29 +62,14 @@ export function Hero() {
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         <div className="absolute right-[-12%] top-[-8%] size-[70vh] rounded-full bg-[radial-gradient(closest-side,rgba(232,40,98,0.30),transparent_72%)] blur-3xl" />
         <div className="absolute bottom-[-25%] left-[-15%] size-[65vh] rounded-full bg-[radial-gradient(closest-side,rgba(110,91,255,0.20),transparent_72%)] blur-3xl" />
-        <div className="absolute inset-0 opacity-[0.06] [background-image:linear-gradient(rgb(var(--fg-rgb)/.5)_1px,transparent_1px),linear-gradient(90deg,rgb(var(--fg-rgb)/.5)_1px,transparent_1px)] [background-size:88px_88px] [mask-image:radial-gradient(ellipse_at_60%_40%,black_20%,transparent_70%)]" />
       </div>
 
       <div className="container-x grid items-center gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-0">
         <div className="hero-copy relative z-10 lg:pr-[clamp(3rem,4vw,4.5rem)]">
-          <Reveal trigger="ready" className="mb-5 lg:mb-7 [@media(max-height:820px)]:lg:mb-5">
-            <span className="hero-badge">
-              <span className="hero-badge__icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="size-3.5" aria-hidden>
-                  <path d="M3.5 10.5 12 4l8.5 6.5" />
-                  <path d="M5.5 9v10.5h13V9" />
-                  <path d="M10 19.5v-5h4v5" />
-                </svg>
-              </span>
-              {hero.badge}
-              <span className="hero-badge__sep max-sm:hidden" aria-hidden />
-              <span className="text-ink-3 max-sm:hidden">Kolkata · Worldwide</span>
-            </span>
-          </Reveal>
           <h1 className="hero-headline">
             <span className="hero-line block whitespace-nowrap">{hero.headline[0]}</span>
             <span className="hero-line relative block w-fit whitespace-nowrap">
-              {hero.headline[1]} <HeroMorph words={hero.morph} layerClassName="text-gradient" />
+              {hero.headline[1]} <HeroMorph words={hero.morph} layerClassName="text-pink-2" />
             </span>
           </h1>
           <Reveal trigger="ready" delay={0.5} as="p" className="mt-5 max-w-[34rem] text-[15px] leading-relaxed text-ink-2 sm:text-[16px] lg:mt-7 lg:text-[17px] [@media(max-height:820px)]:lg:mt-5">
@@ -134,19 +108,10 @@ export function Hero() {
           </Reveal>
         </div>
 
-        {/* desktop: square crop of the photo, right-aligned with the container / header button (see .hero-media).
+        {/* desktop: vector illustration, right-aligned with the container / header button (see .hero-media).
             Phones and tablets show it below the client logos instead (HeroPhotoMobile), so the logos stay on the first screen. */}
         <div ref={stage} className="hero-media relative hidden aspect-square opacity-0 lg:block">
-          <div className="absolute inset-0 overflow-hidden rounded-[1.25rem] shadow-[0_24px_70px_-26px_rgba(34,15,35,0.55)]">
-            <Image
-              src="/hero/real-estate-marketing.webp"
-              alt="A marketing strategist reviews a property campaign as buyers arrive for a site visit"
-              fill
-              priority
-              sizes="600px"
-              className="object-cover object-[center_38%]"
-            />
-          </div>
+          <HeroArt className="absolute inset-0 size-full" />
         </div>
       </div>
 
@@ -154,19 +119,11 @@ export function Hero() {
   );
 }
 
-/** The hero photo for phones and tablets, placed after the client-logo strip. */
+/** The hero illustration for phones and tablets, placed after the client-logo strip. */
 export function HeroPhotoMobile() {
   return (
     <div className="container-x pb-10 lg:hidden">
-      <div className="relative mx-auto aspect-[4/3] max-w-[40rem] overflow-hidden rounded-[1.25rem] shadow-[0_24px_70px_-26px_rgba(34,15,35,0.55)]">
-        <Image
-          src="/hero/real-estate-marketing.webp"
-          alt="A marketing strategist reviews a property campaign as buyers arrive for a site visit"
-          fill
-          sizes="(max-width: 767px) 100vw, 40rem"
-          className="object-cover object-[center_36%]"
-        />
-      </div>
+      <HeroArt className="mx-auto block aspect-square w-full max-w-[32rem]" />
     </div>
   );
 }

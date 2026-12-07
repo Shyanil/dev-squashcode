@@ -2,15 +2,13 @@
 
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
-import dynamic from "next/dynamic";
 import { useGSAP } from "@gsap/react";
 import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
 import { intro, proof, testimonials } from "@/lib/content";
 import { useIsLarge } from "@/lib/hooks";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { LocalCanvas } from "@/components/three/LocalCanvas";
+import { IntroArt } from "@/components/ui/IntroArt";
 
-const IntroTrio = dynamic(() => import("@/components/three/IntroTrio").then((m) => m.IntroTrio), { ssr: false });
 
 /** Wrap the highlighted phrases of a quote in <mark>. */
 function Highlighted({ text, phrases }: { text: string; phrases: readonly string[] }) {
@@ -36,7 +34,11 @@ function Highlighted({ text, phrases }: { text: string; phrases: readonly string
 function ProofCard({ card }: { card: (typeof proof)[number] }) {
   const t = testimonials[card.testimonial];
   const [flipped, setFlipped] = useState(false);
-  const toggle = () => setFlipped((f) => !f);
+  // desktop: hovering shows the review (CSS), clicks don't flip; touch screens have no hover, so a tap flips
+  const toggle = () => {
+    if (window.matchMedia("(hover: hover)").matches) return;
+    setFlipped((f) => !f);
+  };
   const onKey = (e: KeyboardEvent) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
@@ -296,7 +298,21 @@ export function Intro() {
           .to(c, { x: 0, y: midY, rotation: 0, scale: 1, duration: 1.1, ease: "power3.inOut" }, R + EXIT + 1.1 + i * 0.04);
       });
       // flip to the testimonial side, one after another
-      tl.to(ins, { rotationY: 180, duration: 0.9, ease: "power2.inOut", stagger: 0.18 }, R + EXIT + 2.3);
+      // data-back marks a card already showing its review, so hovering it doesn't turn it back to the front
+      ins.forEach((inner, i) =>
+        tl.to(
+          inner,
+          {
+            rotationY: 180,
+            duration: 0.9,
+            ease: "power2.inOut",
+            onUpdate: () => {
+              cards[i].dataset.back = Number(gsap.getProperty(inner, "rotationY")) > 90 ? "1" : "0";
+            },
+          },
+          R + EXIT + 2.3 + i * 0.18,
+        ),
+      );
       tl.to({}, { duration: 0.7 });
     },
     { scope: root, dependencies: [large], revertOnUpdate: true },
@@ -340,9 +356,7 @@ export function Intro() {
                   </span>
                 </h2>
                 <div className="intro-trio relative mt-10 h-56 sm:h-64 lg:h-[32vh] lg:min-h-[240px]">
-                  <LocalCanvas className="absolute inset-0 lg:-left-[6%] lg:w-[112%]">
-                    <IntroTrio />
-                  </LocalCanvas>
+                  <IntroArt className="absolute inset-0 size-full" />
                 </div>
               </div>
 

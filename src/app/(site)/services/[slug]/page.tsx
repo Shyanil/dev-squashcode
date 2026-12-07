@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { twoTone } from "@/lib/two-tone";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { services, site } from "@/lib/content";
@@ -73,7 +74,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               <span className="eyebrow"><span className="text-pink-2">02</span> FAQ</span>
             </Reveal>
             <Reveal>
-              <h2 className="display-md mt-5">Questions, answered.</h2>
+              <h2 className="display-md mt-5">{twoTone("Questions, answered.")}</h2>
             </Reveal>
           </div>
           <Reveal className="lg:col-span-8">

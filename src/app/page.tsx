@@ -7,11 +7,13 @@ import { Hero, HeroPhotoMobile } from "@/components/sections/Hero";
 import { TrustedBy } from "@/components/sections/TrustedBy";
 import { Intro } from "@/components/sections/Intro";
 import { Services } from "@/components/sections/Services";
-import { Approach } from "@/components/sections/Approach";
 import { Work } from "@/components/sections/Work";
 import { Why } from "@/components/sections/Why";
 import { Results } from "@/components/sections/Results";
+import { GrowthCalculator } from "@/components/sections/GrowthCalculator";
 import { Testimonials } from "@/components/sections/Testimonials";
+import { ClientBrands } from "@/components/sections/ClientBrands";
+import { Awards } from "@/components/sections/Awards";
 import { LatestInsights } from "@/components/sections/LatestInsights";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Footer } from "@/components/sections/Footer";
@@ -30,11 +32,13 @@ export default function HomePage() {
           <HeroPhotoMobile />
           <Intro />
           <Services />
-          <Approach />
-          <Work />
           <Why />
+          <Work />
           <Results />
+          <GrowthCalculator />
           <Testimonials />
+          <ClientBrands />
+          <Awards />
           <LatestInsights />
           <FinalCta />
         </main>

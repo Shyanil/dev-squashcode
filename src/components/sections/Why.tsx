@@ -68,11 +68,11 @@ function Motif({ kind }: { kind: string }) {
   }
 }
 
-const SPANS = ["lg:col-span-7", "lg:col-span-5", "lg:col-span-4", "lg:col-span-4", "lg:col-span-4", "lg:col-span-12"];
+// two rows of three equal cards
+const SPANS = Array(6).fill("lg:col-span-4");
 
 function ValueCard({ v, i }: { v: (typeof why.values)[number]; i: number }) {
   const ref = useRef<HTMLElement>(null);
-  const wide = i === 5;
   const onMove = (e: PointerEvent<HTMLElement>) => {
     const el = ref.current;
     if (!el) return;
@@ -86,7 +86,7 @@ function ValueCard({ v, i }: { v: (typeof why.values)[number]; i: number }) {
       onPointerMove={onMove}
       className={cn(
         "why-card group noise relative h-full overflow-hidden rounded-[1.75rem] border border-fg/[0.08] p-7 transition-[border-color,transform] duration-500 ease-out-expo hover:-translate-y-1 hover:border-[var(--why-accent)] lg:p-10",
-        wide ? "lg:flex lg:min-h-[15rem] lg:items-end lg:justify-between lg:gap-10" : "min-h-[19rem] lg:min-h-[22rem]",
+        "min-h-[19rem] lg:min-h-[22rem]",
       )}
       style={{
         ["--why-accent" as string]: `hsl(${HUES[i % HUES.length]} 78% 52%)`,
@@ -100,11 +100,11 @@ function ValueCard({ v, i }: { v: (typeof why.values)[number]; i: number }) {
         style={{ background: "radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--why-accent) 18%, transparent), transparent 60%)" }}
       />
       <Motif kind={v.motif} />
-      <div className={cn("relative", wide && "lg:max-w-xl")}>
+      <div className="relative">
         <span className="font-mono text-xs tracking-[0.2em] text-[var(--why-accent)]">{v.index}</span>
-        <h3 className={cn("mt-16 max-w-[14ch] font-display text-[2rem] font-medium leading-[1.05] tracking-[-0.025em] lg:text-[2.4rem]", wide && "lg:mt-10")}>{v.title}</h3>
+        <h3 className="mt-28 max-w-[14ch] font-display text-[1.75rem] font-medium leading-[1.08] tracking-[-0.025em] lg:text-[1.9rem]">{v.title}</h3>
       </div>
-      <p className={cn("relative mt-4 max-w-md text-[15px] leading-relaxed text-ink-2 lg:text-base", wide && "lg:mb-1 lg:mr-48")}>{v.text}</p>
+      <p className="relative mt-4 max-w-md text-[15px] leading-relaxed text-ink-2 lg:text-base">{v.text}</p>
     </article>
   );
 }
@@ -116,7 +116,7 @@ export function Why() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <Reveal>
-              <Eyebrow index="05">Why SquashCode</Eyebrow>
+              <Eyebrow index="03">Why SquashCode</Eyebrow>
             </Reveal>
             <SplitHeading as="h2" className="display-lg mt-5">
               {why.title}

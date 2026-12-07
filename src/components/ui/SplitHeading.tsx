@@ -5,6 +5,7 @@ import { useGSAP } from "@gsap/react";
 import { gsap, SplitText } from "@/lib/gsap";
 import { scrollState } from "@/lib/scroll-state";
 import { cn } from "@/lib/utils";
+import { twoTone, type Accent } from "@/lib/two-tone";
 
 type Props = {
   as?: "h1" | "h2" | "h3" | "p" | "div";
@@ -15,12 +16,14 @@ type Props = {
   delay?: number;
   stagger?: number;
   id?: string;
+  /** The closing phrase drawn in the brand gradient. Default "auto" picks it from the text; false = all one colour. */
+  accent?: Accent;
 };
 
 /**
  * Line-masked split reveal (SplitText 3.13+ autoSplit handles font loading & resize).
  */
-export function SplitHeading({ as = "h2", children, className, start = "scroll", delay = 0, stagger = 0.09, id }: Props) {
+export function SplitHeading({ as = "h2", children, className, start = "scroll", delay = 0, stagger = 0.09, id, accent = "auto" }: Props) {
   const ref = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -66,7 +69,7 @@ export function SplitHeading({ as = "h2", children, className, start = "scroll",
   const Tag = as as "div";
   return (
     <Tag ref={ref as RefObject<HTMLDivElement>} id={id} className={cn(className, "opacity-0")}>
-      {children}
+      {twoTone(children, accent)}
     </Tag>
   );
 }

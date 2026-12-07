@@ -255,6 +255,8 @@ export type Post = {
   category: string;
   readTime: string;
   hue: number;
+  /** illustrated cover scene (see BlogCover) */
+  cover: "email" | "social" | "landing" | "feedback" | "analytics";
   /** "## " heading, "- " bullet, anything else is a paragraph */
   body: string[];
 };
@@ -264,6 +266,7 @@ export const author = { name: about.founder.name, role: about.founder.role };
 export const posts: Post[] = [
   {
     slug: "email-marketing-guide-for-real-estate-developers",
+    cover: "email",
     title: "The Email Marketing Guide for Real Estate Developers",
     excerpt: "How developers can use email to stay in touch with buyers, brokers and investors, and sell more apartments.",
     date: "2021-08-07",
@@ -298,6 +301,7 @@ export const posts: Post[] = [
   },
   {
     slug: "conversion-rate-optimization-hacks",
+    cover: "landing",
     title: "10 Practical Hacks to Improve Your Conversion Rate",
     excerpt: "What conversion rate optimisation is, why it matters, and ten changes that turn more visitors into customers.",
     date: "2021-07-29",
@@ -331,6 +335,7 @@ export const posts: Post[] = [
   },
   {
     slug: "social-media-marketing-for-gyms",
+    cover: "social",
     title: "8 Social Media Strategies to Grow Your Gym Business",
     excerpt: "How gyms and fitness studios can use social media to build community, fill classes and stay profitable through tough seasons.",
     date: "2021-07-31",
@@ -366,6 +371,7 @@ export const posts: Post[] = [
   },
   {
     slug: "customer-feedback-software-to-improve-conversion",
+    cover: "feedback",
     title: "Customer Feedback Tools That Help Your Website Convert",
     excerpt: "Five types of feedback software that reveal why visitors leave, and how to use them to lift conversion.",
     date: "2021-07-26",
@@ -396,6 +402,7 @@ export const posts: Post[] = [
   },
   {
     slug: "tools-to-reduce-bounce-rate",
+    cover: "analytics",
     title: "8 Tools to Reduce Bounce Rate on a New Website",
     excerpt: "Analytics, heatmap, funnel and form tools that show why visitors leave a new website and how to keep them.",
     date: "2021-07-25",
