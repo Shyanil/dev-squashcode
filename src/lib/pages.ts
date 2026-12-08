@@ -95,21 +95,22 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     ],
   },
   email: {
-    intro: "Email remains the channel with the best ROI. We plan, build and deploy smart, scalable email automation that increases customer lifetime value.",
-    outcomes: ["Higher customer lifetime value", "Automated revenue from lifecycle flows", "Healthy lists and strong deliverability"],
+    intro: "Buyers enquire at midnight and on Sundays. Our AI chatbots answer them on your website and WhatsApp straight away, share brochures and price sheets, qualify the lead and hand hot enquiries to your sales team.",
+    outcomes: ["Every enquiry answered within seconds", "More leads qualified before sales calls", "Fewer leads lost after office hours"],
     includes: [
-      { title: "Platform setup", text: "ActiveCampaign, HubSpot, Mailchimp, Klaviyo and more, configured correctly." },
-      { title: "Lifecycle flows", text: "Welcome, nurture, abandoned cart, re-engagement and post-purchase sequences." },
-      { title: "Segmentation", text: "Lists segmented by behaviour, interest and value for personalised messages." },
-      { title: "Newsletter design", text: "On-brand templates that render well on every device." },
-      { title: "CRM integration", text: "Forms, CRM and email connected so leads flow without manual work." },
-      { title: "Deliverability", text: "Authentication, list hygiene and send-time testing to keep you out of spam." },
+      { title: "Website chatbot", text: "A chatbot trained on your projects, pricing, amenities and FAQs." },
+      { title: "WhatsApp automation", text: "Instant replies, brochure sharing and follow-up messages on WhatsApp." },
+      { title: "Lead qualification", text: "Questions on budget, configuration and timeline so sales knows who to call first." },
+      { title: "Site visit booking", text: "Buyers can pick a visit slot inside the chat." },
+      { title: "CRM integration", text: "Every conversation and lead lands in your CRM automatically." },
+      { title: "Human handover", text: "Hot enquiries are passed to a salesperson with the full chat history." },
     ],
     faqs: [
-      { q: "Can you work with our existing list?", a: "Yes. We clean and segment it first so your sender reputation stays protected." },
-      { q: "How often should we send?", a: "As often as you have something useful to say. We test frequency and let the data decide." },
+      { q: "Will the chatbot give wrong prices?", a: "No. It answers only from the project details you approve, and hands anything else to your team." },
+      { q: "Does it work with Meta lead ads?", a: "Yes. New leads from Meta and Google can get an instant WhatsApp message and follow-ups." },
     ],
   },
+
   web: {
     intro: "Your website is your best salesperson. We design and engineer conversion-ready sites that load fast, rank well and tell your story clearly.",
     outcomes: ["Faster pages and better Core Web Vitals", "More enquiries from the same traffic", "A site your team can update easily"],
@@ -128,21 +129,22 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     ],
   },
   app: {
-    intro: "From MVP to scale, we design and build mobile and web applications around real user needs, with the engineering to grow alongside your business.",
-    outcomes: ["A product users enjoy", "A codebase built to scale", "A clear roadmap from MVP to growth"],
+    intro: "A lead only matters when the buyer visits the project. We set up site visit booking, reminders and follow-ups so more of your enquiries turn up on site and fewer go cold.",
+    outcomes: ["More site visits from the same leads", "Fewer no-shows", "A sales calendar your team can rely on"],
     includes: [
-      { title: "Product discovery", text: "User research, feature scoping and a roadmap you can budget for." },
-      { title: "iOS & Android", text: "Cross-platform apps with native-quality experiences." },
-      { title: "Web applications", text: "Dashboards, portals and SaaS products built on modern stacks." },
-      { title: "API & integrations", text: "Payments, CRMs, maps and third-party services connected securely." },
-      { title: "QA & launch", text: "Testing, store submission and launch support." },
-      { title: "Ongoing support", text: "Monitoring, fixes and feature releases after go-live." },
+      { title: "Visit booking", text: "Buyers book a site visit slot from your website, ads, chatbot or WhatsApp." },
+      { title: "Calendar sync", text: "Visits land in your sales team's calendar with the buyer's details." },
+      { title: "Reminders", text: "WhatsApp and SMS reminders before every visit." },
+      { title: "No-show follow-ups", text: "Missed visits are followed up and rescheduled automatically." },
+      { title: "Post-visit nurture", text: "Thank-you messages, offers and documents after the visit." },
+      { title: "Visit reporting", text: "Site visits by project, source and campaign, tracked week by week." },
     ],
     faqs: [
-      { q: "Do you build MVPs?", a: "Yes. We help you ship the smallest useful version quickly, then iterate with real user data." },
-      { q: "Who owns the code?", a: "You do. Full source code and documentation are handed over." },
+      { q: "Can it work with our existing CRM?", a: "Usually, yes. We connect booking and reminders to the CRM your team already uses." },
+      { q: "Do you handle the calls too?", a: "We set up the systems and scripts; your sales team or tele-callers take the calls." },
     ],
   },
+
   brand: {
     intro: "A brand is the sum of every touchpoint. We create identity systems and campaign creative that make each one feel unmistakably yours.",
     outcomes: ["A distinctive, consistent identity", "Creative that performs in campaigns", "Guidelines your whole team can use"],
@@ -160,21 +162,22 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     ],
   },
   b2b: {
-    intro: "Predictable pipeline is the goal. We build account-based outreach and funnel systems that keep qualified leads reaching your sales team every week.",
-    outcomes: ["A steady flow of qualified B2B leads", "Shorter sales cycles", "Clear cost per opportunity"],
+    intro: "Leads go cold when they sit in spreadsheets. We set up a real estate CRM where every lead from Meta, Google and your website arrives instantly, gets assigned to sales and is tracked to the booking.",
+    outcomes: ["No lead left without a follow-up", "Faster response times", "Clear cost per site visit and per booking"],
     includes: [
-      { title: "ICP research", text: "Ideal customer profiles and target account lists built from data." },
-      { title: "LinkedIn outreach", text: "Personalised connection and messaging sequences." },
-      { title: "Cold email systems", text: "Domains, warm-up and sequences built for deliverability." },
-      { title: "Funnel design", text: "Lead magnets, landing pages and nurture flows." },
-      { title: "Lead qualification", text: "Scoring and handover rules so sales talks to the right people." },
-      { title: "Pipeline reporting", text: "Meetings booked, opportunities and revenue tracked end to end." },
+      { title: "CRM setup", text: "A CRM configured for your projects, sales stages and team." },
+      { title: "Lead integration", text: "Meta lead ads, Google Ads and website forms connected automatically." },
+      { title: "Lead routing & alerts", text: "Leads assigned to the right salesperson with instant alerts." },
+      { title: "Follow-up tracking", text: "Calls, WhatsApp messages and next steps logged for every lead." },
+      { title: "Lead quality feedback", text: "Sales feedback sent back to the ad platforms to improve targeting." },
+      { title: "Booking reports", text: "Leads, site visits and bookings tracked by source and campaign." },
     ],
     faqs: [
-      { q: "Which industries do you work with?", a: "Real estate, professional services, manufacturing, SaaS and more. The system adapts to your market." },
-      { q: "How soon will we see leads?", a: "Outreach usually starts producing conversations within the first few weeks after setup." },
+      { q: "Which CRM do you use?", a: "We work with the CRM you have or recommend one that fits your team size and budget." },
+      { q: "How soon can it be live?", a: "A standard setup with ad integrations usually takes one to two weeks." },
     ],
   },
+
 };
 
 /* ---------------- work detail ---------------- */

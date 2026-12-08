@@ -115,8 +115,8 @@ export function Awards() {
           <Reveal>
             <Eyebrow index="09">Awards</Eyebrow>
           </Reveal>
-          <SplitHeading as="h2" className="display-lg mt-5 text-white" accent="SquashCode.">
-            Recognized. Respected. SquashCode.
+          <SplitHeading as="h2" className="display-lg mt-5 text-white" accent="Marketing Agency.">
+            An Award-Winning Digital Marketing Agency.
           </SplitHeading>
         </div>
 

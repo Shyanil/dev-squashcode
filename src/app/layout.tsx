@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import localFont from "next/font/local";
 import { DM_Mono } from "next/font/google";
 import "./globals.css";
-import { site } from "@/lib/content";
+import { services, site } from "@/lib/content";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { CookieConsent } from "@/components/ui/CookieConsent";
 
@@ -35,21 +35,23 @@ const dmMono = DM_Mono({
   display: "swap",
 });
 
-const title = "SquashCode | Growth Marketing, Creative & Technology Agency in Kolkata";
+const title = "SquashCode | Real Estate Digital Marketing Agency in Kolkata, India";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: title, template: "%s | SquashCode" },
   description: site.description,
   keywords: [
-    "growth marketing agency Kolkata",
-    "digital marketing company Kolkata",
-    "SEO agency Kolkata",
-    "performance marketing",
-    "website design and development",
-    "app development",
-    "branding agency",
-    "B2B lead generation",
+    "real estate digital marketing agency",
+    "real estate marketing agency Kolkata",
+    "real estate Meta ads",
+    "Google Ads for real estate",
+    "real estate lead generation",
+    "real estate website development",
+    "real estate chatbot",
+    "site visit scheduling",
+    "property marketing agency India",
+    "digital marketing agency Kolkata",
     "SquashCode",
   ],
   openGraph: {
@@ -59,7 +61,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     title,
     description: site.description,
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "SquashCode — Great Marketing Drives Growth" }],
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "SquashCode — Real Estate Digital Marketing Agency" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -80,7 +82,7 @@ export const viewport: Viewport = {
 
 const organizationJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": ["Organization", "ProfessionalService"],
   name: site.name,
   url: site.url,
   logo: `${site.url}/brand/logo.png`,
@@ -88,6 +90,16 @@ const organizationJsonLd = {
   telephone: site.phones[0].label,
   description: site.description,
   sameAs: site.socials.map((s) => s.href),
+  areaServed: { "@type": "Country", name: "India" },
+  knowsAbout: ["Real estate marketing", "Meta ads", "Google Ads", "Real estate websites", "Chatbots", "Site visit scheduling", "CRM"],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Real estate marketing services",
+    itemListElement: services.map((s) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: s.title, description: s.description, url: `${site.url}/services/${s.id}` },
+    })),
+  },
   address: site.addresses.map((a) => ({
     "@type": "PostalAddress",
     streetAddress: a.lines[0],

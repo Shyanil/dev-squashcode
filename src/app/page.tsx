@@ -32,15 +32,15 @@ export default function HomePage() {
           <HeroPhotoMobile />
           <Intro />
           <Services />
-          <Why />
           <Work />
           <Results />
           <GrowthCalculator />
+          <Why />
           <Testimonials />
           <ClientBrands />
           <Awards />
-          <LatestInsights />
           <FinalCta />
+          <LatestInsights />
         </main>
         <Footer />
       </ThreeRoot>

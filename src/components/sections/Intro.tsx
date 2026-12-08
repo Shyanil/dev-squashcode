@@ -344,7 +344,7 @@ export function Intro() {
                 <h2 className="intro-title display-md relative mt-6 whitespace-nowrap max-lg:whitespace-normal">
                   {intro.title.map((line, i) => (
                     <span key={line} className={`intro-line block w-fit${i >= 2 ? " text-gradient" : ""}`}>
-                      {line}
+                      {line}{" "}
                     </span>
                   ))}
                   <span aria-hidden className="intro-plane">

@@ -141,10 +141,10 @@ export function Work() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <Reveal>
-              <Eyebrow index="04">Featured projects</Eyebrow>
+              <Eyebrow index="03">Real estate portfolio</Eyebrow>
             </Reveal>
             <SplitHeading as="h2" className="display-lg mt-5">
-              Work That Speaks for Itself.
+              Real Estate Websites & Campaigns We’ve Built.
             </SplitHeading>
           </div>
           <Reveal className="lg:col-span-5 lg:pb-2">

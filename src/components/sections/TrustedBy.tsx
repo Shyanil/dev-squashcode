@@ -9,7 +9,7 @@ export function TrustedBy() {
     <section aria-label="Trusted by" className="relative pt-5 pb-10 lg:pt-6 lg:pb-16">
       <div className="container-x">
         <Reveal className="flex items-center gap-6">
-          <Eyebrow>Trusted by brands and institutions</Eyebrow>
+          <Eyebrow>Trusted by our clients</Eyebrow>
           <span className="h-px flex-1 bg-line" />
         </Reveal>
       </div>

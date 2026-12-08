@@ -2,9 +2,9 @@ export const site = {
   name: "SquashCode",
   legalName: "SquashCode",
   url: "https://www.squashcode.com",
-  tagline: "Growth marketing, creative and technology agency in Kolkata",
+  tagline: "Real estate digital marketing agency in Kolkata",
   description:
-    "SquashCode is a Kolkata-based growth marketing, creative and technology agency. We combine creativity, technology and performance-driven strategies to help ambitious businesses grow.",
+    "SquashCode is a real estate digital marketing agency in Kolkata. Meta and Google ads, property websites, AI chatbots and site visit scheduling that turn enquiries into bookings.",
   email: "contact@squashcode.com",
   phones: [
     { label: "+91 7044 242 693", href: "tel:+917044242693" },
@@ -50,22 +50,25 @@ export const sections = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
   { id: "services", label: "Services" },
-  { id: "why", label: "Why us" },
   { id: "work", label: "Work" },
   { id: "results", label: "Results" },
-  { id: "testimonials", label: "Clients" },
+  { id: "calculator", label: "Calculator" },
+  { id: "why", label: "Why us" },
+  { id: "testimonials", label: "Testimonials" },
+  { id: "clients", label: "Clients" },
   { id: "contact", label: "Contact" },
+  { id: "insights", label: "Insights" },
 ] as const;
 
 export const hero = {
   eyebrow: "Growth marketing · Creative · Technology",
   title: ["Good Marketing Gets Attention.", "Great Marketing Drives Growth."],
   /** two-line hero headline: line 1, then line 2 + the morphing word */
-  headline: ["Great marketing", "drives"],
-  morph: ["leads.", "bookings.", "walk-ins.", "sales."],
+  headline: ["Real estate marketing", "that drives"],
+  morph: ["enquiries.", "site visits.", "bookings.", "sales."],
   /** small label above the headline */
   badge: "Real estate marketing agency",
-  text: "We help developers, builders and brokers sell projects faster with Meta and Google lead campaigns, launch creatives and property websites that turn enquiries into site visits.",
+  text: "SquashCode is a digital marketing agency for real estate developers, builders and channel partners. We run Meta and Google ads, build property websites and set up chatbots that turn enquiries into site visits and bookings.",
   primary: { label: "Book a free strategy call", href: site.calendly },
   secondary: { label: "See real estate work", href: "#work" },
 };
@@ -110,11 +113,10 @@ export const proof = [
 ] as const;
 
 export const intro = {
-  title: ["Where Creativity", "Meets Technology.", "And Strategy", "Drives Growth."],
+  title: ["A Digital Agency", "Built for", "Real Estate", "Developers."],
   paragraphs: [
-    "SquashCode is a growth agency built at the intersection of marketing, creative design and engineering. One team, three disciplines, a single goal: measurable growth for your business.",
-    "We plan campaigns the way engineers plan systems and build products the way marketers build audiences. That is how ideas become pipelines, launches and revenue.",
-    "Based in Kolkata, working with brands across India and beyond.",
+    "We help real estate developers and builders get qualified leads, more site visits and more bookings.",
+    "Meta and Google ads, project websites, AI chatbots and site visit scheduling, all from one team.",
   ],
 };
 
@@ -130,83 +132,83 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    id: "seo",
-    index: "01",
-    title: "Search Engine Optimization",
-    short: "SEO",
-    description:
-      "Tailored SEO campaigns backed by transparent data reporting, built to win rankings and defend them through every algorithm update.",
-    deliverables: ["Technical SEO", "Content strategy", "Authority building", "Rank defence"],
-    hue: 168,
-  },
-  {
     id: "ppc",
-    index: "02",
-    title: "Performance Marketing & PPC",
-    short: "Paid Media",
+    index: "01",
+    title: "Real Estate Meta Ads & Google Ads",
+    short: "Ads",
     description:
-      "The top three ads on a search page take 46% of the clicks. We build and optimise paid campaigns that put you there and keep the cost per lead honest.",
-    deliverables: ["Google Ads", "Meta Ads", "Landing pages", "Conversion tracking"],
+      "Meta and Google ads that bring genuine buyer enquiries, not junk leads.",
+    deliverables: ["Meta lead ads", "Google Search ads", "Pre-launch & EOI campaigns", "Retargeting"],
     hue: 38,
   },
   {
-    id: "social",
-    index: "03",
-    title: "Social Media Marketing",
-    short: "Social",
-    description:
-      "Campaign strategy, content and design that turn feeds into communities and followers into customers.",
-    deliverables: ["Content calendars", "Creative design", "Community management", "Paid social"],
-    hue: 340,
-  },
-  {
-    id: "email",
-    index: "04",
-    title: "Email Marketing & Automation",
-    short: "Email",
-    description:
-      "We plan, build and deploy automated email programs designed to increase customer lifetime value, not just open rates.",
-    deliverables: ["Lifecycle flows", "Newsletter design", "Segmentation", "CRM integration"],
-    hue: 262,
-  },
-  {
     id: "web",
-    index: "05",
-    title: "Website Design & Development",
-    short: "Web",
+    index: "02",
+    title: "Real Estate Websites & Landing Pages",
+    short: "Websites",
     description:
-      "Conversion-ready websites engineered for speed, search and storytelling, from launch landing pages to full-scale platforms.",
-    deliverables: ["Next.js & React", "WordPress", "Landing pages", "Core Web Vitals"],
+      "Fast project websites and landing pages that turn clicks into leads.",
+    deliverables: ["Project landing pages", "Developer websites", "Next.js & WordPress", "Conversion tracking"],
     hue: 212,
   },
   {
-    id: "app",
-    index: "06",
-    title: "App Development",
-    short: "Apps",
+    id: "email",
+    index: "03",
+    title: "AI Chatbots & WhatsApp Automation",
+    short: "Chatbots",
     description:
-      "Mobile and web applications designed around the user and built to scale with your business.",
-    deliverables: ["iOS & Android", "Web apps", "API integration", "Ongoing support"],
+      "24/7 chatbots that answer buyers, share brochures and qualify leads.",
+    deliverables: ["Website chatbot", "WhatsApp automation", "Brochure & price sheet sharing", "Lead qualification"],
+    hue: 262,
+  },
+  {
+    id: "app",
+    index: "04",
+    title: "Site Visit Scheduling & Follow-ups",
+    short: "Site visits",
+    description:
+      "Automated visit booking and reminders, so more leads show up on site.",
+    deliverables: ["Site visit booking", "Reminders", "Calendar sync", "No-show follow-ups"],
     hue: 190,
+  },
+  {
+    id: "seo",
+    index: "05",
+    title: "Real Estate SEO",
+    short: "SEO",
+    description:
+      "Rank your projects on Google for the searches buyers make.",
+    deliverables: ["Local SEO", "Project page SEO", "Google Business Profile", "Content & blogs"],
+    hue: 168,
+  },
+  {
+    id: "social",
+    index: "06",
+    title: "Real Estate Social Media Marketing",
+    short: "Social",
+    description:
+      "Reels, walkthroughs and updates that build trust in your project.",
+    deliverables: ["Reels & walkthroughs", "Content calendars", "Construction updates", "Community management"],
+    hue: 340,
   },
   {
     id: "brand",
     index: "07",
-    title: "Graphic Design & Branding",
-    short: "Brand",
+    title: "Project Branding & Launch Creatives",
+    short: "Branding",
     description:
-      "Identity systems, campaign creative and brand assets that make every touchpoint feel unmistakably yours.",
-    deliverables: ["Brand identity", "Campaign creative", "Social creatives", "Print & packaging"],
+      "Logos, brochures and ad creatives that make your project stand out.",
+    deliverables: ["Project branding", "Brochures", "Ad creatives", "Hoardings & print"],
     hue: 14,
   },
   {
     id: "b2b",
     index: "08",
-    title: "B2B Lead Generation",
-    short: "Leads",
+    title: "Real Estate CRM & Lead Management",
+    short: "CRM",
     description:
-      "Account-based outreach and funnel systems that keep a predictable flow of qualified leads reaching your sales team.",
-    deliverables: ["ICP research", "Outreach systems", "Funnel design", "Lead qualification"],
+      "Every lead in one CRM, tracked from enquiry to booking.",
+    deliverables: ["CRM setup", "Lead routing & alerts", "Follow-up tracking", "Booking reports"],
     hue: 140,
   },
 ];
@@ -362,13 +364,13 @@ export const projects: Project[] = [
 ];
 
 export const why = {
-  title: "More Than an Agency. Your Growth Partner.",
-  text: "We work the way a partner should: honest about what will move the numbers, obsessive about the craft, and accountable for the result.",
+  title: "Why Real Estate Developers Choose SquashCode.",
+  text: "We work like an extension of your sales team: honest about what will move enquiries and bookings, obsessive about the craft, and accountable for the result.",
   values: [
     {
       index: "01",
       title: "Result-driven thinking",
-      text: "Every brief starts with the number it needs to move. Creative, media and code are judged by what they return.",
+      text: "Every campaign starts with the number it needs to move: cost per lead, site visits or bookings. Creative, media and code are judged by what they return.",
       motif: "rings",
     },
     {
@@ -386,19 +388,19 @@ export const why = {
     {
       index: "04",
       title: "Technical expertise",
-      text: "Marketers who ship code and engineers who understand funnels. Modern stacks, measured properly.",
+      text: "Marketers who build websites, chatbots and CRMs, and engineers who understand real estate sales funnels.",
       motif: "grid",
     },
     {
       index: "05",
       title: "Customized strategies",
-      text: "No templates. Each plan is built around your market, your margins and your growth stage.",
+      text: "No templates. Each plan is built around your project, micro-market, price point and launch stage.",
       motif: "path",
     },
     {
       index: "06",
       title: "Transparent communication",
-      text: "Clear commitments, open reporting and no surprises. You always know what is being done and why.",
+      text: "Clear commitments, open reporting and no surprises. You always see your leads, site visits and spend.",
       motif: "waves",
     },
   ],
@@ -428,7 +430,7 @@ export const googleReviews = {
 };
 
 export const results = {
-  title: "Growth Is Better When You Can Measure It.",
+  title: "Real Estate Marketing Results You Can Measure.",
   text: "The numbers we are proud of, straight from the work we have delivered.",
   stats: [
     { value: 124, suffix: "+", label: "Projects completed" },
@@ -481,8 +483,8 @@ export const testimonials = [
 ] as const;
 
 export const cta = {
-  title: "Ready to Build Something That Moves Your Business Forward?",
-  text: "Let's turn your next big idea into a meaningful digital experience.",
+  title: "Ready to Sell Your Next Project Faster?",
+  text: "Book a free strategy call and get a lead, site visit and budget plan for your real estate project.",
   primary: { label: "Start a Project", href: "/contact" },
   secondary: { label: "Book a Free Strategy Call", href: site.calendly },
 };

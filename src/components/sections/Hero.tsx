@@ -67,7 +67,7 @@ export function Hero() {
       <div className="container-x grid items-center gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-0">
         <div className="hero-copy relative z-10 lg:pr-[clamp(3rem,4vw,4.5rem)]">
           <h1 className="hero-headline">
-            <span className="hero-line block whitespace-nowrap">{hero.headline[0]}</span>
+            <span className="hero-line block whitespace-nowrap">{hero.headline[0]}</span>{" "}
             <span className="hero-line relative block w-fit whitespace-nowrap">
               {hero.headline[1]} <HeroMorph words={hero.morph} layerClassName="text-pink-2" />
             </span>

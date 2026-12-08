@@ -143,13 +143,13 @@ export function Services() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <Reveal>
-                <Eyebrow index="02">Our Services</Eyebrow>
+                <Eyebrow index="02">Real estate marketing services</Eyebrow>
               </Reveal>
               <SplitHeading
                 as="h2"
                 className="display-md mt-5 xl:whitespace-nowrap"
               >
-                Everything a growing brand needs, under one roof.
+                Real estate marketing services, under one roof.
               </SplitHeading>
             </div>
             <div className="flex items-center gap-2">
@@ -258,7 +258,7 @@ export function Services() {
                         {sv.description}
                       </p>
                       <ul className="mt-4 flex flex-wrap gap-1.5">
-                        {sv.deliverables.slice(0, 3).map((x) => (
+                        {sv.deliverables.slice(0, 2).map((x) => (
                           <li
                             key={x}
                             className="rounded-full border border-white/25 bg-white/10 px-2.5 py-1 text-[11px] text-white/90 backdrop-blur-md"

@@ -116,7 +116,7 @@ export function Why() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <Reveal>
-              <Eyebrow index="03">Why SquashCode</Eyebrow>
+              <Eyebrow index="06">Why SquashCode</Eyebrow>
             </Reveal>
             <SplitHeading as="h2" className="display-lg mt-5">
               {why.title}
