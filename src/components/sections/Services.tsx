@@ -61,7 +61,7 @@ export function Services() {
   // desktop: scrolling through the (pinned) section drives the carousel
   useEffect(() => {
     const mq = window.matchMedia(
-      "(min-width: 64rem) and (prefers-reduced-motion: no-preference)",
+      "(min-width: 64rem) and (min-height: 720px) and (hover: hover) and (prefers-reduced-motion: no-preference)",
     );
     const sync = () => setScrollMode(mq.matches);
     sync();
@@ -128,7 +128,7 @@ export function Services() {
         className={cn(
           "relative overflow-hidden",
           scrollMode
-            ? "sticky top-0 flex h-svh flex-col justify-center pt-20 pb-6"
+            ? "sticky top-0 flex h-svh flex-col pt-10 pb-6"
             : "py-24 lg:py-32",
         )}
       >
@@ -149,7 +149,7 @@ export function Services() {
                 as="h2"
                 className="display-md mt-5 xl:whitespace-nowrap"
               >
-                Real estate marketing services, under one roof.
+                Launch services
               </SplitHeading>
             </div>
             <div className="flex items-center gap-2">
@@ -213,7 +213,7 @@ export function Services() {
                 }}
               >
                 <Image
-                  src={`/services/${sv.id}.webp`}
+                  src={`/home-services/${sv.id}.webp`}
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 420px, 80vw"
@@ -243,7 +243,7 @@ export function Services() {
 
                 <div className="absolute inset-x-5 bottom-5 sm:inset-x-6 sm:bottom-6">
                   <h3 className="font-display text-[1.35rem] font-medium leading-[1.1] tracking-[-0.02em] text-white sm:text-[1.5rem]">
-                    {sv.title}
+                    {sv.short}
                   </h3>
                   <div
                     className={cn(

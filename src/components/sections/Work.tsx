@@ -144,7 +144,7 @@ export function Work() {
               <Eyebrow index="03">Real estate portfolio</Eyebrow>
             </Reveal>
             <SplitHeading as="h2" className="display-lg mt-5">
-              Real Estate Websites & Campaigns We’ve Built.
+              Project launches
             </SplitHeading>
           </div>
           <Reveal className="lg:col-span-5 lg:pb-2">
@@ -158,7 +158,7 @@ export function Work() {
 
         <div className="mt-20 lg:mt-28">
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-pink-2">Websites</p>
-          <h3 className="mt-2 font-display text-[1.6rem] font-medium tracking-[-0.02em] text-ink lg:text-[1.9rem]">Live sites we have designed and built</h3>
+          <h3 className="mt-2 font-display text-[1.6rem] font-medium tracking-[-0.02em] text-ink lg:text-[1.9rem]">Project websites</h3>
         </div>
       </div>
 

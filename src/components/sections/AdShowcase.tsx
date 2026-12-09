@@ -186,7 +186,7 @@ export function AdShowcase() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-pink-2">Lead generation</p>
-          <h3 className="mt-2 font-display text-[1.6rem] font-medium tracking-[-0.02em] text-ink lg:text-[1.9rem]">Campaigns we run on Meta &amp; Google</h3>
+          <h3 className="mt-2 font-display text-[1.6rem] font-medium tracking-[-0.02em] text-ink lg:text-[1.9rem]">Live campaigns</h3>
         </div>
         <p className="text-xs text-ink-3">Ad previews are samples · the Aranya chatbot is live</p>
       </div>

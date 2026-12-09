@@ -67,7 +67,7 @@ function Row({ items, offset, toRight }: { items: Review[]; offset: number; toRi
   );
 }
 
-export function Testimonials() {
+export function Testimonials({ title = "Don’t Just Take Our Word for It.", index = "07" }: { title?: string; index?: string } = {}) {
   const { rating, count, url, items } = googleReviews;
   const half = Math.ceil(items.length / 2);
 
@@ -85,10 +85,10 @@ export function Testimonials() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <Reveal>
-              <Eyebrow index="07">Client testimonials</Eyebrow>
+              <Eyebrow index={index}>Client testimonials</Eyebrow>
             </Reveal>
             <SplitHeading as="h2" className="display-lg mt-5">
-              Don’t Just Take Our Word for It.
+              {title}
             </SplitHeading>
           </div>
 

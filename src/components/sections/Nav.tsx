@@ -108,7 +108,7 @@ export function Nav() {
         )}
       >
         <div
-          className="container-x flex h-[72px] items-center justify-between lg:h-[84px]"
+          className={cn("container-x flex h-[72px] items-center justify-between lg:h-[84px]", pathname === "/" && "home-nav")}
         >
           <Link href="/" onClick={(e) => go(e, "/")} aria-label="SquashCode home" className="relative z-[70] flex shrink-0 items-center" data-cursor="link">
             <Image src="/brand/logo-ink.png" alt="SquashCode" width={154} height={30} priority className="h-[26px] w-auto lg:h-[30px]" />

@@ -224,8 +224,11 @@
 .line-mask, .split-mask { overflow: hidden; }
 
 /* reading text (Intro) */
-.read-word { color: var(--color-ink-3); transition: color 0.3s var(--ease-out-cubic); }
+.read-word { color: var(--color-ink-3); transition: color 180ms linear; }
 .read-word[data-on="1"] { color: var(--color-ink); }
+@media (prefers-reduced-motion: reduce) {
+  .read-word { color: var(--color-ink); transition: none; }
+}
 
 /* marquee */
 .marquee-track { display: flex; width: max-content; animation: var(--animate-marquee); }
@@ -353,15 +356,16 @@ a.hero-pill:hover { border-color: var(--color-line-2); background: rgb(var(--fg-
 @media (width >= 64rem) { .proof-card { width: clamp(300px, 24vw, 352px); height: clamp(360px, 46vh, 424px); } }
 .proof-card:focus-visible { box-shadow: 0 0 0 3px var(--color-bg), 0 0 0 5px var(--color-pink); }
 .proof-card__in, .proof-card__flip { position: relative; width: 100%; height: 100%; }
-/* the scroll reprise flips the whole card (inner wrapper), so the hover flip keeps working on top */
+
 .proof-card__in { transform-style: preserve-3d; }
 .proof-card__flip { transform-style: preserve-3d; transition: transform 0.85s cubic-bezier(0.2, 0.75, 0.2, 1); }
 .proof-card[data-flipped="1"] .proof-card__flip { transform: rotateY(180deg); }
-/* hover (or keyboard focus) always shows the review; cards the scroll reprise already turned stay on it */
+/* hover (or keyboard focus) previews the review; cards already turned by scroll stay on the review */
 @media (hover: hover) {
   .proof-card:not([data-back="1"]):hover .proof-card__flip,
   .proof-card:not([data-back="1"]):focus-visible .proof-card__flip { transform: rotateY(180deg); }
 }
+.proof-card[data-back="1"] .proof-card__front { pointer-events: none; }
 .proof-card__face {
   position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
   padding: 30px; border-radius: 36px; overflow: hidden;
@@ -385,8 +389,15 @@ a.hero-pill:hover { border-color: var(--color-line-2); background: rgb(var(--fg-
 .proof-card__quote { font-size: 15.5px; line-height: 1.55; }
 .proof-card__hl { background: none; color: hsl(var(--h) 70% 46%); font-weight: 500; }
 
-/* intro panel plane */
-.intro-plane { position: absolute; left: 0; top: 0; width: 0.62em; height: 0.62em; margin: -0.31em 0 0 -0.31em; pointer-events: none; opacity: 0; z-index: 2; filter: drop-shadow(0 0.06em 0.08em rgb(232 40 98 / 0.3)); }
+/* intro panel title & paper plane */
+.intro-title { line-height: 1.06; }
+.intro-line { display: block; width: fit-content; position: relative; will-change: transform; }
+.intro-plane {
+  position: absolute; left: 0; top: 0; width: 0.72em; height: 0.72em; margin: -0.36em 0 0 -0.36em;
+  pointer-events: none; opacity: 0; z-index: 2;
+  filter: drop-shadow(0 0.06em 0.08em rgb(232 40 98 / 0.3));
+  will-change: transform, opacity;
+}
 .intro-char { will-change: transform; }
 
 /* ---------- services: deep plum band + horizontal story cards (desktop) ---------- */
@@ -511,3 +522,43 @@ html[data-intro-seen="1"] .preloader { display: none; }
 .cc-crumb--3 { --dx: 26px; --dy: -2px; animation-delay: 0.42s !important; }
 .cc-crumb--4 { --dx: 14px; --dy: -24px; animation-delay: 0.1s !important; }
 @media (prefers-reduced-motion: reduce) { .cc-cookie, .cc-cookie__body { animation: none !important; } }
+
+/* Homepage spacing follows the same rhythm through light and dark sections. */
+.homepage { --section-space: clamp(2.25rem, 4.5vw, 4.5rem); }
+.homepage > :is(#work, #calculator, #why, #testimonials, #clients, #awards, #insights),
+.homepage #contact > .container-x,
+.homepage #services > div:not(.sticky) { padding-block: var(--section-space); }
+.homepage .intro-stage:not(.sticky) .proof-row { margin-bottom: var(--section-space); }
+.homepage #about { padding-bottom: 0; }
+.homepage #services > div:not(.sticky) { padding-top: 1.75rem; }
+.homepage #contact h2 { max-width: none; }
+.homepage #home .hero-copy { min-width: 0; }
+@media (width < 64rem) {
+  .homepage .hero-media { width: min(100%, 18rem); justify-self: center; }
+}
+@media (min-width: 48rem) and (max-width: 63.999rem) {
+  .homepage #home .hero-headline { font-size: clamp(2rem, 4.5vw, 2.875rem); }
+}
+@media (width < 48rem) {
+  .homepage #home .hero-headline { font-size: clamp(1.75rem, 8vw, 3.25rem); }
+  .homepage .container-x { padding-inline: clamp(1rem, 5vw, 1.75rem); }
+  .homepage .hero-media { width: clamp(12rem, 52vw, 16rem); }
+  .homepage .proof-row { padding-inline: 5vw; }
+  .homepage .proof-card { height: 22rem; }
+  .homepage .proof-card__face { padding: 1.35rem; }
+  .homepage .proof-card__metric { font-size: 1.8rem; }
+}
+@media (width >= 64rem) {
+  .home-nav, .homepage #home > .container-x {
+    padding-inline-end: calc(4rem + clamp(1rem, 3vw, 3rem));
+  }
+  .home-nav > nav { margin-left: auto; margin-right: clamp(1rem, 3vw, 3rem); }
+}
+@media (width >= 80rem) {
+  .home-nav, .homepage #home > .container-x {
+    padding-inline-end: calc(6rem + clamp(1rem, 3vw, 3rem));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .proof-card__flip { transition: none; }
+}

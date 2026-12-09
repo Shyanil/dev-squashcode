@@ -113,10 +113,10 @@ export function Awards() {
       <div className="container-x relative">
         <div className="text-center">
           <Reveal>
-            <Eyebrow index="09">Awards</Eyebrow>
+            <Eyebrow index="08">Awards</Eyebrow>
           </Reveal>
-          <SplitHeading as="h2" className="display-lg mt-5 text-white" accent="Marketing Agency.">
-            An Award-Winning Digital Marketing Agency.
+          <SplitHeading as="h2" className="display-lg mt-5 text-white">
+            Industry honours
           </SplitHeading>
         </div>
 

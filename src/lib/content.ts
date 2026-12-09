@@ -51,11 +51,11 @@ export const sections = [
   { id: "about", label: "About" },
   { id: "services", label: "Services" },
   { id: "work", label: "Work" },
-  { id: "results", label: "Results" },
   { id: "calculator", label: "Calculator" },
   { id: "why", label: "Why us" },
   { id: "testimonials", label: "Testimonials" },
   { id: "clients", label: "Clients" },
+  { id: "awards", label: "Awards" },
   { id: "contact", label: "Contact" },
   { id: "insights", label: "Insights" },
 ] as const;
@@ -63,8 +63,7 @@ export const sections = [
 export const hero = {
   eyebrow: "Growth marketing · Creative · Technology",
   title: ["Good Marketing Gets Attention.", "Great Marketing Drives Growth."],
-  /** two-line hero headline: line 1, then line 2 + the morphing word */
-  headline: ["Real estate marketing", "that drives"],
+  headline: "Drive more",
   morph: ["enquiries.", "site visits.", "bookings.", "sales."],
   /** small label above the headline */
   badge: "Real estate marketing agency",
@@ -113,7 +112,6 @@ export const proof = [
 ] as const;
 
 export const intro = {
-  title: ["A Digital Agency", "Built for", "Real Estate", "Developers."],
   paragraphs: [
     "We help real estate developers and builders get qualified leads, more site visits and more bookings.",
     "Meta and Google ads, project websites, AI chatbots and site visit scheduling, all from one team.",

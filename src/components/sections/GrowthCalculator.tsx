@@ -128,10 +128,10 @@ export function GrowthCalculator() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <Reveal>
-              <Eyebrow index="05">Real estate ad budget calculator</Eyebrow>
+              <Eyebrow index="04">Real estate ad budget calculator</Eyebrow>
             </Reveal>
-            <SplitHeading as="h2" className="display-lg mt-5" accent="Your Project.">
-              Plan Leads, Site Visits &amp; Bookings for Your Project.
+            <SplitHeading as="h2" className="display-lg mt-5">
+              Plan your ad spend
             </SplitHeading>
           </div>
           <Reveal className="lg:col-span-4 lg:pb-2">

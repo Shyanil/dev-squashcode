@@ -64,12 +64,11 @@ export function Hero() {
         <div className="absolute bottom-[-25%] left-[-15%] size-[65vh] rounded-full bg-[radial-gradient(closest-side,rgba(110,91,255,0.20),transparent_72%)] blur-3xl" />
       </div>
 
-      <div className="container-x grid items-center gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-0">
+      <div className="container-x grid items-center gap-4 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-0">
         <div className="hero-copy relative z-10 lg:pr-[clamp(3rem,4vw,4.5rem)]">
           <h1 className="hero-headline">
-            <span className="hero-line block whitespace-nowrap">{hero.headline[0]}</span>{" "}
-            <span className="hero-line relative block w-fit whitespace-nowrap">
-              {hero.headline[1]} <HeroMorph words={hero.morph} layerClassName="text-pink-2" />
+            <span className="hero-line relative block w-fit">
+              {hero.headline} <HeroMorph words={hero.morph} layerClassName="text-pink-2" />
             </span>
           </h1>
           <Reveal trigger="ready" delay={0.5} as="p" className="mt-5 max-w-[34rem] text-[15px] leading-relaxed text-ink-2 sm:text-[16px] lg:mt-7 lg:text-[17px] [@media(max-height:820px)]:lg:mt-5">
@@ -108,22 +107,11 @@ export function Hero() {
           </Reveal>
         </div>
 
-        {/* desktop: vector illustration, right-aligned with the container / header button (see .hero-media).
-            Phones and tablets show it below the client logos instead (HeroPhotoMobile), so the logos stay on the first screen. */}
-        <div ref={stage} className="hero-media relative hidden aspect-square opacity-0 lg:block">
+        <div ref={stage} className="hero-media relative aspect-square opacity-0">
           <HeroArt className="absolute inset-0 size-full" />
         </div>
       </div>
 
     </section>
-  );
-}
-
-/** The hero illustration for phones and tablets, placed after the client-logo strip. */
-export function HeroPhotoMobile() {
-  return (
-    <div className="container-x pb-10 lg:hidden">
-      <HeroArt className="mx-auto block aspect-square w-full max-w-[32rem]" />
-    </div>
   );
 }
