@@ -107,9 +107,10 @@
   p { text-wrap: pretty; }
   img, video, canvas { display: block; max-width: 100%; }
   button { cursor: pointer; }
-  /* custom cursor on fine pointers */
-  @media (hover: hover) and (pointer: fine) {
-    html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
+  @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+    html { cursor: url("/brand/cursor-arrow.svg") 2 2, default; }
+    a[href], [role="button"] { cursor: pointer; }
+    input, textarea, select, [contenteditable="true"] { cursor: auto; }
   }
 }
 

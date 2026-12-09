@@ -1,5 +1,4 @@
 import { ThreeRoot } from "@/components/three/ThreeRoot";
-import { Cursor } from "@/components/ui/Cursor";
 import { StageDots } from "@/components/ui/StageDots";
 import { Preloader } from "@/components/sections/Preloader";
 import { Nav } from "@/components/sections/Nav";
@@ -21,7 +20,6 @@ export default function HomePage() {
   return (
     <>
       <Preloader />
-      <Cursor />
       <StageDots />
       <Nav />
       <ThreeRoot>
