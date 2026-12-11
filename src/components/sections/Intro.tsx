@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useMemo, useRef } from "react";
 import Image from "next/image";
 import { intro, proof, testimonials } from "@/lib/content";
 import { useGSAP } from "@gsap/react";
@@ -32,28 +32,11 @@ function Highlighted({ text, phrases }: { text: string; phrases: readonly string
 
 function ProofCard({ card }: { card: (typeof proof)[number] }) {
   const t = testimonials[card.testimonial];
-  const [flipped, setFlipped] = useState(false);
-
-  const toggle = () => setFlipped((value) => !value);
-  const onKey = (e: KeyboardEvent) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      toggle();
-    }
-  };
-
   return (
     <article
       className="proof-card"
       style={{ ["--h" as string]: card.hue }}
-      data-flipped={flipped ? "1" : "0"}
-      tabIndex={0}
-      role="button"
-      aria-pressed={flipped}
       aria-label={`${card.metric}. ${card.caption}. Review by ${t.name}: ${t.quote}`}
-      onClick={toggle}
-      onKeyDown={onKey}
-      data-cursor="link"
     >
       <div className="proof-card__in">
         <div className="proof-card__flip">
@@ -169,7 +152,8 @@ export function Intro() {
       const trio = el.querySelector<HTMLElement>(".intro-trio");
       const plane = el.querySelector<HTMLElement>(".intro-plane")!;
 
-      const midY = () => Math.max(92, (stage.clientHeight + 76 - cards[0].offsetHeight) / 2);
+      const midY = () => 64;
+      const finalY = () => Math.max(64, Math.min(160, stage.clientHeight - cards[0].offsetHeight - 64));
       const panelStartY = () => Math.max(240, stage.clientHeight - panel.parentElement!.offsetTop - 72);
       const step = () => Math.min(64, Math.max(20, (panel.clientWidth * 0.38 - title.offsetWidth) * 0.35));
 
@@ -258,7 +242,7 @@ export function Intro() {
 
       cards.forEach((c, i) => {
         const k = stackTilt[i % 3];
-        const stackStartY = () => Math.min(stage.clientHeight - c.offsetHeight * 0.35, midY() + 170) + k.y;
+        const stackStartY = () => Math.min(stage.clientHeight - c.offsetHeight * 0.35, finalY() + 170) + k.y;
         tl.set(
           c,
           {
@@ -276,7 +260,7 @@ export function Intro() {
           .to(
             c,
             {
-              y: () => midY() + k.y * 0.45,
+              y: () => finalY() + k.y * 0.45,
               rotationX: 12,
               rotationY: k.rotationY * 0.35,
               rotation: k.rotation * 0.65,
@@ -289,7 +273,7 @@ export function Intro() {
           .to(
             c,
             {
-              y: () => midY() + k.y * 0.15,
+              y: () => finalY() + k.y * 0.15,
               rotation: k.rotation * 0.25,
               rotationX: 0,
               rotationY: 0,
@@ -303,7 +287,7 @@ export function Intro() {
             c,
             {
               x: 0,
-              y: midY,
+              y: finalY,
               rotation: 0,
               scale: 1,
               duration: 1.05,

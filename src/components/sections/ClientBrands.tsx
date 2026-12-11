@@ -11,13 +11,16 @@ import { cn } from "@/lib/utils";
 const ALL = "All";
 
 function BrandTile({ b, i }: { b: Brand; i: number }) {
-  const inner = b.logo ? (
+  const [logoFailed, setLogoFailed] = useState(false);
+  const inner = b.logo && !logoFailed ? (
     <Image
       src={b.logo.src}
       alt={b.name}
       width={b.logo.w}
       height={b.logo.h}
       sizes="160px"
+      unoptimized={b.logo.src.startsWith("https://")}
+      onError={() => setLogoFailed(true)}
       className={cn(
         "h-auto max-h-14 w-auto max-w-[78%] object-contain transition-transform duration-500 ease-out-expo group-hover:scale-[1.06]",
       )}
