@@ -116,7 +116,7 @@ export function Awards() {
             <Eyebrow index="08">Awards</Eyebrow>
           </Reveal>
           <SplitHeading as="h2" className="display-lg mt-5 text-white">
-            Industry honours
+            Industry Achievements
           </SplitHeading>
         </div>
 

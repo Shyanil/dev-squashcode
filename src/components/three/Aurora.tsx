@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef } from "react";
-import { useFrame, useThree } from "@react-three/fiber";
+import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import { scrollState } from "@/lib/scroll-state";
 
@@ -9,7 +9,8 @@ const vertex = /* glsl */ `
   varying vec2 vUv;
   void main() {
     vUv = uv;
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    // fill the whole view box in clip space, whatever the camera or the box's shape
+    gl_Position = vec4(position.xy * 2.0, 0.0, 1.0);
   }
 `;
 
@@ -55,7 +56,9 @@ const fragment = /* glsl */ `
   void main() {
     vec2 uv = vUv;
     float t = uTime * 0.06;
-    vec2 q = uv * vec2(1.6, 1.0);
+    // the box's width/height in pixels, so the clouds keep their shape on wide screens
+    float aspect = clamp(dFdy(vUv.y) / max(dFdx(vUv.x), 1e-6), 0.5, 6.0);
+    vec2 q = vec2((uv.x - 0.5) * aspect + 0.8, uv.y);
     float n1 = fbm(q * 1.4 + vec2(t, -t * 0.7) + uPointer * 0.08);
     float n2 = fbm(q * 2.6 - vec2(t * 0.8, t * 0.5) + n1 * 0.6);
 
@@ -86,7 +89,6 @@ const fragment = /* glsl */ `
 /** Fluid aurora background for the final CTA — a single fullscreen quad, 4-octave noise. */
 export function Aurora() {
   const mat = useRef<THREE.ShaderMaterial>(null);
-  const { viewport } = useThree();
   const uniforms = useMemo(
     () => ({ uTime: { value: 0 }, uScroll: { value: 0 }, uPointer: { value: new THREE.Vector2() }, uLight: { value: 1 } }),
     [],
@@ -101,7 +103,7 @@ export function Aurora() {
     p.lerp(new THREE.Vector2(scrollState.pointer.x, scrollState.pointer.y), 0.05);
   });
   return (
-    <mesh scale={[viewport.width, viewport.height, 1]}>
+    <mesh frustumCulled={false}>
       <planeGeometry args={[1, 1]} />
       <shaderMaterial ref={mat} vertexShader={vertex} fragmentShader={fragment} uniforms={uniforms} depthWrite={false} />
     </mesh>

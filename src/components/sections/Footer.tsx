@@ -43,7 +43,7 @@ export function Footer() {
               <Image src="/brand/logo.png" alt="SquashCode" width={170} height={33} className="h-8 w-auto" />
             </Link>
             <p className="mt-6 max-w-xl font-display text-[clamp(1.6rem,1.1rem+1.6vw,2.6rem)] font-medium leading-[1.1] tracking-[-0.02em]">
-              Let&rsquo;s fill your next project&rsquo;s <span className="text-gradient">site visits.</span>
+              Let&rsquo;s Build Something <span className="text-gradient">Great Together.</span>
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -61,7 +61,7 @@ export function Footer() {
         {/* middle: about + link columns + offices */}
         <div className="grid gap-12 py-12 lg:grid-cols-12 lg:gap-8 lg:py-16">
           <div className="lg:col-span-4">
-            <p className="max-w-sm text-[15px] leading-relaxed text-white/65">{site.description}</p>
+            <p className="max-w-sm text-[15px] leading-relaxed text-white/65">Great ideas deserve great execution. Tell us about your vision, and let&rsquo;s turn it into a powerful digital experience that moves your business forward.</p>
             <div className="mt-7 flex gap-3">
               {site.socials.map((s) => {
                 const Icon = socialIcons[s.icon];

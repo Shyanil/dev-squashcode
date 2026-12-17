@@ -112,17 +112,17 @@ export function Why() {
   return (
     <section id="why" className="relative py-24 lg:py-36">
       <div className="container-x">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-7">
             <Reveal>
-              <Eyebrow index="05">Our approach</Eyebrow>
+              <Eyebrow index="05">The SquashCode advantage</Eyebrow>
             </Reveal>
             <SplitHeading as="h2" className="display-lg mt-5">
-              Why SquashCode
+              More Than a Service Provider. Your Partner in Growth.
             </SplitHeading>
           </div>
-          <Reveal className="lg:col-span-5 lg:pb-2">
-            <p className="lead max-w-md">{why.text}</p>
+          <Reveal className="lg:col-span-5">
+            <p className="lead">{why.text}</p>
           </Reveal>
         </div>
 

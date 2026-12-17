@@ -156,17 +156,17 @@ const CAMPAIGNS = [
     preview: <GoogleAdPreview />,
     logo: <GoogleG className="size-5" />,
     platform: "Google Ads",
-    title: "Search ads that catch buyers mid-search",
-    text: "Keyword, location and budget targeting so your project shows up the moment someone searches for a home like yours.",
-    tags: ["Search", "Performance Max", "YouTube"],
+    title: "Be Found When It Matters Most.",
+    text: "Reach the right audience at the right moment with strategically targeted Google campaigns that drive relevant traffic, quality enquiries and conversions.",
+    tags: ["Search Ads", "Performance Max", "YouTube Ads"],
   },
   {
     key: "meta",
     preview: <MetaAdPreview />,
     logo: <MetaLogo className="h-4 w-6" />,
     platform: "Meta Ads",
-    title: "Lead ads on Facebook & Instagram",
-    text: "Scroll-stopping creatives and instant forms that turn local, in-market buyers into qualified enquiries.",
+    title: "Turn Attention Into Action.",
+    text: "Create compelling campaigns across Facebook and Instagram that capture attention, connect with potential customers and generate valuable leads.",
     tags: ["Lead forms", "Reels", "Retargeting"],
   },
   {
@@ -185,8 +185,8 @@ export function AdShowcase() {
     <div>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-pink-2">Lead generation</p>
-          <h3 className="mt-2 font-display text-[1.6rem] font-medium tracking-[-0.02em] text-ink lg:text-[1.9rem]">Live campaigns</h3>
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-pink-2">Campaigns &amp; digital solutions</p>
+          <h3 className="mt-2 font-display text-[1.6rem] font-medium tracking-[-0.02em] text-ink lg:text-[1.9rem]">Digital Experiences That Deliver.</h3>
         </div>
         <p className="text-xs text-ink-3">Ad previews are samples · the Aranya chatbot is live</p>
       </div>

@@ -140,35 +140,45 @@ export function Services() {
         />
 
         <div className="container-x">
-          <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="flex flex-wrap items-start justify-between gap-6">
             <div>
               <Reveal>
-                <Eyebrow index="02">Real estate marketing services</Eyebrow>
+                <Eyebrow index="02">Our digital solutions</Eyebrow>
               </Reveal>
               <SplitHeading
                 as="h2"
                 className="display-md mt-5 xl:whitespace-nowrap"
               >
-                Launch services
+                Solutions That Drive Growth.
               </SplitHeading>
             </div>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                aria-label="Previous service"
-                onClick={() => go(active - 1)}
-                className="svc-arrow"
+            <div className="flex min-w-[min(100%,20rem)] flex-1 items-end justify-end gap-6 max-sm:flex-wrap">
+              <Reveal
+                as="p"
+                className="lead max-w-[34rem]"
               >
-                <ArrowRight className="size-4 rotate-180" />
-              </button>
-              <button
-                type="button"
-                aria-label="Next service"
-                onClick={() => go(active + 1)}
-                className="svc-arrow"
-              >
-                <ArrowRight className="size-4" />
-              </button>
+                From powerful websites and strategic digital marketing to
+                creative branding and intelligent automation, we deliver the
+                digital solutions businesses need to build, connect and grow.
+              </Reveal>
+              <div className="flex shrink-0 items-center gap-2">
+                <button
+                  type="button"
+                  aria-label="Previous service"
+                  onClick={() => go(active - 1)}
+                  className="svc-arrow"
+                >
+                  <ArrowRight className="size-4 rotate-180" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next service"
+                  onClick={() => go(active + 1)}
+                  className="svc-arrow"
+                >
+                  <ArrowRight className="size-4" />
+                </button>
+              </div>
             </div>
           </div>
         </div>

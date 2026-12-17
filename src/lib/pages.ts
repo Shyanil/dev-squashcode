@@ -9,28 +9,64 @@ import { site } from "./content";
 export const about = {
   eyebrow: "About SquashCode",
   title: "Think Big. Think Different.",
-  text: "We are one of the fastest-growing digital marketing agencies in Kolkata: a 360° team of marketers, designers and engineers helping solopreneurs and companies grow with highly creative work at a sensible cost.",
+  text: "A Kolkata growth marketing agency, founded in 2017, helping real estate developers and growing businesses turn attention into enquiries, site visits and sales.",
+  /** Drop the generated photos into public/about with these names; the page shows soft placeholders until they exist. */
+  images: {
+    hero: { src: "/about/team-hero.webp", alt: "The SquashCode team planning a campaign together in the Kolkata office" },
+    story: { src: "/about/story-office.webp", alt: "A SquashCode strategist reviewing a real estate campaign dashboard" },
+    founder: { src: "/about/founder-sagar-new.webp", alt: "Sagar Mondal, founder and CEO of SquashCode" },
+    life: [
+      { src: "/about/life-workshop.webp", alt: "The team mapping a funnel on a whiteboard", caption: "Strategy days" },
+      { src: "/about/life-site-visit.webp", alt: "A SquashCode team member at a real estate project site", caption: "On site with clients" },
+      { src: "/about/life-speaking.webp", alt: "Sagar Mondal speaking to students at a management institute", caption: "Giving back" },
+    ],
+  },
+  stats: [
+    { value: "2017", label: "Founded in Kolkata" },
+    { value: "124+", label: "Projects completed" },
+    { value: "14+", label: "Industry experts" },
+    { value: "3", label: "Regions: India, UK & South-East Asia" },
+  ],
   story: [
-    "SquashCode started with a simple belief: marketing and technology should not live in separate rooms. The best growth happens when the people who plan the campaign also understand the website, the funnel and the data behind it.",
-    "So we built a team that does all three. Social media, SEO, email, PPC, B2B lead generation and conversion-ready websites, planned together and measured against the numbers that matter to your business.",
-    "Today we work with real estate developers, consumer brands, B2B companies and founders across India, the UK and South-East Asia. Why do clients stay? Simply because we care.",
+    "SquashCode started in 2017 with a simple belief: marketing and technology should not live in separate rooms. The people who plan a campaign should also understand the website, the funnel and the data behind it.",
+    "So we built one team that does all three. Today most of our work is with real estate developers, where every lead has to become a site visit and every site visit a booking. We also work with growing brands across India, the UK and South-East Asia.",
   ],
   founder: {
     name: "Sagar Mondal",
-    role: "Founder & Growth Head",
-    bio: "An entrepreneur for over five years and a digital marketing consultant to business groups in India, the UK and South-East Asia. Sagar leads strategy at SquashCode and has worked with 173+ clients, with campaigns delivering up to 8x ROAS.",
-    award: "World Digital Marketing Excellence Award, 2020",
+    role: "Founder & CEO",
+    quote: "Entrepreneurship is 10% idea, 90% persistence, and 0% luck.",
+    bio: [
+      "Sagar launched his first venture at 15. A few twists, pivots and lessons later, he founded SquashCode to help businesses grow in the digital space, and later co-founded Growthens.",
+      "He consults for companies across India, the UK and South-East Asia, speaks at institutions such as IIM Calcutta, and mentors young founders as a Mentor of Change with Atal Innovation Mission, NITI Aayog.",
+    ],
+    linkedin: "https://www.linkedin.com/in/thedigitalksguy/",
+    honours: [
+      { year: "2024", title: "30 Under 30", by: "Business Outreach" },
+      { year: "2022", title: "India's Top 10 Most Inspiring Young Entrepreneurs", by: "Fames Insider" },
+      { year: "2022", title: "Mentor of Change", by: "Atal Innovation Mission, NITI Aayog" },
+      { year: "2020", title: "World Digital Marketing Excellence Award", by: "World Leader Summit" },
+    ],
+  },
+  method: {
+    title: "The Flying Ship Methodology.",
+    text: "Our five-stage system for real estate growth, where every rupee spent is accountable.",
+    steps: [
+      { title: "Audience intelligence", text: "Find who actually converts, not just who clicks." },
+      { title: "Funnel architecture", text: "Every stage moves buyers toward a booking, not vanity metrics." },
+      { title: "Creative & messaging", text: "Insights decide what we say and how we say it." },
+      { title: "Automation", text: "Leads are answered in minutes, not days, around the clock." },
+      { title: "Tracking & optimisation", text: "We track cost per qualified lead, site visit rate and bookings." },
+    ],
+    outcomes: [
+      { value: "30–50%", label: "lower cost per lead for developers using the system" },
+      { value: "Up to 70%", label: "fewer unqualified enquiries" },
+    ],
   },
   pillars: [
     { title: "Result-driven work", text: "Every piece of work is judged by conversion, not by how busy it looks." },
     { title: "Innovation-oriented", text: "We test new channels, formats and tools before they become the norm." },
     { title: "Problem solvers", text: "Every problem is a new and exciting challenge to learn and conquer." },
     { title: "Timely delivery", text: "Clockwork precision on timelines, so launches land when they should." },
-  ],
-  process: [
-    { title: "Attract", text: "Buyer personas, early adopters and the right channels to reach them." },
-    { title: "Acquire", text: "Funnels, offers and landing pages that turn visitors into leads." },
-    { title: "Retain", text: "Customer experience, engagement and conversations that build loyalty." },
   ],
 };
 

@@ -31,7 +31,7 @@ export default function HomePage() {
           <Work />
           <GrowthCalculator />
           <Why />
-          <Testimonials title="Client reviews" index="06" />
+          <Testimonials title="Client Feedback" index="06" />
           <ClientBrands />
           <Awards />
           <FinalCta title="Plan your launch" />

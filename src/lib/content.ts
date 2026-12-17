@@ -86,25 +86,25 @@ export const clients = [
 /** Three proof cards above the intro panel (front: result, back: the client's words). */
 export const proof = [
   {
-    chip: "Projects delivered",
-    metric: "124+ projects",
-    caption: "Across marketing, design and engineering",
+    chip: "Projects Delivered",
+    metric: "124+ Projects Completed",
+    caption: "Delivering impactful digital solutions across industries.",
     hue: 345,
     testimonial: 0,
     highlight: ["transparent on their commitments", "always over-delivered"],
   },
   {
-    chip: "Lead generation",
-    metric: "Leads that convert",
-    caption: "Growth hacking and social media that sells",
+    chip: "Website Development",
+    metric: "Websites That Perform",
+    caption: "Beautiful, high-performing websites built to turn visitors into customers.",
     hue: 258,
     testimonial: 1,
     highlight: ["impressed with the result", "excellent lead generation"],
   },
   {
-    chip: "E-commerce growth",
-    metric: "Too many orders",
-    caption: "The best problem a business can have",
+    chip: "Digital Growth",
+    metric: "Growth That Matters",
+    caption: "Smarter marketing strategies that generate quality leads and drive business growth.",
     hue: 168,
     testimonial: 2,
     highlight: ["grow our business", "too much orders"],
@@ -364,7 +364,7 @@ export const projects: Project[] = [
 
 export const why = {
   title: "Why Real Estate Developers Choose SquashCode.",
-  text: "We work like an extension of your sales team: honest about what will move enquiries and bookings, obsessive about the craft, and accountable for the result.",
+  text: "We combine creativity, technology and strategy to help businesses move forward. From building powerful digital experiences to driving meaningful results, we approach every project with fresh ideas, transparent communication and a commitment to excellence.",
   values: [
     {
       index: "01",

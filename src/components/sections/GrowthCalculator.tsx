@@ -125,17 +125,17 @@ export function GrowthCalculator() {
   return (
     <section id="calculator" className="relative py-24 lg:py-36">
       <div className="container-x">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-7">
             <Reveal>
-              <Eyebrow index="04">Real estate ad budget calculator</Eyebrow>
+              <Eyebrow index="04">Digital growth planner</Eyebrow>
             </Reveal>
             <SplitHeading as="h2" className="display-lg mt-5">
-              Plan your ad spend
+              Plan Smarter. Grow Faster.
             </SplitHeading>
           </div>
-          <Reveal className="lg:col-span-4 lg:pb-2">
-            <p className="lead">Tell us about your project and see the leads, site visits and budget it takes to hit your sales target.</p>
+          <Reveal className="lg:col-span-5">
+            <p className="lead">Tell us about your business goals, marketing budget and target audience. Get a personalised estimate of your advertising investment, potential reach, lead generation and growth opportunities to plan your next move with confidence.</p>
           </Reveal>
         </div>
 
