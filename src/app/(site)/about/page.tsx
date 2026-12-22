@@ -20,23 +20,13 @@ export const metadata: Metadata = {
 
 const { images, founder, method } = about;
 
-/** pastel tints in the brand family: pink, violet, teal, amber, sky */
-const TINTS = [
-  { bg: "#ffe4ee", ink: "#c2185b" },
-  { bg: "#ebe7ff", ink: "#5b47e0" },
-  { bg: "#dcf7f1", ink: "#0f8f7c" },
-  { bg: "#fff0d9", ink: "#b86e00" },
-  { bg: "#e2f0ff", ink: "#1f6fd1" },
-];
-
 export default function AboutPage() {
   return (
     <>
       {/* hero */}
       <section className="relative overflow-x-clip pt-28 pb-14 lg:pt-32 lg:pb-20">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute right-[-8%] top-[-12%] size-[70vh] rounded-full bg-[radial-gradient(closest-side,rgba(232,40,98,0.28),transparent_72%)] blur-3xl" />
-          <div className="absolute bottom-[-20%] left-[-10%] size-[60vh] rounded-full bg-[radial-gradient(closest-side,rgba(110,91,255,0.22),transparent_72%)] blur-3xl" />
+          <div className="absolute right-[-10%] top-[-20%] size-[70vh] rounded-full bg-[radial-gradient(closest-side,rgba(232,40,98,0.12),transparent_72%)] blur-3xl" />
         </div>
         <div className="container-x grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-6">
@@ -65,28 +55,19 @@ export default function AboutPage() {
               <Button href="/work" size="lg" variant="ghost">See our work</Button>
             </Reveal>
           </div>
-          <Reveal trigger="ready" delay={0.2} y={30} className="relative mx-auto w-full max-w-[34rem] lg:col-span-5 lg:col-start-8">
-            <Photo {...images.hero} priority className="aspect-[5/4] w-full rounded-[2.25rem]" />
-            <div className="absolute -bottom-6 left-6 flex items-center gap-4 rounded-2xl bg-pink px-6 py-4 text-white shadow-[0_24px_50px_-18px_rgba(232,40,98,0.7)] lg:-left-8">
-              <span className="font-display text-3xl font-medium tracking-[-0.03em]">500+</span>
-              <span className="text-sm leading-tight text-white/85">real estate campaigns<br />run in 2025</span>
-            </div>
-            <div className="absolute -top-5 right-6 rounded-2xl bg-violet px-5 py-3.5 text-white shadow-[0_24px_50px_-18px_rgba(110,91,255,0.7)]">
-              <span className="font-display text-lg font-medium tracking-[-0.02em]">India · UK · South-East Asia</span>
-            </div>
+          <Reveal trigger="ready" delay={0.2} y={30} className="lg:col-span-6">
+            <Photo {...images.hero} priority sizes="(min-width: 1024px) 46vw, 100vw" className="aspect-[5/4] w-full rounded-[2rem]" />
           </Reveal>
         </div>
       </section>
 
-      {/* numbers */}
-      <section className="py-10 lg:py-14">
+      {/* numbers: one ruled row */}
+      <section>
         <div className="container-x">
-          <Reveal cascade className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-5">
-            {about.stats.map((s, i) => (
-              <div key={s.label} className="rounded-[1.75rem] p-7 lg:p-9" style={{ background: TINTS[i].bg }}>
-                <p className="font-display text-4xl font-medium tracking-[-0.04em] lg:text-5xl" style={{ color: TINTS[i].ink }}>
-                  {s.value}
-                </p>
+          <Reveal as="div" className="grid grid-cols-2 gap-y-10 border-y border-line py-10 lg:grid-cols-4 lg:divide-x lg:divide-line lg:py-12">
+            {about.stats.map((s) => (
+              <div key={s.label} className="pr-6 lg:px-8 lg:first:pl-0">
+                <p className="font-display text-4xl font-medium tracking-[-0.04em] lg:text-5xl">{s.value}</p>
                 <p className="mt-3 text-[15px] text-ink-2">{s.label}</p>
               </div>
             ))}
@@ -116,125 +97,136 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      {/* founder: deep navy band */}
-      <section style={{ background: "#07061a" }} className="scheme-navy relative overflow-hidden rounded-[2.5rem] py-16 text-white lg:mx-6 lg:rounded-[3.5rem] lg:py-20">
-        <div aria-hidden className="pointer-events-none absolute -left-40 top-0 size-[38rem] rounded-full bg-[#e82862]/25 blur-[140px]" />
-        <div aria-hidden className="pointer-events-none absolute -right-40 bottom-0 size-[34rem] rounded-full bg-[#6e5bff]/25 blur-[140px]" />
-        <div className="container-x relative grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          <Reveal className="mx-auto w-full max-w-[22rem] lg:col-span-4 lg:max-w-none">
-            <Photo {...images.founder} position="50% 20%" className="aspect-[4/5] w-full rounded-[2rem]" />
+      {/* founder */}
+      <Section className="bg-bg-2">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <Reveal className="mx-auto w-full max-w-[26rem] lg:col-span-5 lg:max-w-none">
+            <Photo {...images.founder} position="50% 20%" className="aspect-[4/5] w-full rounded-[2rem] lg:sticky lg:top-28" />
           </Reveal>
-          <div className="lg:col-span-7 lg:col-start-6">
+          <div className="lg:col-span-6 lg:col-start-7">
             <Reveal>
               <Eyebrow index="02">Meet the founder</Eyebrow>
             </Reveal>
-            <SplitHeading as="h2" className="display-lg mt-5 text-white" accent={founder.name.split(" ")[1]}>
+            <SplitHeading as="h2" className="display-lg mt-5" accent={founder.name.split(" ")[1]}>
               {founder.name}
             </SplitHeading>
             <Reveal>
-              <p className="mt-2 text-white/60">{founder.role}, SquashCode</p>
+              <p className="mt-2 text-ink-2">{founder.role}, SquashCode</p>
             </Reveal>
             <Reveal>
-              <blockquote className="mt-8 font-display text-xl leading-snug tracking-[-0.015em] text-white lg:text-2xl">
-                <span className="text-gradient">&ldquo;</span>
-                {founder.quote}
-                <span className="text-gradient">&rdquo;</span>
-              </blockquote>
+              <blockquote className="mt-8 font-display text-xl leading-snug tracking-[-0.015em] lg:text-2xl">&ldquo;{founder.quote}&rdquo;</blockquote>
             </Reveal>
-            <Reveal cascade className="mt-6 flex flex-col gap-4 text-[15px] leading-relaxed text-white/75 lg:text-[16px]">
+            <Reveal cascade className="mt-6 flex flex-col gap-4 text-[15px] leading-relaxed text-ink-2 lg:text-[16px]">
               {founder.bio.map((p) => (
                 <p key={p}>{p}</p>
               ))}
             </Reveal>
-            <Reveal cascade className="mt-9 grid gap-3 sm:grid-cols-2">
+            <Reveal as="ul" className="mt-10 border-t border-line-2">
               {founder.honours.map((h) => (
-                <div key={h.title} className="rounded-2xl border border-white/10 bg-white/[0.06] p-5">
-                  <span className="font-mono text-xs text-[#ff5c93]">{h.year}</span>
-                  <p className="mt-2 font-medium leading-snug text-white">{h.title}</p>
-                  <p className="mt-1 text-sm text-white/55">{h.by}</p>
-                </div>
+                <li key={h.title} className="grid grid-cols-[3.5rem_1fr] gap-x-4 border-b border-line py-4">
+                  <span className="pt-0.5 font-mono text-xs leading-6 text-pink-2">{h.year}</span>
+                  <span>
+                    <span className="block font-medium leading-snug">{h.title}</span>
+                    <span className="mt-1 block text-sm text-ink-2">{h.by}</span>
+                  </span>
+                </li>
               ))}
             </Reveal>
             <Reveal className="mt-9">
-              <Button href={founder.linkedin} variant="white" icon="external">Connect on LinkedIn</Button>
+              <Button href={founder.linkedin} variant="ghost" icon="external">Connect on LinkedIn</Button>
             </Reveal>
           </div>
         </div>
-      </section>
-
-      {/* method */}
-      <Section>
-        <SectionHead eyebrow="How we work" index="03" title={method.title} text={method.text} />
-        <Reveal as="ul" cascade className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {method.steps.map((s, i) => (
-            <li key={s.title} className="flex flex-col rounded-[1.75rem] p-7" style={{ background: TINTS[i].bg }}>
-              <span className="font-display text-4xl font-medium tracking-[-0.04em]" style={{ color: TINTS[i].ink }}>
-                0{i + 1}
-              </span>
-              <h3 className="mt-8 font-display text-[1.25rem] font-medium leading-tight tracking-[-0.02em] lg:text-[1.35rem]">{s.title}</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{s.text}</p>
-            </li>
-          ))}
-        </Reveal>
-        <Reveal cascade className="mt-4 grid gap-4 sm:grid-cols-2">
-          {method.outcomes.map((o, i) => (
-            <div
-              key={o.value}
-              className="flex flex-col gap-2 rounded-[1.75rem] p-8 text-white lg:p-10"
-              style={{ background: i === 0 ? "linear-gradient(120deg,#ff4d8a,#e82862)" : "linear-gradient(120deg,#8b6bff,#5b47e0)" }}
-            >
-              <span className="font-display text-4xl font-medium tracking-[-0.04em] lg:text-5xl">{o.value}</span>
-              <span className="text-[15px] text-white/85 lg:text-[16px]">{o.label}</span>
-            </div>
-          ))}
-        </Reveal>
       </Section>
 
-      {/* values */}
-      <Section className="bg-bg-2 lg:mx-6 lg:rounded-[3.5rem]">
-        <SectionHead eyebrow="Why SquashCode" index="04" title="Simply Because We Care." text="Four principles shape every brief we take on and every result we report." />
-        <Reveal cascade className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {about.pillars.map((p, i) => (
-            <div key={p.title} className="h-full rounded-[1.75rem] bg-white p-7 lg:p-8">
-              <span className="grid size-12 place-items-center rounded-full font-mono text-sm font-medium text-white" style={{ background: TINTS[i].ink }}>
-                0{i + 1}
-              </span>
-              <h3 className="mt-6 font-display text-[1.25rem] font-medium leading-tight tracking-[-0.02em] lg:text-[1.35rem]">{p.title}</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{p.text}</p>
+      {/* method: heading stays put while the five stages scroll past */}
+      <Section>
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-32">
+              <Reveal>
+                <Eyebrow index="03">How we work</Eyebrow>
+              </Reveal>
+              <SplitHeading as="h2" className="display-lg mt-5">
+                {method.title}
+              </SplitHeading>
+              <Reveal>
+                <p className="lead mt-6 max-w-[26rem]">{method.text}</p>
+              </Reveal>
             </div>
-          ))}
-        </Reveal>
+          </div>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <ol className="border-t border-line-2">
+              {method.steps.map((s, i) => (
+                <li key={s.title} className="border-b border-line">
+                  <Reveal className="grid grid-cols-[3.5rem_1fr] gap-x-4 py-7 lg:py-8">
+                    <span className="font-mono text-sm leading-7 text-pink-2">0{i + 1}</span>
+                    <div>
+                      <h3 className="font-display text-[1.25rem] font-medium leading-7 tracking-[-0.02em] lg:text-[1.4rem]">{s.title}</h3>
+                      <p className="mt-2 text-[15px] leading-relaxed text-ink-2 lg:text-[16px]">{s.text}</p>
+                    </div>
+                  </Reveal>
+                </li>
+              ))}
+            </ol>
+            <Reveal cascade className="mt-12 grid gap-10 sm:grid-cols-2">
+              {method.outcomes.map((o) => (
+                <div key={o.value}>
+                  <p className="font-display text-4xl font-medium tracking-[-0.04em] text-pink lg:text-5xl">{o.value}</p>
+                  <p className="mt-3 max-w-[16rem] text-[15px] leading-relaxed text-ink-2">{o.label}</p>
+                </div>
+              ))}
+            </Reveal>
+          </div>
+        </div>
       </Section>
 
-      {/* life at squashcode */}
-      <Section>
-        <SectionHead eyebrow="Life at SquashCode" index="05" title="The People Behind the Work." />
-        <Reveal cascade className="mt-14 grid gap-5 md:grid-cols-3">
+      {/* a look at the work: one wide photo, two below */}
+      <Section className="pt-0 lg:pt-0">
+        <SectionHead eyebrow="What it takes" index="04" title="From First Brief to Booking." />
+        <Reveal cascade className="mt-14 grid gap-x-6 gap-y-10 md:grid-cols-2">
           {images.life.map((img, i) => (
-            <figure key={img.src}>
-              <Photo src={img.src} alt={img.alt} sizes="(min-width: 768px) 30vw, 100vw" position="50% 25%" className="aspect-[4/3] w-full rounded-[1.75rem]" />
-              <figcaption className="mt-4 flex items-center gap-2.5 font-medium">
-                <span className="size-2 rounded-full" style={{ background: TINTS[i].ink }} />
-                {img.caption}
+            <figure key={img.src} className={i === 0 ? "md:col-span-2" : undefined}>
+              <Photo
+                src={img.src}
+                alt={img.alt}
+                sizes={i === 0 ? "100vw" : "(min-width: 768px) 45vw, 100vw"}
+                position={i === 0 ? "50% 25%" : "center"}
+                className={i === 0 ? "aspect-[4/3] w-full rounded-[2rem] md:aspect-[21/10]" : "aspect-[16/10] w-full rounded-[2rem]"}
+              />
+              <figcaption className="mt-4 text-[15px] text-ink-2">
+                <span className="font-medium text-ink">{img.caption}.</span> {img.text}
               </figcaption>
             </figure>
           ))}
         </Reveal>
       </Section>
 
-      <TrustedBy />
+      {/* values */}
+      <Section className="bg-bg-2">
+        <SectionHead eyebrow="Why SquashCode" index="05" title="Simply Because We Care." text="Four principles shape every brief we take on and every result we report." />
+        <Reveal cascade className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {about.pillars.map((p) => (
+            <div key={p.title} className="border-t border-ink pt-6">
+              <h3 className="font-display text-[1.25rem] font-medium leading-tight tracking-[-0.02em] lg:text-[1.35rem]">{p.title}</h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{p.text}</p>
+            </div>
+          ))}
+        </Reveal>
+      </Section>
+
+      <div className="pt-14 lg:pt-20">
+        <TrustedBy />
+      </div>
 
       <Section>
         <SectionHead eyebrow="Client feedback" index="06" title="What Our Clients Say." />
-        <Reveal cascade className="mt-14 grid gap-5 lg:grid-cols-3">
-          {testimonials.map((t, i) => (
-            <figure key={t.name} className="flex h-full flex-col justify-between rounded-[1.75rem] p-8" style={{ background: TINTS[i].bg }}>
-              <div>
-                <span className="font-display text-5xl leading-none" style={{ color: TINTS[i].ink }}>&ldquo;</span>
-                <blockquote className="mt-2 text-[15px] leading-relaxed text-ink lg:text-[16px]">{t.quote}</blockquote>
-              </div>
+        <Reveal className="mt-14 grid gap-12 lg:grid-cols-3 lg:gap-0 lg:divide-x lg:divide-line">
+          {testimonials.map((t) => (
+            <figure key={t.name} className="flex flex-col justify-between lg:px-10 lg:first:pl-0 lg:last:pr-0">
+              <blockquote className="text-[16px] leading-relaxed lg:text-[17px]">&ldquo;{t.quote}&rdquo;</blockquote>
               <figcaption className="mt-8 flex items-center gap-4">
-                <Image src={t.image} alt={t.name} width={48} height={48} className="size-12 rounded-full object-cover" />
+                <Image src={t.image} alt="" width={48} height={48} className="size-12 rounded-full object-cover" />
                 <span>
                   <span className="block font-medium">{t.name}</span>
                   <span className="block text-sm text-ink-2">{t.role}</span>

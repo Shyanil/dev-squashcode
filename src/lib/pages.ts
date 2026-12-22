@@ -10,22 +10,26 @@ export const about = {
   eyebrow: "About SquashCode",
   title: "Think Big. Think Different.",
   text: "A Kolkata growth marketing agency, founded in 2017, helping real estate developers and growing businesses turn attention into enquiries, site visits and sales.",
-  /** Drop the generated photos into public/about with these names; the page shows soft placeholders until they exist. */
+  /**
+   * Files named stock-* are licensed stock, so their alt text and captions must not call the people SquashCode staff.
+   * Sources: team-laptops unsplash photo-1681164315051-add1906a9b07, tower-site unsplash photo-1632398535774-b95738ddff68,
+   * strategy-meeting pexels 7580644, client-conversation pexels 4308102.
+   */
   images: {
-    hero: { src: "/about/team-hero.webp", alt: "The SquashCode team planning a campaign together in the Kolkata office" },
+    hero: { src: "/about/stock-team-laptops.webp", alt: "Young professionals working on laptops around a shared office table" },
     story: { src: "/about/story-office.webp", alt: "A SquashCode strategist reviewing a real estate campaign dashboard" },
-    founder: { src: "/about/founder-sagar-new.webp", alt: "Sagar Mondal, founder and CEO of SquashCode" },
+    founder: { src: "/about/founder-sagar.webp", alt: "Sagar Mondal, founder and CEO of SquashCode" },
     life: [
-      { src: "/about/life-workshop.webp", alt: "The team mapping a funnel on a whiteboard", caption: "Strategy days" },
-      { src: "/about/life-site-visit.webp", alt: "A SquashCode team member at a real estate project site", caption: "On site with clients" },
-      { src: "/about/life-speaking.webp", alt: "Sagar Mondal speaking to students at a management institute", caption: "Giving back" },
+      { src: "/about/stock-strategy-meeting.webp", alt: "Three colleagues talking through printed plans in a bright office", caption: "Strategy", text: "Every campaign starts with the project, the buyer and the numbers." },
+      { src: "/about/stock-tower-site.webp", alt: "A residential tower under construction in India", caption: "On site", text: "We learn the project before we market it." },
+      { src: "/about/stock-client-conversation.webp", alt: "A man and a woman in conversation over a laptop and notebook", caption: "Client conversations", text: "Straight talk, clear notes, no jargon." },
     ],
   },
   stats: [
     { value: "2017", label: "Founded in Kolkata" },
     { value: "124+", label: "Projects completed" },
+    { value: "500+", label: "Real estate campaigns run in 2025" },
     { value: "14+", label: "Industry experts" },
-    { value: "3", label: "Regions: India, UK & South-East Asia" },
   ],
   story: [
     "SquashCode started in 2017 with a simple belief: marketing and technology should not live in separate rooms. The people who plan a campaign should also understand the website, the funnel and the data behind it.",
