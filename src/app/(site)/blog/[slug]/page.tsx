@@ -3,12 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { site } from "@/lib/content";
 import { author, formatDate, getPost, posts } from "@/lib/pages";
-import { PageHero } from "@/components/layout/PageHero";
-import { Section } from "@/components/layout/Section";
-import { PostCard } from "@/components/layout/PostCard";
+import Image from "next/image";
+import { Kicker, PageHero, Picture } from "@/components/layout/PageHero";
+import { ArticlePreview, articlePhotos } from "@/components/layout/ArticlePreview";
 import { Button } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
-import { FinalCta } from "@/components/sections/FinalCta";
 
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
@@ -22,19 +20,20 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: p.title,
     description: p.excerpt,
     alternates: { canonical: `/blog/${p.slug}` },
-    openGraph: { type: "article", publishedTime: p.date, authors: [author.name] },
+    openGraph: { type: "article", publishedTime: p.date, authors: [author.name], images: [`/editorial/${articlePhotos[p.cover][0]}.webp`] },
   };
 }
 
-function Body({ lines }: { lines: string[] }) {
+function Body({ lines, image }: { lines: string[]; image: string }) {
   const out: React.ReactNode[] = [];
   let list: string[] = [];
+  let section = 0;
   const flush = () => {
     if (!list.length) return;
     out.push(
       <ul key={`ul-${out.length}`} className="my-6 flex flex-col gap-3">
         {list.map((li) => (
-          <li key={li} className="flex gap-4 text-[17px] leading-relaxed text-ink-2">
+          <li key={li} className="flex gap-4 text-[15px] leading-relaxed text-ink-2 sm:text-base lg:text-[17px]">
             <span className="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-pink" />
             {li}
           </li>
@@ -46,9 +45,11 @@ function Body({ lines }: { lines: string[] }) {
   lines.forEach((l, i) => {
     if (l.startsWith("- ")) return void list.push(l.slice(2));
     flush();
-    if (l.startsWith("## "))
-      out.push(<h2 key={i} className="mt-14 font-display text-[1.9rem] font-medium leading-tight tracking-[-0.02em] text-ink lg:text-[2.2rem]">{l.slice(3)}</h2>);
-    else out.push(<p key={i} className="mt-5 text-[17px] leading-[1.75] text-ink-2 first:mt-0 first:text-[1.25rem] first:text-ink">{l}</p>);
+    if (l.startsWith("## ")) {
+      if (section === 2) out.push(<Picture key="inline" src={image} className="editorial-rise my-10 aspect-[1.85]" />);
+      out.push(<h2 id={`part-${section}`} key={i} className="mt-12 scroll-mt-28 text-2xl leading-tight lg:text-[1.65rem]">{l.slice(3)}</h2>);
+      section++;
+    } else out.push(<p key={i} className="mt-5 text-[15px] leading-relaxed text-ink-2 first:mt-0 first:text-ink sm:text-base lg:text-[17px]">{l}</p>);
   });
   flush();
   return <>{out}</>;
@@ -58,12 +59,15 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) notFound();
-  const related = posts.filter((p) => p.slug !== post.slug).slice(0, 2);
+  const related = posts.filter(p => p.slug !== post.slug).slice(0, 2);
+  const [cover, inline] = articlePhotos[post.cover];
+  const headings = post.body.filter(line => line.startsWith("## "));
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: post.title,
+    image: `${site.url}/editorial/${cover}.webp`,
     description: post.excerpt,
     datePublished: post.date,
     author: { "@type": "Person", name: author.name },
@@ -73,55 +77,42 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
   return (
     <>
-      <PageHero
-        eyebrow={post.category}
-        title={post.title}
-        crumbs={[{ label: "Insights", href: "/blog" }, { label: post.category }]}
-        scene={{ kind: "orb", shape: "prism", hue: post.hue }}
-        compact
-      />
-      <Section className="pt-0 lg:pt-0">
-        <div className="grid gap-12 lg:grid-cols-12">
-          <aside className="lg:col-span-3">
-            <div className="flex flex-col gap-6 border-t border-line pt-6 lg:sticky lg:top-28">
-              <div className="flex items-center gap-3">
-                <span className="grid size-11 place-items-center rounded-full bg-pink font-display text-sm font-semibold text-white">SM</span>
-                <span>
-                  <span className="block font-medium">{author.name}</span>
-                  <span className="block text-sm text-ink-3">{author.role}</span>
-                </span>
-              </div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink-3">
-                {formatDate(post.date)}
-                <br />
-                {post.readTime}
-              </p>
-              <Link href="/blog" className="text-sm text-ink-2 transition-colors hover:text-pink-2">← All insights</Link>
-            </div>
-          </aside>
-          <Reveal as="div" className="max-w-[720px] lg:col-span-8 lg:col-start-5">
-            <article>
-              <Body lines={post.body} />
-            </article>
-            <div className="panel mt-16 flex flex-col items-start gap-5 p-8 lg:p-10">
-              <p className="font-display text-2xl font-medium tracking-[-0.02em]">Want us to put this into practice for you?</p>
-              <p className="text-ink-2">Book a free strategy call and we will audit what you have and show you where the quick wins are.</p>
-              <Button href={site.calendly} icon="external">Book a free strategy call</Button>
-            </div>
-          </Reveal>
+      <PageHero eyebrow={post.category} parent={{ label: "Insights", href: "/blog" }} title={post.title}
+        text={post.excerpt} photo={`/editorial/${cover}.webp`} compact>
+        <div className="flex items-center gap-3">
+          <Image src="/about/founder-sagar-new.webp" width={48} height={48} alt="" className="size-12 rounded-full object-cover object-top" />
+          <div>
+            <p className="font-medium">{author.name}</p>
+            <p className="text-sm text-ink-2">{formatDate(post.date)} · {post.readTime}</p>
+          </div>
         </div>
-      </Section>
-      <Section className="pt-0 lg:pt-0">
-        <p className="eyebrow">Keep reading</p>
-        <ul className="mt-8 grid gap-6 sm:grid-cols-2">
-          {related.map((p) => (
-            <li key={p.slug}>
-              <PostCard post={p} />
-            </li>
-          ))}
+      </PageHero>
+      <div className="container-x grid gap-8 border-t border-line pt-10 lg:grid-cols-[1fr_2.2fr] lg:gap-[8%]">
+        <nav aria-label="Article contents" className="self-start lg:sticky lg:top-28">
+          <Kicker>In this article</Kicker>
+          <ul className="mt-5 grid gap-3 text-sm text-ink-2">
+            {headings.map((heading, i) => (
+              <li key={heading}><a href={`#part-${i}`} className="hover:text-pink">{heading.slice(3)}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <div className="max-w-[720px]">
+          <article><Body lines={post.body} image={`/editorial/${inline}.webp`} /></article>
+          <div className="mt-12 rounded-3xl bg-bg-2 p-6 lg:p-10">
+            <p className="mb-5 font-display text-xl lg:text-2xl">Want to put this into practice?</p>
+            <Button href={site.calendly} icon="external">Book a free strategy call</Button>
+          </div>
+        </div>
+      </div>
+      <section className="container-x editorial-space">
+        <div className="flex items-center justify-between gap-4">
+          <h2 className="display-lg">Keep reading</h2>
+          <Link href="/blog" className="text-sm hover:text-pink">All insights ↗</Link>
+        </div>
+        <ul className="mt-8 grid gap-8 md:grid-cols-2">
+          {related.map(p => <li className="editorial-rise" key={p.slug}><ArticlePreview post={p} /></li>)}
         </ul>
-      </Section>
-      <FinalCta />
+      </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );

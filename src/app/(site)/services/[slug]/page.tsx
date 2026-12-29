@@ -1,19 +1,15 @@
 import type { Metadata } from "next";
-import { twoTone } from "@/lib/two-tone";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { services, site } from "@/lib/content";
 import { serviceDetails } from "@/lib/pages";
-import { PageHero } from "@/components/layout/PageHero";
-import { InfoCard, Section, SectionHead } from "@/components/layout/Section";
+import { Kicker, NextFeature, PageHero, Picture, ProjectInvite } from "@/components/layout/PageHero";
 import { Faq } from "@/components/layout/Faq";
 import { Button } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
-import { ArrowRight } from "@/components/ui/Icons";
-import { FinalCta } from "@/components/sections/FinalCta";
-import type { OrbShape } from "@/components/three/PageOrb";
 
-const SHAPES: OrbShape[] = ["orb", "knot", "rings", "capsule", "prism", "knot", "orb", "rings"];
+const supportingPhotos: Record<string, string> = {
+  ppc: "analytics", web: "design", email: "desk", app: "interior",
+  seo: "laptop", social: "homes", brand: "details", b2b: "plan",
+};
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.id }));
@@ -37,65 +33,56 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <PageHero
-        eyebrow={`Service ${s.index}`}
+        eyebrow={s.short}
+        parent={{ label: "Services", href: "/services" }}
         title={s.title}
         text={d.intro}
-        crumbs={[{ label: "Services", href: "/services" }, { label: s.short }]}
-        scene={{ kind: "orb", shape: SHAPES[i], hue: s.hue }}
+        photo={s.id === "email" ? "/editorial/phone.webp" : `/services/${s.id}.webp`}
+        compact
       >
-        <Button href="/contact" size="lg">Start a project</Button>
-        <Button href={site.calendly} size="lg" variant="ghost" icon="external">Book a free call</Button>
+        <Button href={`/contact?service=${s.id}`}>Start a project</Button>
+        <Button href={site.calendly} variant="ghost" icon="external">Book a free call</Button>
       </PageHero>
-
-      <Section className="pt-4 lg:pt-8">
-        <Reveal cascade className="grid divide-y divide-line overflow-hidden rounded-[1.75rem] border border-line md:grid-cols-3 md:divide-x md:divide-y-0">
-          {d.outcomes.map((o, k) => (
-            <div key={o} className="p-7 lg:p-10">
-              <span className="font-mono text-xs text-pink-2">0{k + 1}</span>
-              <p className="mt-4 font-display text-xl font-medium leading-snug tracking-[-0.01em] lg:text-2xl">{o}</p>
-            </div>
+      <section className="container-x">
+        <ul className="grid gap-5 rounded-3xl bg-[#181422] p-6 text-white md:grid-cols-3 md:gap-8 lg:p-10">
+          {d.outcomes.map((outcome, index) => (
+            <li key={outcome} className="flex items-baseline gap-4">
+              <span className="font-mono text-xs text-[#ff89ad]">0{index + 1}</span>
+              <span className="max-w-[21ch] font-display text-xl leading-tight lg:text-2xl">{outcome}</span>
+            </li>
           ))}
-        </Reveal>
-      </Section>
+        </ul>
+      </section>
 
-      <Section>
-        <SectionHead eyebrow="What's included" index="01" title="What We Do for You." text={s.description} />
-        <Reveal cascade className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {d.includes.map((x, k) => (
-            <InfoCard key={x.title} index={String(k + 1).padStart(2, "0")} title={x.title} text={x.text} />
-          ))}
-        </Reveal>
-      </Section>
-
-      <Section>
-        <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <Reveal>
-              <span className="eyebrow"><span className="text-pink-2">02</span> FAQ</span>
-            </Reveal>
-            <Reveal>
-              <h2 className="display-md mt-5">{twoTone("Questions, answered.")}</h2>
-            </Reveal>
+      <section className="container-x editorial-space grid gap-8 lg:grid-cols-[.85fr_1fr] lg:gap-[8%]">
+        <div className="self-start lg:sticky lg:top-28">
+          <Kicker>What’s included</Kicker>
+          <h2 className="display-lg mt-5">The work behind it.</h2>
+          <div className="mt-8 grid aspect-[1.4] grid-cols-[1fr_0.65fr] gap-3">
+            <Picture src={`/home-services/${s.id}.webp`} sizes="(min-width:1024px) 22vw, 53vw" />
+            <Picture src={`/editorial/${supportingPhotos[s.id]}.webp`} sizes="(min-width:1024px) 15vw, 35vw" className="my-[15%]" />
           </div>
-          <Reveal className="lg:col-span-8">
-            <Faq items={d.faqs} />
-          </Reveal>
         </div>
-      </Section>
-
-      <Section className="py-10 lg:py-16">
-        <Link href={`/services/${next.id}`} data-cursor="link" className="panel group flex items-center justify-between gap-6 p-8 transition-colors hover:border-pink/40 lg:p-14">
-          <span>
-            <span className="eyebrow">Next service</span>
-            <span className="display-md mt-4 block transition-colors group-hover:text-pink-2">{next.title}</span>
-          </span>
-          <span className="grid size-14 shrink-0 place-items-center rounded-full border border-fg/10 transition-[background-color,color] duration-500 group-hover:bg-pink group-hover:text-white lg:size-20">
-            <ArrowRight className="size-6 transition-transform duration-500 ease-out-expo group-hover:translate-x-1" />
-          </span>
-        </Link>
-      </Section>
-
-      <FinalCta />
+        <ol className="border-t border-line">
+          {d.includes.map((item, k) => (
+            <li className="editorial-rise flex gap-5 border-b border-line py-5 lg:py-7" key={item.title}>
+              <span className="mt-1 font-mono text-sm text-pink">0{k + 1}</span>
+              <div>
+                <h3 className="text-2xl leading-tight">{item.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-2 sm:text-base lg:text-[17px]">{item.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="container-x grid gap-7 pb-16 lg:grid-cols-[.85fr_1fr] lg:gap-[8%] lg:pb-24">
+        <h2 className="display-lg">Common questions</h2>
+        <Faq items={d.faqs} />
+      </section>
+      <div className="container-x">
+        <NextFeature label="Next service" href={`/services/${next.id}`} title={next.title} src={`/services/${next.id}.webp`} />
+      </div>
+      <ProjectInvite />
     </>
   );
 }

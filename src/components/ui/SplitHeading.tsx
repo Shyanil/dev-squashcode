@@ -3,8 +3,6 @@
 import { useRef, type ReactNode, type RefObject } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap, SplitText } from "@/lib/gsap";
-import { scrollState } from "@/lib/scroll-state";
-import { cn } from "@/lib/utils";
 import { twoTone, type Accent } from "@/lib/two-tone";
 
 type Props = {
@@ -27,48 +25,43 @@ export function SplitHeading({ as = "h2", children, className, start = "scroll",
   const ref = useRef<HTMLDivElement>(null);
 
   useGSAP(
-    () => {
+    (_, contextSafe) => {
       const el = ref.current;
-      if (!el) return;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        gsap.set(el, { opacity: 1 });
-        return;
-      }
-      const split = SplitText.create(el, {
-        type: "lines",
-        mask: "lines",
-        linesClass: "split-line",
-        autoSplit: true,
-        onSplit: (self) => {
-          gsap.set(el, { opacity: 1 });
-          const tween = gsap.from(self.lines, {
-            yPercent: 115,
-            rotate: 1.5,
-            transformOrigin: "0% 100%",
-            duration: 1.4,
-            ease: "expo.out",
-            stagger,
-            delay,
-            paused: start === "ready" && !scrollState.ready,
-            scrollTrigger:
-              start === "scroll"
-                ? { trigger: el, start: "top 88%", once: true }
-                : undefined,
-          });
-          if (start === "ready" && !scrollState.ready) {
-            window.addEventListener("sq:ready", () => tween.play(), { once: true });
-          }
-          return tween;
-        },
+      if (!el || !contextSafe || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      let split: SplitText | undefined;
+      const play = contextSafe(() => {
+        split = SplitText.create(el, {
+          type: "lines",
+          mask: "lines",
+          linesClass: "split-line",
+          autoSplit: true,
+          onSplit: self => gsap.from(self.lines, {
+            yPercent: 110, rotate: 1.5, transformOrigin: "0% 100%",
+            duration: 1, ease: "expo.out", stagger, delay,
+          }),
+        });
       });
-      return () => split.revert();
+      if (start === "ready") {
+        play();
+        return () => split?.revert();
+      }
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        if (entry.boundingClientRect.top > window.innerHeight * .85) play();
+      }, { rootMargin: "0px 0px 80px" });
+      observer.observe(el);
+      return () => {
+        observer.disconnect();
+        split?.revert();
+      };
     },
-    { scope: ref, dependencies: [start, delay, stagger] },
+    { scope: ref, dependencies: [start, delay, stagger], revertOnUpdate: true },
   );
 
   const Tag = as as "div";
   return (
-    <Tag ref={ref as RefObject<HTMLDivElement>} id={id} className={cn(className, "opacity-0")}>
+    <Tag ref={ref as RefObject<HTMLDivElement>} id={id} className={className}>
       {twoTone(children, accent)}
     </Tag>
   );

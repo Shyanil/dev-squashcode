@@ -21,7 +21,7 @@ const R = 64;
 const CIRC = 2 * Math.PI * R;
 
 /**
- * Brand intro (~3s):
+ * Brand intro (~2.5s):
  * 1. the swirl mark spins in out of a blur inside a glowing pink orb
  * 2. a gradient ring sweeps around it while a giant counter runs 0 → 100
  *    and the discipline words flip underneath
@@ -35,25 +35,24 @@ export function Preloader() {
     () => {
       const el = root.current;
       if (!el) return;
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      // the intro plays on the first visit only (the head script hides it before paint on later visits)
-      // (decided from the flag captured at page load, so a re-run of this effect can't skip a first visit)
-      const seen = document.documentElement.dataset.introSeen === "1";
-      try {
-        localStorage.setItem(INTRO_KEY, "1");
-      } catch {}
+      const html = document.documentElement;
+      // Only cover the page if the early head script opted into the desktop intro.
+      const shouldPlay = html.dataset.playIntro === "1" && !scrollState.ready;
       // hide, never remove: the node belongs to React, and removing it by hand breaks
       // the next navigation ("insertBefore / removeChild: not a child of this node")
       const hide = () => {
         el.style.display = "none";
         el.setAttribute("inert", "");
       };
-      if (reduced || seen) {
+      if (!shouldPlay) {
         hide();
         markReady();
         return;
       }
-      const html = document.documentElement;
+      try {
+        localStorage.setItem(INTRO_KEY, "1");
+      } catch {}
+      const previousOverflow = html.style.overflow;
       html.style.overflow = "hidden";
 
       const count = el.querySelector<HTMLElement>(".pre-count")!;
@@ -67,7 +66,8 @@ export function Preloader() {
       const tl = gsap.timeline({
         defaults: { ease: "power3.out" },
         onComplete: () => {
-          html.style.overflow = "";
+          html.style.overflow = previousOverflow;
+          delete html.dataset.playIntro;
           hide();
         },
       });
@@ -106,6 +106,12 @@ export function Preloader() {
         .set(".pre-base", { autoAlpha: 0 }, 2.45)
         .to(".pre-col-a", { yPercent: -100, duration: 0.8, ease: "expo.inOut", stagger: { each: 0.06, from: "center" } }, 2.45)
         .to(".pre-col-b", { yPercent: -100, duration: 0.8, ease: "expo.inOut", stagger: { each: 0.06, from: "center" } }, 2.6);
+      tl.timeScale(1.4);
+      return () => {
+        html.style.overflow = previousOverflow;
+        // A navigation may interrupt the shutters before their timeline finishes.
+        if (scrollState.ready) delete html.dataset.playIntro;
+      };
     },
     { scope: root },
   );
@@ -141,23 +147,23 @@ export function Preloader() {
                   </linearGradient>
                 </defs>
                 <circle cx="80" cy="80" r={R} fill="none" stroke="rgb(var(--fg-rgb) / 0.08)" strokeWidth="2" />
-                <circle className="pre-ring" cx="80" cy="80" r={R} fill="none" stroke="url(#pre-grad)" strokeWidth="2.5" strokeLinecap="round" />
+                <circle className="pre-ring" strokeDasharray={CIRC} strokeDashoffset={CIRC} cx="80" cy="80" r={R} fill="none" stroke="url(#pre-grad)" strokeWidth="2.5" strokeLinecap="round" />
               </svg>
-              <Image src="/brand/mark.png" alt="" width={72} height={72} priority className="pre-mark size-[88px] sm:size-[104px] drop-shadow-[0_10px_24px_rgba(232,40,98,0.45)]" />
+              <Image src="/brand/mark.png" alt="" width={72} height={72} className="pre-mark size-[88px] sm:size-[104px] drop-shadow-[0_10px_24px_rgba(232,40,98,0.45)]" />
             </div>
           </div>
         </div>
 
         {/* bottom row: wordmark + flipping word, giant counter */}
-        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 px-5 pb-6 sm:px-10 sm:pb-8 lg:px-16 lg:pb-10">
-          <div className="pre-meta flex flex-col gap-3">
-            <Image src="/brand/wordmark-ink.png" alt="SquashCode" width={173} height={27} priority className="h-5 w-auto lg:h-6" />
-            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-3">
+        <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 px-5 pb-6 sm:px-10 sm:pb-8 lg:px-16 lg:pb-10">
+          <div className="pre-meta flex min-w-0 flex-col gap-3">
+            <Image src="/brand/wordmark-ink.png" alt="SquashCode" width={173} height={27} className="h-5 w-auto lg:h-6" />
+            <div className="flex items-center gap-2 font-mono text-[9px] sm:text-[11px] uppercase tracking-[0.2em] text-ink-3">
               <span className="size-1.5 rounded-full bg-pink" />
               <span>Building</span>
               <span className="relative inline-block h-[1.3em] w-[14ch] overflow-hidden">
                 {WORDS.map((w) => (
-                  <span key={w} className="pre-wordx absolute left-0 top-0 text-ink">
+                  <span key={w} className="pre-wordx opacity-0 absolute left-0 top-0 text-ink">
                     {w}
                   </span>
                 ))}
@@ -165,7 +171,7 @@ export function Preloader() {
             </div>
           </div>
           <div className="pre-meta flex items-start font-display leading-[0.8] tracking-[-0.05em] text-ink">
-            <span className="pre-count text-[clamp(5rem,3rem+10vw,13rem)] font-medium tabular-nums">000</span>
+            <span className="pre-count text-[clamp(2.5rem,13vw,13rem)] font-medium tabular-nums">000</span>
             <span className="mt-[0.4em] text-[clamp(1.4rem,1rem+1.5vw,2.6rem)] text-gradient font-medium">%</span>
           </div>
         </div>

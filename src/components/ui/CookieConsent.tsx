@@ -147,11 +147,12 @@ export function CookieConsent() {
     <div
       role="dialog"
       aria-modal="false"
+      data-lenis-prevent=""
       aria-labelledby="cc-title"
       aria-describedby="cc-text"
       className={cn(
-        "fixed z-[900] bottom-4 left-4 right-4 sm:right-auto sm:bottom-6 sm:left-6 sm:w-[25rem]",
-        "rounded-[1.5rem] border border-line bg-bg/95 p-6 text-ink shadow-[0_30px_80px_-30px_rgba(34,15,35,0.45)] backdrop-blur-xl",
+        "fixed z-[900] max-h-[calc(100dvh-3rem)] overflow-y-auto overscroll-contain bottom-4 left-4 right-4 sm:right-auto sm:bottom-6 sm:left-6 sm:w-[25rem]",
+        "rounded-[1.5rem] border border-line bg-bg/95 p-4 sm:p-6 text-ink shadow-[0_30px_80px_-30px_rgba(34,15,35,0.45)] backdrop-blur-xl",
         "transition-all duration-300 ease-out",
         shown ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0",
       )}
@@ -198,15 +199,15 @@ export function CookieConsent() {
 
       <div className="mt-5 flex flex-wrap gap-2">
         {details ? (
-          <button type="button" onClick={() => save(analytics, marketing)} className="h-11 flex-1 rounded-full bg-pink px-5 text-[14px] font-medium text-white transition-colors hover:bg-pink-2">
+          <button type="button" onClick={() => save(analytics, marketing)} className="min-h-11 flex-1 rounded-full bg-pink px-5 text-[14px] font-medium text-white transition-colors hover:bg-pink-2">
             Save preferences
           </button>
         ) : (
-          <button type="button" onClick={() => save(true, true)} className="h-11 flex-1 rounded-full bg-pink px-5 text-[14px] font-medium text-white transition-colors hover:bg-pink-2">
+          <button type="button" onClick={() => save(true, true)} className="min-h-11 flex-1 rounded-full bg-pink px-5 text-[14px] font-medium text-white transition-colors hover:bg-pink-2">
             Accept all
           </button>
         )}
-        <button type="button" onClick={() => save(false, false)} className="h-11 flex-1 rounded-full border border-line-2 px-5 text-[14px] font-medium text-ink transition-colors hover:bg-fg/5">
+        <button type="button" onClick={() => save(false, false)} className="min-h-11 flex-1 rounded-full border border-line-2 px-5 text-[14px] font-medium text-ink transition-colors hover:bg-fg/5">
           Reject all
         </button>
       </div>

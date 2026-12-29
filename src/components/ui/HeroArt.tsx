@@ -72,8 +72,24 @@ export function HeroArt({ className }: { className?: string }) {
   const svg = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-      svg.current?.pauseAnimations();
+    const art = svg.current;
+    if (!art) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    const sync = () => {
+      if (visible && !motion.matches) art.unpauseAnimations();
+      else art.pauseAnimations();
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(art);
+    motion.addEventListener("change", sync);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", sync);
+    };
   }, []);
 
   const trail1 =

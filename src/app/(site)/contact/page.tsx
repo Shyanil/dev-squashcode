@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { twoTone } from "@/lib/two-tone";
 import { site } from "@/lib/content";
-import { PageHero } from "@/components/layout/PageHero";
-import { Section } from "@/components/layout/Section";
-import { ContactForm } from "@/components/layout/ContactForm";
+import { Kicker, Picture } from "@/components/layout/PageHero";
+import { ContactForm, ServiceContactForm } from "@/components/layout/ContactForm";
 import { Button } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
-import { socialIcons } from "@/components/ui/Icons";
+import { ArrowUpRight, socialIcons } from "@/components/ui/Icons";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -17,70 +16,55 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <PageHero
-        eyebrow="Contact"
-        title="Let's Create Your Growth Story."
-        text="Tell us where you want to go. We'll reply within one working day, or we can talk it over on a free strategy call (cappuccino optional)."
-        crumbs={[{ label: "Contact" }]}
-        scene={{ kind: "bloom" }}
-      >
-        <Button href={site.calendly} size="lg" icon="external">Book a free strategy call</Button>
-      </PageHero>
-
-      <Section className="pt-4 lg:pt-8">
-        <div className="grid gap-6 lg:grid-cols-12">
-          <Reveal className="panel noise p-7 sm:p-10 lg:col-span-7 lg:p-14">
-            <h2 className="display-md">{twoTone("Start a project")}</h2>
-            <p className="mt-3 text-ink-2">A few details help us come prepared.</p>
-            <div className="mt-10">
-              <ContactForm />
+      <section className="container-x editorial-top grid items-start gap-8 lg:grid-cols-[.9fr_1fr] lg:gap-[6%]">
+        <div className="editorial-in">
+          <Kicker>Contact SquashCode</Kicker>
+          <h1 className="editorial-heading mt-5">{twoTone("Tell us about your project.")}</h1>
+          <p className="mt-6 max-w-[34rem] text-[15px] leading-relaxed text-ink-2 sm:text-base lg:text-[17px]">
+            Send a short brief and we’ll get back to you within one working day. Prefer to talk it through?
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <Button href={site.calendly} icon="external">Book a free call</Button>
+            <a className="font-medium hover:text-pink" href={site.phones[0].href}>{site.phones[0].label}</a>
+          </div>
+          <Picture src="/about/stock-strategy-meeting.webp" className="editorial-zoom mt-8 aspect-[2.15] lg:aspect-[1.55]" eager />
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <a className="font-medium hover:text-pink" href={`mailto:${site.email}`}>{site.email}</a>
+            <div className="flex gap-2">
+              {site.socials.map(s => {
+                const Icon = socialIcons[s.icon];
+                return <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}
+                  className="grid size-11 place-items-center rounded-full border border-line-2 transition-colors hover:bg-pink hover:text-white"><Icon className="size-5" /></a>;
+              })}
             </div>
-          </Reveal>
-          <Reveal cascade className="flex flex-col gap-6 lg:col-span-5">
-            <div className="glass rounded-[1.6rem] p-7 lg:p-9">
-              <p className="eyebrow">Email</p>
-              <a href={`mailto:${site.email}`} className="mt-3 block font-display text-2xl font-medium tracking-[-0.02em] transition-colors hover:text-pink-2 lg:text-3xl">{site.email}</a>
-              <p className="eyebrow mt-8">Phone</p>
-              <div className="mt-3 flex flex-col gap-1">
-                {site.phones.map((p) => (
-                  <a key={p.href} href={p.href} className="font-display text-xl font-medium transition-colors hover:text-pink-2">{p.label}</a>
-                ))}
-              </div>
-            </div>
-            {site.addresses.map((a) => (
-              <div key={a.label} className="glass rounded-[1.6rem] p-7 lg:p-9">
-                <p className="eyebrow">Office · {a.label}</p>
-                <address className="mt-3 not-italic leading-relaxed text-ink">
-                  {a.lines.map((l) => (
-                    <span key={l} className="block">{l}</span>
-                  ))}
-                </address>
-                <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.lines.join(", "))}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-block text-sm text-pink-2 hover:underline"
-                >
-                  Open in Google Maps ↗
+          </div>
+        </div>
+        <div className="min-w-0 rounded-3xl bg-bg-2 p-5 sm:p-8 xl:p-10">
+          <h2 className="mb-7 font-display text-2xl lg:text-[1.65rem]">Start a project</h2>
+          <Suspense fallback={<ContactForm />}><ServiceContactForm /></Suspense>
+        </div>
+      </section>
+      <section className="container-x pb-16 lg:pb-24">
+        <h2 className="display-lg border-t border-line pt-10">{twoTone("Visit us in Kolkata")}</h2>
+        <div className="mt-8 grid items-center gap-9 lg:grid-cols-2 lg:gap-16">
+          <Picture src="/editorial/office.webp" className="aspect-[1.65]" />
+          <div className="grid gap-8">
+            {site.addresses.map(address => (
+              <div key={address.label} className="editorial-rise">
+                <h3 className="text-xl lg:text-2xl">{address.label}</h3>
+                <address className="mt-2 text-[15px] leading-relaxed text-ink-2 not-italic sm:text-base">{address.lines.join(", ")}</address>
+                <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address.lines.join(", "))}`}
+                  target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 py-2 font-medium text-pink hover:underline">
+                  Open in Google Maps <ArrowUpRight className="size-5" />
                 </a>
               </div>
             ))}
-            <div className="glass flex items-center justify-between rounded-[1.6rem] p-7 lg:p-9">
-              <p className="eyebrow">Follow us</p>
-              <div className="flex gap-3">
-                {site.socials.map((s) => {
-                  const Icon = socialIcons[s.icon];
-                  return (
-                    <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="grid size-11 place-items-center rounded-full border border-fg/10 text-ink-2 transition-colors hover:border-pink hover:bg-pink hover:text-white">
-                      <Icon className="size-5" />
-                    </a>
-                  );
-                })}
-              </div>
+            <div className="flex flex-wrap gap-x-6 gap-y-3 border-t border-line pt-5">
+              {site.phones.map(p => <a href={p.href} key={p.href} className="font-medium hover:text-pink">{p.label}</a>)}
             </div>
-          </Reveal>
+          </div>
         </div>
-      </Section>
+      </section>
     </>
   );
 }

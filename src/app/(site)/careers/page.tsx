@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { applyHref, careers } from "@/lib/pages";
-import { PageHero } from "@/components/layout/PageHero";
-import { InfoCard, Section, SectionHead } from "@/components/layout/Section";
+import { Kicker, PageHero, Picture, ProjectInvite } from "@/components/layout/PageHero";
 import { Button } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
-import { FinalCta } from "@/components/sections/FinalCta";
 import { site } from "@/lib/content";
+import { twoTone } from "@/lib/two-tone";
 
 export const metadata: Metadata = {
   title: "Careers",
@@ -16,51 +14,71 @@ export const metadata: Metadata = {
 export default function CareersPage() {
   return (
     <>
-      <PageHero eyebrow="Careers" title={careers.title} text={careers.text} crumbs={[{ label: "Careers" }]} scene={{ kind: "orb", shape: "capsule", hue: 270 }}>
+      <PageHero eyebrow="Join SquashCode" title="Build your career in Kolkata." text={careers.text}
+        slides={[
+          { src: "/about/life-workshop.webp", caption: "Studio sessions", alt: "Colleagues brainstorming together at a whiteboard" },
+          { src: "/about/life-site-visit.webp", caption: "Field visits", alt: "Team members in hard hats on site" },
+          { src: "/about/stock-strategy-meeting.webp", caption: "Strategy meetings", alt: "Three colleagues talking through plans" },
+        ]}>
         <Button href="#roles" size="lg">See open roles</Button>
       </PageHero>
 
-      <Section id="roles" className="pt-6 lg:pt-10">
-        <SectionHead eyebrow="Open roles" index="01" title="Join the Team." text="Don't see your role? Send your portfolio anyway. Good people always find a seat here." />
-        <ul className="mt-14 divide-y divide-line border-y border-line">
-          {careers.roles.map((r) => (
-            <Reveal as="li" key={r.slug} className="grid gap-6 py-8 lg:grid-cols-12 lg:items-center lg:py-10">
-              <div className="lg:col-span-4">
-                <h3 className="font-display text-3xl font-medium tracking-[-0.02em]">{r.title}</h3>
-                <ul className="mt-3 flex flex-wrap gap-2 text-xs text-ink-2">
-                  {[r.department, r.location, r.level].map((t) => (
-                    <li key={t} className="rounded-full border border-fg/10 px-3 py-1">{t}</li>
-                  ))}
-                </ul>
+      <section id="roles" className="container-x scroll-mt-24">
+        <h2 className="display-lg">{twoTone("Open roles")}</h2>
+        <ul className="mt-7 divide-y divide-line border-y border-line">
+          {careers.roles.map(role => (
+            <li key={role.slug} className="grid items-center gap-5 py-8 lg:grid-cols-[1fr_1.2fr_auto] lg:gap-10">
+              <div>
+                <h3 className="text-2xl lg:text-[1.65rem]">{role.title}</h3>
+                <p className="mt-2 text-sm text-ink-2">{role.department} · {role.location} · {role.level}</p>
               </div>
-              <p className="text-[15px] leading-relaxed text-ink-2 lg:col-span-5">{r.text}</p>
-              <div className="lg:col-span-3 lg:text-right">
-                <Button href={applyHref(r.title)}>Apply now</Button>
-              </div>
-            </Reveal>
+              <p className="text-[15px] leading-relaxed text-ink-2 sm:text-base lg:text-[17px]">{role.text}</p>
+              <Button href={applyHref(role.title)} className="justify-self-start" icon="external">Apply by email</Button>
+            </li>
           ))}
         </ul>
-      </Section>
+      </section>
 
-      <Section>
-        <SectionHead eyebrow="Life at SquashCode" index="02" title="Why You'll Love It Here." />
-        <Reveal cascade className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {careers.perks.map((p, i) => (
-            <InfoCard key={p.title} index={`0${i + 1}`} title={p.title} text={p.text} />
+      <section className="container-x editorial-space">
+        <Kicker>Life at SquashCode</Kicker>
+        <h2 className="display-lg mt-5">{twoTone("Inside the team")}</h2>
+        <div className="editorial-rise mt-8 grid aspect-[1.55] grid-cols-[1.25fr_1fr] gap-3 md:aspect-[3] md:grid-cols-[1.7fr_1fr_1fr] lg:gap-5">
+          <Picture src="/about/team-hero.webp" alt="Discussing a real estate project around a screen" />
+          <Picture src="/editorial/concept.webp" sizes="30vw" className="hidden md:block" />
+          <Picture src="/about/life-speaking.webp" sizes="(min-width:768px) 25vw, 38vw" />
+        </div>
+        <ul className="mt-10 grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+          {careers.perks.map(perk => (
+            <li key={perk.title} className="editorial-rise border-t border-line pt-5">
+              <h3 className="text-xl lg:text-2xl">{perk.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-2 sm:text-base">{perk.text}</p>
+            </li>
           ))}
-        </Reveal>
-      </Section>
+        </ul>
+      </section>
 
-      <Section>
-        <SectionHead eyebrow="Hiring process" index="03" title="Three Simple Rounds." text={`Questions about a role? Write to ${site.email}.`} />
-        <Reveal cascade className="mt-14 grid gap-5 lg:grid-cols-3">
-          {careers.process.map((p, i) => (
-            <InfoCard key={p.title} index={`Round 0${i + 1}`} title={p.title} text={p.text} />
-          ))}
-        </Reveal>
-      </Section>
-
-      <FinalCta title="Ready to Start Your Odyssey?" text="Send us your CV and portfolio and tell us what you want to build." />
+      <section className="editorial-space bg-bg-2">
+        <div className="container-x grid items-center gap-9 lg:grid-cols-2 lg:gap-16">
+          <Picture src="/editorial/feedback.webp" className="aspect-[1.45]" />
+          <div>
+            <Kicker>Hiring process</Kicker>
+            <h2 className="display-lg mt-5">{twoTone("What happens next?")}</h2>
+            <ol className="my-6">
+              {careers.process.map((stage, i) => (
+                <li key={stage.title} className="flex gap-5 border-t border-line py-4">
+                  <span className="mt-1 font-mono text-xs text-pink">0{i + 1}</span>
+                  <div>
+                    <h3 className="text-xl">{stage.title}</h3>
+                    <p className="mt-1 text-[15px] text-ink-2 sm:text-base">{stage.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <a href={`mailto:${site.email}`} className="font-medium text-pink hover:underline">Ask about a role ↗</a>
+          </div>
+        </div>
+      </section>
+      <ProjectInvite title="Looking for a different role?" hiring />
     </>
   );
 }

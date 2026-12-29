@@ -243,14 +243,9 @@
 .flip[data-flipped="1"] .flip-inner { transform: rotateY(180deg); }
 @media (hover: hover) { .flip:hover .flip-inner { transform: rotateY(180deg); } }
 
-/* prevent flash before entrance animations run */
-html.js [data-reveal] { opacity: 0; }
-html.js.motion-off [data-reveal] { opacity: 1; }
-
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
   .flip-inner { transition: none; }
-  html.js [data-reveal] { opacity: 1; }
 }
 
 /* ───────────── Hero (Twain-style) ───────────── */
@@ -262,12 +257,21 @@ h1.hero-headline {
   font-size: clamp(2.3rem, 0.8rem + 3.5vw, 4rem);
 }
 
-html.js .hero-line { opacity: 0; }
-html.js.motion-off .hero-line { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { html.js .hero-line { opacity: 1; } }
+/* Only animate the first visit, in sync with the intro shutters. */
+@keyframes hero-arrive {
+  from { opacity: 0; transform: translateY(18px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-ready="1"][data-play-intro] #home :is(.hero-copy > *, .hero-media) {
+    animation: hero-arrive .68s var(--ease-out-expo) backwards;
+  }
+  #home .hero-copy > p { animation-delay: .07s; }
+  #home .hero-copy > div { animation-delay: .14s; }
+}
+@media (prefers-reduced-motion: reduce) { .preloader { display: none; } }
 
 .morph-word { display: inline-grid; vertical-align: baseline; padding-bottom: 0.06em; }
-.morph-word__layer { grid-area: 1 / 1; white-space: nowrap; will-change: filter, opacity; }
+.morph-word__layer { grid-area: 1 / 1; white-space: nowrap; }
 
 /* paper plane that flies through the morphing word (positioned by GSAP) */
 .hm-plane {
@@ -289,7 +293,7 @@ html.js.motion-off .hero-line { opacity: 1; }
 @media (width >= 64rem) {
   .hero-media {
     /* leaves room for the header and the client-logo strip on short screens */
-    width: min(calc(100svh - 300px), 820px, 100%);
+    width: min(max(16rem, 100svh - 300px), 820px, 100%);
     max-width: none;
     justify-self: end;
     margin-inline: 0;
@@ -457,8 +461,10 @@ a.hero-pill:hover { border-color: var(--color-line-2); background: rgb(var(--fg-
 .svc-arrow:hover:not(:disabled) { background: #2a143a; color: #fff; }
 .svc-arrow:disabled { opacity: 0.3; cursor: default; }
 
-/* returning visitors skip the intro (flag set by the head script in layout.tsx) */
-html[data-intro-seen="1"] .preloader { display: none; }
+/* Keep server-rendered content usable even before hydration. */
+html:not([data-play-intro]) .preloader { display: none; }
+html[data-play-intro]:not(.js) .preloader { animation: intro-timeout 0s 5s forwards; }
+@keyframes intro-timeout { to { visibility: hidden; pointer-events: none; } }
 
 /* client wall: tiles fade up when the city filter changes */
 @keyframes brand-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
@@ -523,11 +529,12 @@ html[data-intro-seen="1"] .preloader { display: none; }
 .homepage #services > div:not(.sticky) { padding-block: var(--section-space); }
 .homepage .intro-stage:not(.sticky) .proof-row { margin-bottom: var(--section-space); }
 .homepage #about { padding-bottom: 0; }
-@media (width >= 64rem) {
+@media (width >= 64rem) and (height >= 38rem) and (prefers-reduced-motion: no-preference) {
   .homepage #services { margin-top: calc(-1 * max(0px, 100svh - 200px - clamp(360px, 46vh, 424px))); }
 }
 .homepage #services > div:not(.sticky) { padding-top: 1.75rem; }
 .homepage #home .hero-copy { min-width: 0; }
+@media (width < 40rem) { .homepage .hero-pill--extra { display: none; } }
 @media (width < 64rem) {
   .homepage .hero-media { width: min(100%, 18rem); justify-self: center; }
 }

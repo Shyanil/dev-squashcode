@@ -1,5 +1,7 @@
 "use client";
 
+import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
+
 import { useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
@@ -88,6 +90,7 @@ function Desktop() {
           },
         },
       });
+      gsap.registerPlugin(DrawSVGPlugin);
       tl.fromTo(path, { drawSVG: "0%" }, { drawSVG: "100%", ease: "none" }, 0).to(
         dot,
         { motionPath: { path, align: path, alignOrigin: [0.5, 0.5] }, ease: "none" },

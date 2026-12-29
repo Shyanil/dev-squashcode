@@ -16,9 +16,7 @@ const MAX_PITCH = 30;
  * The hero's changing word with a paper plane that keeps circling it, never vanishing:
  * it skims left to right across the front of the word (full size), swings up around its
  * end, glides back right to left behind it (small and faint, like it is far away), and
- * comes round the start again. Each time it passes in front, the word melts into the next
- * one behind it: a blur cross-fade fused by an SVG alpha-threshold filter (gooey), applied
- * only mid-morph so resting text stays crisp.
+ * comes round the start again. Each time it passes in front, only one word is visible at a time.
  */
 export function HeroMorph({
   words,
@@ -41,7 +39,7 @@ export function HeroMorph({
       raf = requestAnimationFrame(() => {
         const r = el.getBoundingClientRect();
         const em = parseFloat(getComputedStyle(el).fontSize) || 16;
-        const key = `${Math.round(r.height)}@${em}`;
+        const key = `${Math.round(r.width)}x${Math.round(r.height)}@${em}`;
         setSize((s) => (s.key === key ? s : { h: r.height, em, key }));
       });
     };
@@ -60,15 +58,14 @@ export function HeroMorph({
       const { h, em } = size;
       if (!el || !h) return;
       const layers = gsap.utils.toArray<HTMLElement>("[data-word]", el);
-      const wrap = el.querySelector<HTMLElement>(".morph-word")!;
       const plane = el.querySelector<HTMLElement>(".hm-plane")!;
       const body = el.querySelector<HTMLElement>(".hm-plane__body")!;
       const flip = el.querySelector<HTMLElement>(".hm-plane__flip")!;
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       gsap.set(plane, { x: 0, y: 0, xPercent: -50, yPercent: -50, scale: 0.4, opacity: 0, zIndex: -1 });
-      gsap.set(layers, { opacity: 0, filter: "blur(12px)" });
-      gsap.set(layers[0], { opacity: 1, filter: "blur(0px)" });
+      gsap.set(layers, { opacity: 0 });
+      gsap.set(layers[0], { opacity: 1 });
       if (reduced || layers.length < 2) return;
 
       const setX = gsap.quickSetter(plane, "x", "px");
@@ -88,7 +85,7 @@ export function HeroMorph({
       let current = 0;
       let w = widthOf(layers[0]);
       // theta runs backwards so the front pass (sin > 0, the lower half) goes left to right
-      const st = { theta: Math.PI * 0.95, fade: 0, pitch: 0, mirror: 1, front: false, morphed: false, running: false };
+      const st = { theta: Math.PI * 0.95, fade: 0, pitch: 0, mirror: 1, front: false, running: false };
 
       const pos = (theta: number) => {
         const rx = w / 2 + 0.75 * em;
@@ -100,20 +97,18 @@ export function HeroMorph({
         };
       };
 
+      let transition: gsap.core.Timeline | undefined;
       const morph = () => {
         const layer = layers[current];
         current = (current + 1) % layers.length;
         const next = layers[current];
-        const goo = `url(#${filterId})`;
-        gsap
-          .timeline()
-          .set(wrap, { filter: goo })
-          // overlapping fades (out eases in, in eases out) so the fused shape never drops below the threshold
-          .to(layer, { opacity: 0, filter: "blur(10px)", duration: 0.8, ease: "power2.in" }, 0)
-          .fromTo(next, { opacity: 0, filter: "blur(10px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.8, ease: "power2.out" }, 0)
-          .set(wrap, { filter: "none" }, 0.85);
-        // the loop widens/narrows smoothly to the new word
-        gsap.to({ v: w }, { v: widthOf(next), duration: 1.2, ease: "power2.inOut", onUpdate() { w = this.targets()[0].v; } });
+        const width = { value: w };
+        transition?.kill();
+        transition = gsap.timeline()
+          .set(layer, { opacity: 0 })
+          .set(next, { opacity: 1 })
+          .fromTo(next, { yPercent: 10 }, { yPercent: 0, duration: 0.32, ease: "power2.out" }, 0)
+          .to(width, { value: widthOf(next), duration: 1.2, ease: "power2.inOut", onUpdate: () => { w = width.value; } }, 0);
       };
 
       const tick = (_t: number, deltaMs: number) => {
@@ -159,9 +154,12 @@ export function HeroMorph({
 
       // first lap once the preloader is gone and the headline has risen in
       let wait: gsap.core.Tween | null = null;
+      let visible = false;
+      let started = false;
       const start = () => {
         wait = gsap.delayedCall(1.2, () => {
-          st.running = true;
+          started = true;
+          st.running = visible;
         });
       };
       if (scrollState.ready) start();
@@ -169,7 +167,8 @@ export function HeroMorph({
 
       // pause the loop while the hero is off screen
       const io = new IntersectionObserver(([e]) => {
-        if (wait && !wait.isActive() && st.fade > 0) st.running = e.isIntersecting;
+        visible = e.isIntersecting;
+        st.running = started && visible;
       });
       io.observe(el);
 
@@ -177,10 +176,15 @@ export function HeroMorph({
         window.removeEventListener("sq:ready", start);
         gsap.ticker.remove(tick);
         wait?.kill();
+        transition?.kill();
+        layers.forEach((layer, i) => {
+          layer.style.opacity = i === 0 ? "1" : "0";
+          layer.style.removeProperty("transform");
+        });
         io.disconnect();
       };
     },
-    { scope: root, dependencies: [size.key] },
+    { scope: root, dependencies: [size.key], revertOnUpdate: true },
   );
 
   return (
@@ -233,23 +237,6 @@ export function HeroMorph({
         </span>
       </span>
 
-      <svg
-        width="0"
-        height="0"
-        style={{ position: "absolute" }}
-        aria-hidden
-        focusable="false"
-      >
-        <defs>
-          <filter id={filterId} x="-30%" y="-100%" width="160%" height="320%">
-            <feColorMatrix
-              in="SourceGraphic"
-              type="matrix"
-              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 255 -140"
-            />
-          </filter>
-        </defs>
-      </svg>
     </span>
   );
 }

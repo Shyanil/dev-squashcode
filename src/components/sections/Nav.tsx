@@ -58,9 +58,11 @@ export function Nav() {
     () => {
       const el = root.current;
       if (!el) return;
-      const play = () => gsap.fromTo(el, { y: -24, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, ease: "power3.out", delay: 0.15, clearProps: "transform" });
-      if (document.documentElement.dataset.ready === "1") play();
-      else window.addEventListener("sq:ready", play, { once: true });
+      if (!document.documentElement.dataset.playIntro || document.documentElement.dataset.ready) return;
+      const entrance = gsap.fromTo(el, { y: -16, opacity: 0 }, { paused: true, y: 0, opacity: 1, duration: 0.6, ease: "power3.out", clearProps: "transform,opacity" });
+      const play = () => entrance.play();
+      window.addEventListener("sq:ready", play, { once: true });
+      return () => window.removeEventListener("sq:ready", play);
     },
     { scope: root },
   );
@@ -73,35 +75,47 @@ export function Nav() {
       const items = el.querySelectorAll<HTMLElement>("[data-menu-item]");
       if (open) {
         lenis?.current?.stop();
+        const previous = document.documentElement.style.overflow;
         document.documentElement.style.overflow = "hidden";
         gsap.set(el, { pointerEvents: "auto" });
         gsap
           .timeline()
           .to(el, { clipPath: "inset(0 0 0% 0)", duration: 0.8, ease: "expo.inOut" })
           .fromTo(items, { y: 40, opacity: 0, filter: "blur(6px)" }, { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.8, stagger: 0.06, ease: "power3.out" }, "-=0.35");
+        const wide = window.matchMedia("(min-width: 64rem)");
+        const closeOnDesktop = () => { if (wide.matches) setOpen(false); };
+        wide.addEventListener("change", closeOnDesktop);
+        const close = (event: KeyboardEvent) => {
+          if (event.key === "Escape") setOpen(false);
+        };
+        window.addEventListener("keydown", close);
+        return () => {
+          window.removeEventListener("keydown", close);
+          wide.removeEventListener("change", closeOnDesktop);
+          document.documentElement.style.overflow = previous;
+          lenis?.current?.start();
+        };
       } else {
-        lenis?.current?.start();
-        document.documentElement.style.overflow = "";
         gsap.set(el, { pointerEvents: "none" });
         gsap.to(el, { clipPath: "inset(0 0 100% 0)", duration: 0.6, ease: "expo.inOut" });
       }
     },
-    { dependencies: [open, lenis] },
+    { dependencies: [open, lenis], revertOnUpdate: true },
   );
 
   const go = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    setOpen(false);
     if (href === "/" && pathname === "/") {
       e.preventDefault();
-      setOpen(false);
       requestAnimationFrame(() => scrollTo("#home"));
     }
   };
 
   return (
-    <header ref={root} className="fixed inset-x-0 top-0 z-[60] opacity-0">
+    <header ref={root} className="fixed inset-x-0 top-0 z-[60]">
       <div
         className={cn(
-          "border-b transition-[transform,background-color,border-color] duration-500 ease-out-expo",
+          "relative z-[70] border-b transition-[transform,background-color,border-color] duration-500 ease-out-expo",
           hidden ? "-translate-y-full" : "translate-y-0",
           // simple full-width bar (Twain-style): clear at the top, solid white with a hairline once scrolled
           scrolled || open ? "border-line bg-bg/90 backdrop-blur-xl" : "border-transparent bg-transparent",
@@ -111,7 +125,7 @@ export function Nav() {
           className={cn("container-x flex h-[72px] items-center justify-between lg:h-[84px]", pathname === "/" && "home-nav")}
         >
           <Link href="/" onClick={(e) => go(e, "/")} aria-label="SquashCode home" className="relative z-[70] flex shrink-0 items-center" data-cursor="link">
-            <Image src="/brand/logo-ink.png" alt="SquashCode" width={154} height={30} priority className="h-[26px] w-auto lg:h-[30px]" />
+            <Image src="/brand/logo-ink.png" alt="SquashCode" width={154} height={30} fetchPriority="high" loading="eager" className="h-[26px] w-auto lg:h-[30px]" />
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
@@ -157,8 +171,10 @@ export function Nav() {
       <div
         id="mobile-menu"
         ref={menu}
-        className="pointer-events-none fixed inset-0 z-[65] flex flex-col bg-bg px-6 pb-10 pt-28 lg:hidden"
+        className="pointer-events-none fixed inset-0 z-[65] flex flex-col overflow-y-auto overscroll-contain bg-bg px-6 pb-8 pt-20 lg:hidden"
         style={{ clipPath: "inset(0 0 100% 0)" }}
+        inert={!open}
+        data-lenis-prevent=""
         aria-hidden={!open}
       >
         <nav aria-label="Mobile" className="flex flex-col gap-1">
@@ -169,7 +185,7 @@ export function Nav() {
               onClick={(e) => go(e, l.href)}
               data-menu-item
               tabIndex={open ? 0 : -1}
-              className="flex items-baseline gap-4 border-b border-line py-4 font-display text-[2.4rem] leading-none tracking-[-0.03em] text-ink"
+              className="flex items-baseline gap-4 border-b border-line py-[clamp(.55rem,1.6svh,1rem)] font-display text-[clamp(1.65rem,4.5svh,2.4rem)] leading-none tracking-[-0.03em] text-ink"
             >
               <span className="font-mono text-xs text-pink-2">0{i + 1}</span>
               {l.label}

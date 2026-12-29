@@ -3,7 +3,6 @@
 import { useRef, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap, ENTRANCE } from "@/lib/gsap";
-import { scrollState } from "@/lib/scroll-state";
 
 type Props = {
   as?: "div" | "section" | "span" | "li" | "ul" | "p" | "figure" | "header";
@@ -16,14 +15,11 @@ type Props = {
   /** animate direct children with a stagger instead of the wrapper */
   cascade?: boolean;
   stagger?: number;
-  start?: string;
   /** "scroll" (default) or "ready" (after intro) */
   trigger?: "scroll" | "ready";
 };
 
-/**
- * Twain-style entrance: opacity 0 → 1, y 24 → 0, blur 6 → 0, 1.1s power2.out.
- */
+/** Keep the original content visible until the element actually enters the viewport. */
 export function Reveal({
   as = "div",
   children,
@@ -34,44 +30,37 @@ export function Reveal({
   blur = true,
   cascade = false,
   stagger = ENTRANCE.stagger,
-  start = "top 88%",
   trigger = "scroll",
 }: Props) {
   const ref = useRef<HTMLDivElement>(null);
 
   useGSAP(
-    () => {
+    (_, contextSafe) => {
       const el = ref.current;
-      if (!el) return;
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        gsap.set(el, { opacity: 1 });
+      if (!el || !contextSafe || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const play = contextSafe(() => {
+        const soften = blur && window.matchMedia("(min-width: 1024px)").matches;
+        gsap.from(cascade ? Array.from(el.children) : el, {
+          opacity: 0, y, ...(soften && { filter: "blur(5px)" }),
+          duration: .75, ease: ENTRANCE.to.ease, delay,
+          stagger: cascade ? stagger : 0,
+          clearProps: soften ? "opacity,transform,filter" : "opacity,transform",
+        });
+      });
+      if (trigger === "ready") {
+        play();
         return;
       }
-      const targets: gsap.TweenTarget = cascade ? Array.from(el.children) : el;
-      if (cascade) gsap.set(el, { opacity: 1 });
-      const tween = gsap.fromTo(
-        targets,
-        { opacity: 0, y, filter: blur ? "blur(6px)" : "blur(0px)" },
-        {
-          opacity: 1,
-          y: 0,
-          filter: "blur(0px)",
-          duration: ENTRANCE.to.duration,
-          ease: ENTRANCE.to.ease,
-          delay,
-          stagger: cascade ? stagger : 0,
-          clearProps: "filter",
-          paused: trigger === "ready" && !scrollState.ready,
-          scrollTrigger: trigger === "scroll" ? { trigger: el, start, once: true } : undefined,
-        },
-      );
-      if (trigger === "ready" && !scrollState.ready) {
-        const play = () => tween.play();
-        window.addEventListener("sq:ready", play, { once: true });
-        return () => window.removeEventListener("sq:ready", play);
-      }
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        // Don't hide content already on screen when hydration or history restoration finishes.
+        if (entry.boundingClientRect.top > window.innerHeight * .85) play();
+      }, { rootMargin: "0px 0px 80px" });
+      observer.observe(el);
+      return () => observer.disconnect();
     },
-    { scope: ref, dependencies: [cascade, delay, trigger] },
+    { scope: ref, dependencies: [cascade, delay, trigger, blur, y, stagger], revertOnUpdate: true },
   );
 
   const Tag = as as "div";

@@ -86,7 +86,7 @@ export type ServiceDetail = {
 export const serviceDetails: Record<string, ServiceDetail> = {
   seo: {
     intro: "Search is where intent lives. We build SEO programs that earn rankings for the queries your buyers actually type, and we report on them in plain numbers every month.",
-    outcomes: ["More qualified organic traffic", "Rankings that survive algorithm updates", "A site search engines can crawl and trust"],
+    outcomes: ["More qualified organic traffic", "Visibility for local property searches", "A site search engines can crawl and trust"],
     includes: [
       { title: "Technical audit", text: "Crawlability, indexation, Core Web Vitals, schema and site architecture, fixed in priority order." },
       { title: "Keyword & content strategy", text: "Topic clusters mapped to the buying journey, with briefs your team or ours can write from." },
@@ -102,7 +102,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     ],
   },
   ppc: {
-    intro: "46% of clicks on a search results page go to the top three ads. We put you there with paid campaigns built around cost per lead and return on ad spend, not vanity metrics.",
+    intro: "Reach buyers searching for homes in your neighbourhood and introduce new projects on Facebook and Instagram. We track which ads lead to qualified enquiries and site visits.",
     outcomes: ["Lower cost per qualified lead", "Clear return on ad spend", "Campaigns that scale without waste"],
     includes: [
       { title: "Google Ads", text: "Search, Performance Max, Display and YouTube campaigns structured around intent." },
@@ -146,7 +146,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
       { title: "Human handover", text: "Hot enquiries are passed to a salesperson with the full chat history." },
     ],
     faqs: [
-      { q: "Will the chatbot give wrong prices?", a: "No. It answers only from the project details you approve, and hands anything else to your team." },
+      { q: "Will the chatbot give wrong prices?", a: "We use your approved price sheets and route questions that need confirmation to your sales team." },
       { q: "Does it work with Meta lead ads?", a: "Yes. New leads from Meta and Google can get an instant WhatsApp message and follow-ups." },
     ],
   },

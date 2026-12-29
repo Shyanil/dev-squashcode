@@ -1,19 +1,28 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { services } from "@/lib/content";
+import { useSearchParams } from "next/navigation";
+import { services, site } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 const BUDGETS = ["Under ₹50k", "₹50k – ₹2L", "₹2L – ₹5L", "₹5L+", "Not sure yet"];
 
 const field =
-  "w-full rounded-2xl border border-line-2 bg-fg/[0.03] px-5 py-4 text-[15px] text-ink placeholder:text-ink-3 outline-none transition-[border-color,background-color] duration-300 focus:border-pink focus:bg-fg/[0.05]";
+  "min-w-0 w-full rounded-2xl border border-line-2 bg-fg/[0.03] px-4 py-3 text-base text-ink placeholder:text-ink-3 outline-none transition-[border-color,background-color] duration-300 focus:border-pink focus:bg-fg/[0.05]";
 
-export function ContactForm() {
+export function ServiceContactForm() {
+  const serviceId = useSearchParams().get("service");
+  const service = services.find(s => s.id === serviceId);
+  return <ContactForm key={service?.id} initial={service?.title} />;
+}
+
+export function ContactForm({ initial }: { initial?: string }) {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [error, setError] = useState("");
-  const [picked, setPicked] = useState<string[]>([]);
+  const [picked, setPicked] = useState<string[]>(initial ? [initial] : []);
   const [budget, setBudget] = useState("");
+
+  const [draft, setDraft] = useState("");
 
   const toggle = (s: string) => setPicked((p) => (p.includes(s) ? p.filter((x) => x !== s) : [...p, s]));
 
@@ -22,6 +31,7 @@ export function ContactForm() {
     const fd = new FormData(e.currentTarget);
     setState("sending");
     setError("");
+    setDraft("");
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -29,6 +39,12 @@ export function ContactForm() {
         body: JSON.stringify({ ...Object.fromEntries(fd), service: picked.join(", "), budget }),
       });
       const data = await res.json();
+      if (data.emailFallback) {
+        const lines = [fd.get("name"), fd.get("email"), fd.get("phone"), picked.join(", "), budget, fd.get("message")];
+        setDraft(`mailto:${site.email}?subject=Project%20enquiry&body=${encodeURIComponent(lines.filter(Boolean).join("\n"))}`);
+        setState("idle");
+        return;
+      }
       if (!res.ok || !data.ok) throw new Error(data.error || "Something went wrong.");
       setState("done");
     } catch (err) {
@@ -47,15 +63,15 @@ export function ContactForm() {
     );
 
   const chip = (on: boolean) =>
-    cn("rounded-full border px-4 py-2 text-sm transition-[background-color,border-color,color] duration-300", on ? "border-pink bg-pink text-white" : "border-fg/10 text-ink-2 hover:border-fg/30 hover:text-ink");
+    cn("min-h-11 rounded-full border px-4 py-2 text-sm transition-[background-color,border-color,color] duration-300", on ? "border-pink bg-pink text-white" : "border-fg/10 text-ink-2 hover:border-fg/30 hover:text-ink");
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-8" noValidate>
-      <fieldset>
+    <form onSubmit={onSubmit} className="flex flex-col gap-6" onChange={() => setDraft("")}>
+      <fieldset className="min-w-0" disabled={state === "sending"}>
         <legend className="eyebrow mb-4">I&apos;m interested in</legend>
         <div className="flex flex-wrap gap-2">
           {services.map((s) => (
-            <button key={s.id} type="button" aria-pressed={picked.includes(s.title)} onClick={() => toggle(s.title)} className={chip(picked.includes(s.title))}>
+            <button key={s.id} type="button" aria-pressed={picked.includes(s.title)} onClick={() => { setDraft(""); toggle(s.title); }} className={chip(picked.includes(s.title))}>
               {s.short}
             </button>
           ))}
@@ -75,11 +91,11 @@ export function ContactForm() {
           <input name="phone" type="tel" autoComplete="tel" className={field} placeholder="+91" />
         </label>
       </div>
-      <fieldset>
+      <fieldset className="min-w-0" disabled={state === "sending"}>
         <legend className="eyebrow mb-4">Budget</legend>
         <div className="flex flex-wrap gap-2">
           {BUDGETS.map((b) => (
-            <button key={b} type="button" aria-pressed={budget === b} onClick={() => setBudget(budget === b ? "" : b)} className={chip(budget === b)}>
+            <button key={b} type="button" aria-pressed={budget === b} onClick={() => { setDraft(""); setBudget(budget === b ? "" : b); }} className={chip(budget === b)}>
               {b}
             </button>
           ))}
@@ -87,9 +103,15 @@ export function ContactForm() {
       </fieldset>
       <label className="flex flex-col gap-2">
         <span className="text-sm text-ink-2">Tell us about your project *</span>
-        <textarea name="message" required rows={5} className={cn(field, "resize-none")} placeholder="Goals, timelines, links…" />
+        <textarea name="message" required minLength={5} maxLength={4000} rows={4} className={cn(field, "resize-none")} placeholder="Goals, timelines, links…" />
       </label>
       <input type="text" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
+      {draft && (
+        <div role="status" className="rounded-2xl bg-white p-5">
+          <p>Online delivery is unavailable. Your message hasn’t been sent. Open the draft and send it to {site.email}.</p>
+          <a href={draft} className="mt-3 inline-block font-medium text-pink underline">Open email draft ↗</a>
+        </div>
+      )}
       {error && <p role="alert" className="text-sm text-pink-2">{error}</p>}
       <button
         type="submit"

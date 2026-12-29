@@ -1,6 +1,6 @@
 /**
  * Contact page enquiries. Forwards to LEAD_WEBHOOK_URL (same hook as the hero lead form)
- * when it is set; otherwise the enquiry is only written to the server log.
+ * when it is set; otherwise the form offers an email draft.
  */
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const clip = (v: unknown, n: number) => String(v ?? "").trim().slice(0, n);
@@ -12,6 +12,7 @@ export async function POST(request: Request) {
   } catch {
     return Response.json({ ok: false, error: "Invalid request." }, { status: 400 });
   }
+  if (!body || typeof body !== "object") return Response.json({ ok: false, error: "Invalid request." }, { status: 400 });
   if (body.company_website) return Response.json({ ok: true }); // honeypot
 
   const lead = {
@@ -19,7 +20,7 @@ export async function POST(request: Request) {
     name: clip(body.name, 120),
     email: clip(body.email, 160),
     phone: clip(body.phone, 30),
-    service: clip(body.service, 80),
+    service: clip(body.service, 400),
     budget: clip(body.budget, 40),
     message: clip(body.message, 4000),
     source: "contact-page",
@@ -41,7 +42,7 @@ export async function POST(request: Request) {
       return Response.json({ ok: false, error: "Something went wrong. Please email us instead." }, { status: 502 });
     }
   } else {
-    console.info("[contact] LEAD_WEBHOOK_URL not set; enquiry logged only:", lead);
+    return Response.json({ ok: false, emailFallback: true }, { status: 503 });
   }
   return Response.json({ ok: true });
 }

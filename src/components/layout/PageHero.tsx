@@ -1,84 +1,93 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { Reveal } from "@/components/ui/Reveal";
-import { SplitHeading } from "@/components/ui/SplitHeading";
-import { HeroScene, type HeroSceneProps } from "./HeroScene";
+import { twoTone } from "@/lib/two-tone";
+import { Button } from "@/components/ui/Button";
+import { ArrowUpRight } from "@/components/ui/Icons";
+import { site } from "@/lib/content";
+import { PhotoDeck, type Slide } from "./PhotoDeck";
+import "./editorial.css";
 
-type Crumb = { label: string; href?: string };
-
-export function PageHero({
-  eyebrow,
-  title,
-  text,
-  crumbs = [],
-  scene,
-  children,
-  compact = false,
-}: {
-  eyebrow: string;
-  title: string;
-  text?: string;
-  crumbs?: Crumb[];
-  scene?: HeroSceneProps;
-  children?: ReactNode;
-  compact?: boolean;
+export function Picture({ src, alt = "", className = "", sizes = "(min-width: 900px) 43vw, 92vw", eager = false }: {
+  src: string; alt?: string; className?: string; sizes?: string; eager?: boolean;
 }) {
   return (
-    <section className={`relative overflow-x-clip pt-32 lg:pt-40 ${compact ? "pb-10 lg:pb-14" : "pb-16 lg:pb-24"}`}>
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute right-[-10%] top-[-10%] size-[62vh] rounded-full bg-[radial-gradient(closest-side,rgba(232,40,98,0.26),transparent_72%)] blur-3xl" />
-        <div className="absolute bottom-[-30%] left-[-12%] size-[55vh] rounded-full bg-[radial-gradient(closest-side,rgba(110,91,255,0.18),transparent_72%)] blur-3xl" />
-        <div className="absolute inset-0 opacity-[0.06] [background-image:linear-gradient(rgb(var(--fg-rgb)/.5)_1px,transparent_1px),linear-gradient(90deg,rgb(var(--fg-rgb)/.5)_1px,transparent_1px)] [background-size:88px_88px] [mask-image:radial-gradient(ellipse_at_60%_40%,black_20%,transparent_70%)]" />
-      </div>
+    <div className={`editorial-photo relative overflow-hidden rounded-[1.4rem] bg-bg-2 ${className}`}>
+      <Image src={src} alt={alt} fill sizes={sizes} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : "auto"} className="object-cover" />
+    </div>
+  );
+}
 
-      <div className="container-x grid items-center gap-8 lg:grid-cols-12 lg:gap-6">
-        <div className={scene ? "lg:col-span-7" : "lg:col-span-10"}>
-          {crumbs.length > 0 && (
-            <Reveal as="div" trigger="ready" className="mb-8">
-              <nav aria-label="Breadcrumb">
-                <ol className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-ink-3">
-                  <li>
-                    <Link href="/" className="transition-colors hover:text-ink">Home</Link>
-                  </li>
-                  {crumbs.map((c) => (
-                    <li key={c.label} className="flex items-center gap-2">
-                      <span aria-hidden className="text-ink-3/60">/</span>
-                      {c.href ? (
-                        <Link href={c.href} className="transition-colors hover:text-ink">{c.label}</Link>
-                      ) : (
-                        <span aria-current="page" className="text-ink-2">{c.label}</span>
-                      )}
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            </Reveal>
-          )}
-          <Reveal trigger="ready">
-            <Eyebrow>{eyebrow}</Eyebrow>
-          </Reveal>
-          <SplitHeading as="h1" start="ready" className="display-lg mt-6 max-w-[18ch]">
-            {title}
-          </SplitHeading>
-          {text && (
-            <Reveal trigger="ready" delay={0.3}>
-              <p className="lead mt-8 max-w-2xl">{text}</p>
-            </Reveal>
-          )}
-          {children && (
-            <Reveal trigger="ready" delay={0.45} className="mt-10 flex flex-wrap items-center gap-3.5">
-              {children}
-            </Reveal>
-          )}
+export function Kicker({ children, parent }: { children: ReactNode; parent?: { label: string; href: string } }) {
+  return (
+    <div className="flex flex-wrap items-center gap-2.5 font-mono text-[11px] uppercase tracking-[.16em]">
+      <span className="size-2 rounded-full bg-pink" />
+      {parent && <><Link href={parent.href} className="hover:text-pink">{parent.label}</Link><span aria-hidden>/</span></>}
+      {children}
+    </div>
+  );
+}
+
+export function RoundArrow() {
+  return (
+    <span className="grid size-11 shrink-0 place-items-center rounded-full border border-line-2 transition-colors group-hover:border-pink group-hover:bg-pink group-hover:text-white sm:size-13">
+      <ArrowUpRight className="size-6 motion-safe:transition-transform motion-safe:group-hover:rotate-45" />
+    </span>
+  );
+}
+
+export function PageHero({ eyebrow, title, text, parent, photo, slides, children, compact = false }: {
+  eyebrow: string; title: string; text?: string; parent?: { label: string; href: string };
+  photo?: string; slides?: Slide[]; children?: ReactNode; compact?: boolean;
+}) {
+  return (
+    <section className={`container-x editorial-top editorial-in ${slides ? "editorial-deck" : ""} ${photo || slides ? "grid items-center gap-8 lg:grid-cols-2 lg:gap-[5%]" : ""}`}>
+      <div className={!photo && !slides ? "grid items-end gap-5 lg:grid-cols-[1.45fr_1fr] lg:gap-12" : ""}>
+        <div>
+          <Kicker parent={parent}>{eyebrow}</Kicker>
+          <h1 className={`editorial-heading mt-5 ${compact ? "editorial-heading-small" : ""}`}>{twoTone(title)}</h1>
         </div>
-
-        {scene && (
-          <Reveal trigger="ready" delay={0.2} y={30} className="relative h-[34vh] min-h-[260px] lg:col-span-5 lg:h-[56vh] lg:max-h-[560px]">
-            <div aria-hidden className="absolute left-1/2 top-1/2 size-[62%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(232,40,98,0.22),transparent)] blur-2xl" />
-            <HeroScene {...scene} className="absolute inset-0 lg:-right-[14%] lg:left-[-8%]" />
-          </Reveal>
+        {(text || children) && (
+          <div className={photo || slides ? "mt-6" : "lg:pb-1"}>
+            {text && <p className="max-w-[34rem] text-[15px] leading-relaxed text-ink-2 sm:text-[16px] lg:text-[17px]">{text}</p>}
+            {children && <div className="mt-6 flex flex-wrap items-center gap-3 lg:mt-8">{children}</div>}
+          </div>
         )}
+      </div>
+      {photo && <Picture src={photo} eager className="editorial-zoom aspect-[16/10] lg:aspect-[5/4]" />}
+      {slides && <PhotoDeck slides={slides} />}
+    </section>
+  );
+}
+
+export function NextFeature({ label, title, href, src }: { label: string; title: string; href: string; src: string }) {
+  return (
+    <Link href={href} className="group flex items-center gap-4 border-y border-line py-6 lg:gap-9">
+      <Picture src={src} sizes="(min-width:768px) 180px, 22vw" className="aspect-square w-[21%] max-w-52 shrink-0 sm:aspect-[1.6]" />
+      <div className="min-w-0 flex-1">
+        <span className="eyebrow">{label}</span>
+        <h2 className="mt-2 text-xl leading-tight tracking-tight [overflow-wrap:anywhere] group-hover:text-pink-2 sm:text-2xl lg:text-[1.65rem]">{title}</h2>
+      </div>
+      <RoundArrow />
+    </Link>
+  );
+}
+
+export function ProjectInvite({ title = "Planning a launch?", hiring = false }: { title?: string; hiring?: boolean }) {
+  return (
+    <section className="container-x editorial-space">
+      <div className="grid overflow-hidden rounded-[1.75rem] bg-[#17131f] text-white md:grid-cols-[1.2fr_1fr]">
+        <div className="self-center p-7 sm:p-10 lg:p-16">
+          <Kicker>{hiring ? "Open applications" : "Work with SquashCode"}</Kicker>
+          <h2 className="mt-6 max-w-[16ch] display-lg">{title}</h2>
+          <div className="mt-8 flex flex-wrap items-center gap-5">
+            {hiring ? <Button href={`mailto:${site.email}?subject=Portfolio`}>Send your portfolio</Button> : <>
+              <Button href="/contact">Start a project</Button>
+              <a href={site.calendly} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 font-medium hover:underline">Book a call <ArrowUpRight className="size-5" /></a>
+            </>}
+          </div>
+        </div>
+        <Picture src={hiring ? "/about/stock-team-laptops.webp" : "/about/stock-client-conversation.webp"} className="min-h-52 rounded-none! max-md:aspect-[2]" />
       </div>
     </section>
   );

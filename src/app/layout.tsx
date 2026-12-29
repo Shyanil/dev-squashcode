@@ -9,10 +9,8 @@ import { CookieConsent } from "@/components/ui/CookieConsent";
 
 const clash = localFont({
   src: [
-    { path: "../fonts/ClashDisplay-Regular.woff2", weight: "400", style: "normal" },
     { path: "../fonts/ClashDisplay-Medium.woff2", weight: "500", style: "normal" },
     { path: "../fonts/ClashDisplay-Semibold.woff2", weight: "600", style: "normal" },
-    { path: "../fonts/ClashDisplay-Bold.woff2", weight: "700", style: "normal" },
   ],
   variable: "--font-clash",
   display: "swap",
@@ -30,6 +28,7 @@ const satoshi = localFont({
 
 const dmMono = DM_Mono({
   subsets: ["latin"],
+  preload: false,
   weight: ["400", "500"],
   variable: "--font-dm-mono",
   display: "swap",
@@ -117,7 +116,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* before paint: hide the home-page intro for visitors who have already seen it */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem("sc-intro-seen")==="1")document.documentElement.dataset.introSeen="1"}catch(e){}`,
+            __html: `try{if(location.pathname==="/"&&matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)").matches&&localStorage.getItem("sc-intro-seen")!=="1")document.documentElement.dataset.playIntro="1"}catch(e){}`,
           }}
         />
       </head>

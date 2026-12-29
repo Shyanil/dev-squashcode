@@ -9,11 +9,9 @@ import { Button } from "@/components/ui/Button";
 import { GoogleG } from "@/components/ui/GoogleG";
 import { HeroArt } from "@/components/ui/HeroArt";
 import { HeroMorph } from "@/components/ui/HeroMorph";
-import { Reveal } from "@/components/ui/Reveal";
 
 export function Hero() {
   const root = useRef<HTMLElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
@@ -36,22 +34,6 @@ export function Hero() {
           scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true },
         });
       }
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const play = () => {
-        gsap.fromTo(stage.current, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 1.6, ease: "power2.out", delay: 0.1 });
-        // Twain-style headline entrance: each line rises out of a blur
-        const lines = root.current ? Array.from(root.current.querySelectorAll<HTMLElement>(".hero-line")) : [];
-        if (!lines.length) return;
-        if (reduced) gsap.set(lines, { opacity: 1 });
-        else
-          gsap.fromTo(
-            lines,
-            { opacity: 0, y: 34, filter: "blur(10px)" },
-            { opacity: 1, y: 0, filter: "blur(0px)", duration: 1.1, ease: "power3.out", stagger: 0.14, delay: 0.05, clearProps: "filter" },
-          );
-      };
-      if (scrollState.ready) play();
-      else window.addEventListener("sq:ready", play, { once: true });
     },
     { scope: root },
   );
@@ -71,18 +53,18 @@ export function Hero() {
               {hero.headline} <HeroMorph words={hero.morph} layerClassName="text-pink-2" />
             </span>
           </h1>
-          <Reveal trigger="ready" delay={0.5} as="p" className="mt-5 max-w-[34rem] text-[15px] leading-relaxed text-ink-2 sm:text-[16px] lg:mt-7 lg:text-[17px] [@media(max-height:820px)]:lg:mt-5">
+          <p className="mt-5 max-w-[34rem] text-[15px] leading-relaxed text-ink-2 sm:text-[16px] lg:mt-7 lg:text-[17px] [@media(max-height:820px)]:lg:mt-5">
             {hero.text}
-          </Reveal>
-          <Reveal trigger="ready" delay={0.65} className="mt-6 flex flex-wrap items-center gap-3 lg:mt-8 [@media(max-height:820px)]:lg:mt-6">
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-3 lg:mt-8 [@media(max-height:820px)]:lg:mt-6">
             <Button href={hero.primary.href} size="lg" icon="external">
               {hero.primary.label}
             </Button>
             <Button href={hero.secondary.href} variant="ghost" size="lg">
               {hero.secondary.label}
             </Button>
-          </Reveal>
-          <Reveal trigger="ready" delay={0.85} className="mt-6 flex flex-wrap items-center gap-2.5 lg:mt-8 [@media(max-height:820px)]:lg:mt-5">
+          </div>
+          <div className="mt-6 flex flex-wrap items-center gap-2.5 lg:mt-8 [@media(max-height:820px)]:lg:mt-5">
             <a href={site.googlePartner} target="_blank" rel="noopener noreferrer" className="hero-pill group" data-cursor="link">
               <GoogleG className="size-[18px]" />
               <span className="font-medium text-ink">Google Partner</span>
@@ -92,7 +74,7 @@ export function Hero() {
               </svg>
             </a>
             {results.stats.slice(0, 2).map((s, i) => (
-              <span key={s.label} className={i === 1 ? "hero-pill max-sm:hidden" : "hero-pill"}>
+              <span key={s.label} className={i === 1 ? "hero-pill hero-pill--extra" : "hero-pill"}>
                 <span className={i === 0 ? "hero-pill__dot bg-violet" : "hero-pill__dot bg-teal"} aria-hidden />
                 <span>
                   <span className="font-medium text-ink">
@@ -104,14 +86,13 @@ export function Hero() {
                 </span>
               </span>
             ))}
-          </Reveal>
+          </div>
         </div>
 
-        <div ref={stage} className="hero-media relative aspect-square opacity-0">
+        <div className="hero-media relative aspect-square">
           <HeroArt className="absolute inset-0 size-full" />
         </div>
       </div>
-
     </section>
   );
 }

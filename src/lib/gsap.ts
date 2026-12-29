@@ -2,11 +2,9 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
-import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
-import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 
 if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger, SplitText, MotionPathPlugin, DrawSVGPlugin, ScrollToPlugin);
+  gsap.registerPlugin(ScrollTrigger, SplitText, MotionPathPlugin);
   gsap.defaults({ ease: "power2.out", duration: 1.1 });
   ScrollTrigger.config({ ignoreMobileResize: true });
 }
@@ -27,4 +25,4 @@ export const ENTRANCE = {
   stagger: 0.16,
 } as const;
 
-export { gsap, ScrollTrigger, SplitText, MotionPathPlugin, DrawSVGPlugin, ScrollToPlugin };
+export { gsap, ScrollTrigger, SplitText, MotionPathPlugin };
