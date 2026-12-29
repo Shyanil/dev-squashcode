@@ -1,4 +1,4 @@
-import { legal } from "@/lib/pages";
+﻿import { legal } from "@/lib/pages";
 import { PageHero } from "@/components/layout/PageHero";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -18,7 +18,7 @@ export function LegalDoc({ id }: { id: keyof typeof legal }) {
   };
   return (
     <>
-      <PageHero eyebrow={`Last updated ${doc.updated}`} title={doc.title} text={doc.intro} photo={`/editorial/${covers[id}.webp`]} compact />
+      <PageHero eyebrow={`Last updated ${doc.updated}`} title={doc.title} text={doc.intro} photo={`/editorial/${covers[id]}.webp`} compact />
       <div className="container-x pb-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <nav aria-label="On this page" className="lg:col-span-3">
@@ -45,7 +45,7 @@ export function LegalDoc({ id }: { id: keyof typeof legal }) {
             ))}
             <nav aria-label="Other policies" className="flex flex-wrap gap-5 border-t border-line pt-6 text-sm font-medium">
               {Object.entries(legal).filter(([key]) => key !== id).map(([key, policy]) => (
-                <Link key={key} href={`/${key}`} className="hover:text-pink">{policy.title} ↗</Link>
+                <Link key={key} href={`/${key}`} className="hover:text-pink">{policy.title} â†—</Link>
               ))}
             </nav>
           </div>
