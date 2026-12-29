@@ -3,6 +3,7 @@ import Link from "next/link";
 import { services, approach } from "@/lib/content";
 import { Kicker, PageHero, Picture, ProjectInvite, RoundArrow } from "@/components/layout/PageHero";
 import { Button } from "@/components/ui/Button";
+import { ServiceCarousel } from "./ServiceCarousel";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -30,11 +31,11 @@ export default function ServicesPage() {
       <section id="expertise" className="container-x scroll-mt-24">
         <div className="mb-7 flex items-center justify-between border-t border-line pt-7">
           <h2 className="display-md">What we do</h2>
-          <span className="font-mono text-xs tracking-wider text-ink-2">[ 0{services.length} ]</span>
+          <ServiceCarousel />
         </div>
-        <ul className="grid gap-y-10 sm:grid-cols-2 sm:gap-x-6 lg:gap-x-9 lg:gap-y-14">
+        <ul id="service-list" className="flex snap-x snap-mandatory gap-5 overflow-x-auto pb-5">
           {services.map((service) => (
-            <li key={service.id} className="editorial-rise">
+            <li key={service.id} className="w-full shrink-0 snap-start sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-2.5rem)/3)]">
               <Link href={`/services/${service.id}`} className="group block">
                 <div className="relative">
                   <Picture src={service.id === "email" ? "/editorial/phone.webp" : `/services/${service.id}.webp`} className="aspect-[1.85]" />
@@ -43,7 +44,7 @@ export default function ServicesPage() {
                 <div className="mt-5 flex items-start justify-between gap-3">
                   <div>
                     <h3 className="max-w-[23ch] text-2xl leading-[1.12] tracking-tight lg:text-[1.65rem]">{service.title}</h3>
-                    <p className="mt-3 max-w-[48ch] text-[15px] leading-relaxed text-ink-2 sm:text-base lg:text-[17px]">{service.description}</p>
+                    <p className="mt-3 text-[15px] leading-relaxed text-ink-2">{service.description}</p>
                   </div>
                   <RoundArrow />
                 </div>
